@@ -2800,6 +2800,12 @@ L13: Frames and Transforms
       have only one parent.
       :doc:`L13 </lectures/lecture13/l13_lecture>`
 
+   Static Broadcaster
+      A node that sends a transform once, on ``/tf_static``, for a frame that
+      never moves in its parent. Use one for anything fixed: a sensor bolted
+      to the robot, or a place in the room, such as a charging dock.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
    Static Transform
       A transform whose child never moves in its parent, such as
       ``base_link`` to ``laser``. A static broadcaster sends it once, on

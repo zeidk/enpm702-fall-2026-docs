@@ -54,6 +54,6 @@ The slides from class as a web page you can try: pick a frame to see its object'
 Next Steps
 ----------
 
-- In the next lecture (:doc:`L14: Robot Autonomy Architecture <../lecture14/l14_index>`, Tuesday, December 8, 2026), we will cover Sense-Plan-Act, and where AI and machine learning fit.
+- In the next lecture (:doc:`L14: Robot Autonomy Architecture <../lecture14/l14_index>`, Tuesday, December 8, 2026), we will cover Sense-Plan-Act, and where AI and machine learning fit. I am traveling for work that day, so I will not be on campus. I will teach this class remotely or pre-record it, and a Canvas announcement will say which.
 - Before next class: complete the L13 exercises and quiz, and read `REP 105 <https://www.ros.org/reps/rep-0105.html>`_ and `ROS 2 Jazzy: tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_.
 - The :doc:`GP2 instructions </assignments/gp2>`, due December 11, use this lecture in Week 2: the checkpoint frames (R7) and the camera-to-``odom`` transform (R10).
