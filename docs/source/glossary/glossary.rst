@@ -2726,6 +2726,118 @@ L12: Simulation, Control and Parameters
 
    <p class="glossary-also">Also used here: <a href="#term-Callback" target="_blank" rel="noopener">Callback</a> (L6), <a href="#term-colcon" target="_blank" rel="noopener">colcon</a> (L10), <a href="#term-Launch-Argument" target="_blank" rel="noopener">Launch Argument</a> (L11), <a href="#term-Launch-File" target="_blank" rel="noopener">Launch File</a> (L10), <a href="#term-Message" target="_blank" rel="noopener">Message</a> (L10), <a href="#term-Node" target="_blank" rel="noopener">Node</a> (L10), <a href="#term-Package" target="_blank" rel="noopener">Package</a> (L10), <a href="#term-Publisher" target="_blank" rel="noopener">Publisher</a> (L10), <a href="#term-rclcpp" target="_blank" rel="noopener">rclcpp</a> (L10), <a href="#term-Subscriber" target="_blank" rel="noopener">Subscriber</a> (L10), <a href="#term-Topic" target="_blank" rel="noopener">Topic</a> (L10).</p>
 
+.. _g-l13:
+
+L13: Frames and Transforms
+==========================
+
+.. glossary::
+
+   base_link
+      The frame fixed to the robot's body, as REP 105 names it: "rigidly
+      attached to the mobile robot base". On the ROSbot, it sits on the
+      floor under the robot's center, with x forward, y left and z up, and
+      it moves and turns with the robot. In the tree, ``odom`` is its
+      parent.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Broadcaster
+      A part of a node that sends transforms.
+      ``tf2_ros::StaticTransformBroadcaster`` sends a transform once, on
+      ``/tf_static``. ``tf2_ros::TransformBroadcaster`` sends a transform
+      again and again, on ``/tf``.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Buffer
+      The part of tf2 that stores the transforms that arrive, by default for
+      10 s. A node asks it for the transform between two frames at one time
+      with ``lookupTransform``. Each node that needs transforms keeps its
+      own buffer.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Coordinate Frame
+      An origin and three perpendicular axes, x, y and z. Positions and
+      orientations are measured from the origin, along the axes. By REP 103,
+      the axes are right-handed: x forward, y left, z up on a robot.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Dynamic Transform
+      A transform whose child moves in its parent, such as ``odom`` to
+      ``base_link``. A broadcaster sends it again and again on ``/tf``.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Frame Tree
+      The frames of a robot, joined by transforms: each frame has one
+      parent, and a transform says where the frame is in its parent. Exactly
+      one path joins any two frames of one tree. tf2 cannot connect two
+      trees.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   KDL Frame
+      ``KDL::Frame``, the transform of the Kinematics and Dynamics Library:
+      a rotation ``M`` and a translation ``p``. Frame times frame chains two
+      transforms, and frame times vector moves a point. A node can multiply
+      KDL frames without a tf2 listener.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Listener
+      A ``tf2_ros::TransformListener``. It subscribes to ``/tf`` and
+      ``/tf_static`` and fills a buffer. It is built from the buffer, so the
+      buffer is declared first.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   odom
+      The frame fixed to the floor at the robot's pose when the ``ekf`` node
+      started. REP 105 says its pose "can drift over time, without any
+      bounds", but it is "guaranteed to be continuous". In the course
+      simulation, it is the root of the frame tree.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   REP 105
+      The ROS Enhancement Proposal "Coordinate Frames for Mobile Platforms".
+      It names ``earth``, ``map``, ``odom`` and ``base_link`` and joins them
+      in one chain: each frame is the parent of the next, and each frame can
+      have only one parent.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Static Transform
+      A transform whose child never moves in its parent, such as
+      ``base_link`` to ``laser``. A static broadcaster sends it once, on
+      ``/tf_static``, and a listener that starts later still gets the last
+      message while the broadcaster runs.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   tf2
+      The transform library of ROS 2. It keeps track of many coordinate
+      frames over time, in a tree buffered in time (10 s by default). It is
+      a library, not a node: each node keeps its own copy of the tree,
+      filled from ``/tf`` and ``/tf_static``.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   Transform
+      Where one frame, the child, is in another frame, the parent: a
+      translation and a rotation.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   TransformStamped
+      The message ``geometry_msgs/msg/TransformStamped``. It carries one
+      transform at one time: ``header.stamp`` is the time,
+      ``header.frame_id`` the parent, ``child_frame_id`` the child, and
+      ``transform.translation`` and ``transform.rotation`` say where the
+      child is and how it is turned.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+   URDF
+      Unified Robot Description Format. Files that describe a robot: each
+      rigid part is a link with its own frame, and each joint says where a
+      link sits in its parent. ``robot_state_publisher`` reads the URDF and
+      publishes its transforms.
+      :doc:`L13 </lectures/lecture13/l13_lecture>`
+
+.. raw:: html
+
+   <p class="glossary-also">Also used here: <a href="#term-Callback" target="_blank" rel="noopener">Callback</a> (L6), <a href="#term-Message" target="_blank" rel="noopener">Message</a> (L10), <a href="#term-Node" target="_blank" rel="noopener">Node</a> (L10), <a href="#term-Package" target="_blank" rel="noopener">Package</a> (L10), <a href="#term-Topic" target="_blank" rel="noopener">Topic</a> (L10), <a href="#term-Odometry" target="_blank" rel="noopener">Odometry</a> (L12), <a href="#term-Quaternion" target="_blank" rel="noopener">Quaternion</a> (L12), <a href="#term-RViz" target="_blank" rel="noopener">RViz</a> (L12), <a href="#term-use-sim-time" target="_blank" rel="noopener">use_sim_time</a> (L12), <a href="#term-Yaw" target="_blank" rel="noopener">Yaw</a> (L12).</p>
+
 .. _g-vc:
 
 Reading: Version Control

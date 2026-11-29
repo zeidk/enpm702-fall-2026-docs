@@ -11,88 +11,54 @@ References
 
         **ENPM702 L13: Frames and Transforms**
 
-        Covers coordinate frame management with TF2: the frame tree
-        concept, static and dynamic transform broadcasting, transform
-        listening with ``lookupTransform()``, the ``TransformStamped``
-        message, and debugging tools (``view_frames``, ``tf2_echo``,
-        RViz2).
+        Coordinate frames and why a robot needs several: the stories of a mobile robot, an arm and a car, the frames of REP 105, the ROSbot's frames and where they come from, the frame tree and tf2. Static broadcasters: the ``TransformStamped`` message, the dock frame, and the command-line publisher. Dynamic broadcasters: a turning mount that sends its transform 20 times a second. Listening: the buffer, ``lookupTransform``, the time to ask for, moving a point from ``laser`` to ``odom``, KDL frames, and the three tf2 exceptions. Debugging: ``view_frames``, ``tf2_echo``, RViz and five broken trees.
 
-        These topics support **GP2**. Complete the ROS exercises on TF2
-        and take the quiz before you start GP2's TF2 requirements.
+        **Before the lecture**: update your copy of the course repository, start the simulation with the :doc:`ROSbot Simulation </setup/rosbot_simulation>` page, and build ``l13_rosbot``.
+
+        **Before next class**: complete the L13 exercises and quiz, and read REP 105 and the ROS 2 Jazzy tf2 pages below.
 
 
-.. dropdown:: ROS 2 TF2 Documentation
+.. dropdown:: Required Reading
+    :class-container: sd-border-secondary
+    :open:
+
+    - Wim Meeussen. `REP 105: Coordinate Frames for Mobile Platforms <https://www.ros.org/reps/rep-0105.html>`_.
+    - Open Robotics. `tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_. ROS 2 Documentation: Jazzy.
+
+
+.. dropdown:: Sources Cited in the Lecture
     :class-container: sd-border-secondary
 
-    .. grid:: 1 1 2 2
-        :gutter: 2
+    **ROS 2 Documentation: Jazzy** (Open Robotics)
 
-        .. grid-item-card:: TF2 Tutorials
-            :link: https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html
-            :class-card: sd-border-secondary
+    - `tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_
+    - `Concepts: Tf2 <https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html>`_
 
-            **ROS 2 Jazzy: TF2 Tutorials**
+    **ROS Enhancement Proposals**
 
-            Official ROS 2 tutorials for the TF2 library, covering
-            static and dynamic broadcasters, transform listeners,
-            frame debugging, and time travel.
+    - Wim Meeussen. `REP 105: Coordinate Frames for Mobile Platforms <https://www.ros.org/reps/rep-0105.html>`_
 
-            +++
 
-            - Introduction to TF2
-            - Writing a static broadcaster (C++)
-            - Writing a broadcaster (C++)
-            - Writing a listener (C++)
-            - Adding a frame
-            - Using time with TF2
+.. dropdown:: Further Reading
+    :class-container: sd-border-secondary
 
-        .. grid-item-card:: TF2 API Reference
-            :link: https://docs.ros.org/en/jazzy/p/tf2_ros/
-            :class-card: sd-border-secondary
+    Further reading after class, grouped by topic.
 
-            **tf2_ros API Reference**
+    - **Frames and the tree:** `REP 103 <https://www.ros.org/reps/rep-0103.html>`_ (units and axes) and `REP 105 <https://www.ros.org/reps/rep-0105.html>`_ (frame names).
+    - **tf2:** `Introducing tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html>`_. Writing a `static broadcaster <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Cpp.html>`_, a `broadcaster <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Broadcaster-Cpp.html>`_ and a `listener <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Cpp.html>`_ in C++.
+    - **Mobile robots:** the :doc:`Mobile Robot Messages </reading_material/robot_messages/rmsg_index>` reading (the quaternion and the yaw formula).
+    - **The ROSbot:** :doc:`ROSbot Simulation </setup/rosbot_simulation>` (the simulation's frames and topics).
 
-            API documentation for the ``tf2_ros`` package including
-            ``TransformBroadcaster``, ``StaticTransformBroadcaster``,
-            ``TransformListener``, and ``Buffer``.
 
-            +++
+.. dropdown:: Image Credits
+    :class-container: sd-border-secondary
 
-            - ``tf2_ros::TransformBroadcaster``
-            - ``tf2_ros::StaticTransformBroadcaster``
-            - ``tf2_ros::TransformListener``
-            - ``tf2_ros::Buffer``
+    The pictures in the interactive slides, which the figures of the lecture page show:
 
-        .. grid-item-card:: geometry_msgs
-            :link: https://docs.ros.org/en/jazzy/p/geometry_msgs/
-            :class-card: sd-border-secondary
+    - **3D models**, Sketchfab, `CC BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`_:
 
-            **geometry_msgs Message Reference**
+      - `"Black Honey - Robotic Arm" <https://sketchfab.com/3d-models/black-honey-robotic-arm-c50671f2a8e74de2a2e687103fdc93ab>`_ by `re1monsen <https://sketchfab.com/re1monsen>`_ (modified: colors from its texture, a part of its motion).
+      - `"VEHICLE - TESLA MODEL 3" <https://sketchfab.com/3d-models/vehicle-tesla-model-3-43512c27667f412297bced6b9857a735>`_ by `Thcyrax <https://sketchfab.com/thcyrax>`_ (modified: body and wheels only, painted white).
 
-            Documentation for geometry message types used with TF2,
-            including ``TransformStamped``, ``Transform``, ``Vector3``,
-            and ``Quaternion``.
-
-            +++
-
-            - ``TransformStamped``
-            - ``Transform``
-            - ``Vector3``
-            - ``Quaternion``
-            - ``Pose`` and ``PoseStamped``
-
-        .. grid-item-card:: REP 105: Coordinate Frames
-            :link: https://www.ros.org/reps/rep-0105.html
-            :class-card: sd-border-secondary
-
-            **REP 105: Coordinate Frames for Mobile Platforms**
-
-            The ROS Enhancement Proposal that defines standard coordinate
-            frame conventions for mobile robots, including ``map``,
-            ``odom``, ``base_link``, and ``base_footprint``.
-
-            +++
-
-            - Standard frame names
-            - Frame relationships
-            - Conventions for mobile robots
+    - **The ROSbot's 3D model**, from Husarion's `rosbot_description <https://github.com/husarion/rosbot_ros>`_, `Apache License 2.0 <https://www.apache.org/licenses/LICENSE-2.0>`_.
+    - **Box icons**, `Font Awesome Free 6.7.2 <https://fontawesome.com>`_, `CC BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`_.

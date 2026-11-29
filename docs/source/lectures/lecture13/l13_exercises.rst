@@ -1,61 +1,71 @@
 ====================================================
-ROS Exercise
+ROS Exercises
 ====================================================
 
-This exercise uses the concepts of Lecture 13: Frames and
-Transforms (TF2). Build and run the program in a ROS 2 workspace.
+These exercises use the package ``l13_rosbot`` of the lecture, in your own workspace, with the Gazebo simulation running (``ros2 launch gp2_bringup gp2_sim.launch.py``). Restart the simulation before each run, so the robot starts at the origin and faces east. Start each node with ``use_sim_time`` set to true, as the lecture does.
 
 .. note::
 
-   The exercise requires a ROS 2 Jazzy workspace. Build with:
+   Build and run from the workspace's top folder:
 
    .. code-block:: bash
 
       cd ~/ros2_ws
-      colcon build --packages-select my_package
+      colcon build --packages-select l13_rosbot
       source install/setup.bash
-
-.. note::
-
-   **Naming.** A node's name ends with ``_node`` and its executable's name
-   with ``_exe``. A node class lives in ``<name>_node.hpp`` and
-   ``<name>_node.cpp``, and its ``main`` in ``<name>_main.cpp``.
 
 ----
 
 
-.. dropdown:: Exercise: Transform Listener (Distance Computation)
+.. dropdown:: Exercise 1: A Frame Under the Dock
+    :icon: rocket
+    :class-container: sd-border-primary
+    :class-title: sd-font-weight-bold
+
+    **Goal**
+
+    Add a frame to the tree with the command-line publisher, and predict its numbers by moving it through the dock's frame.
+
+    **Specification**
+
+    1. The dock is at (2, -2) m in ``odom``, and its :math:`x` axis points north (a yaw of 90°). A robot that wants to dock waits 1 m in front of the dock, along the dock's :math:`x` axis. Before you run anything, work out where that waiting point is in ``odom``, and what the yaw of a frame placed there, with no turn of its own relative to the dock, is in ``odom``.
+    2. Start ``dock_frame_exe``. In a second terminal, publish a frame ``approach`` under ``dock`` with ``static_transform_publisher``: 1 m along the dock's :math:`x` axis and no rotation. Choose the options yourself: the parent is ``--frame-id`` and the child ``--child-frame-id``.
+    3. Check your prediction with ``ros2 run tf2_ros tf2_echo odom approach``. Compare the translation and the yaw.
+    4. Ask for the same frame from the robot: ``ros2 run tf2_ros tf2_echo base_link approach``. The robot is at its start, facing east. Say why the translation of this answer is the one you found in step 1.
+    5. Run ``ros2 run tf2_tools view_frames``. The simulation alone has 25 arrows. How many do you expect now, and how many does the PDF show? Which arrow is the new one, and is it static or dynamic?
+
+
+.. dropdown:: Exercise 2: Distance to the Dock
+    :icon: rocket
+    :class-container: sd-border-primary
+    :class-title: sd-font-weight-bold
+
+    **Goal**
+
+    Change ``dock_listener_node`` so that it also logs how far away the dock is.
+
+    **Specification**
+
+    1. In ``look_up_dock``, after a successful lookup, compute the distance :math:`\sqrt{x^2 + y^2}` from the translation of the transform, and log it with two decimals, for example ``distance 2.83 m``. Keep the code that handles the exception.
+    2. Before you run it, compute the distance that the node should log while the robot is at its start, with the dock at (2, -2) m in ``base_link``.
+    3. Start the simulation, ``dock_frame_exe`` and your listener. Compare the first distance with your prediction.
+    4. Drive the robot with a ``TwistStamped`` command on ``/cmd_vel``, then stop it. Read the translation of the dock in ``base_link`` and the distance from the log. Then read the pose of ``base_link`` in ``odom`` with ``ros2 topic echo --once --no-arr /odometry/filtered``, and compute the distance from the robot to the dock (2, -2) in ``odom``. The two distances should agree. Say why a distance does not depend on the frame it is measured in, while the :math:`x` and :math:`y` of the translation do.
+    5. Check the case of a missing frame: start your listener with no dock node. Read the warning and say which exception it comes from. The node must keep running.
+
+
+.. dropdown:: Exercise 3: Your Own Turning Mount
     :icon: rocket
     :class-container: sd-border-warning
     :class-title: sd-font-weight-bold
 
     **Goal**
 
-    Listen for transforms and compute the distance between two frames.
+    Change the motion of ``pan_frame_node`` and predict, from the formula of the lecture, the yaw that ``tf2_echo`` prints.
 
     **Specification**
 
-    1. Create a ROS 2 node called ``distance_calculator_node``.
-    2. Use ``tf2_ros::Buffer`` and ``tf2_ros::TransformListener`` to
-       listen for transforms.
-    3. Every second, look up the transform from ``world`` to
-       ``camera_link``.
-    4. Compute the Euclidean distance from the world origin to the
-       camera_link frame:
-
-       - ``distance = sqrt(x^2 + y^2 + z^2)``
-
-    5. Log the distance.
-    6. Handle ``tf2::TransformException`` with a warning message.
-    7. Test it without writing a broadcaster: in two other terminals,
-       publish two static transforms with the ``tf2_ros`` command-line
-       tool. The robot stands 2.0 m along x from the world origin, and the
-       camera sits 0.2 m forward and 0.5 m above the robot.
-
-       .. code-block:: bash
-
-          ros2 run tf2_ros static_transform_publisher --x 2.0 --frame-id world --child-frame-id base_link
-          ros2 run tf2_ros static_transform_publisher --x 0.2 --z 0.5 --frame-id base_link --child-frame-id camera_link
-
-    8. Before you run your node, compute the distance it should log. Then
-       compare it with the logged value.
+    1. In ``pan_frame_node.cpp``, change the amplitude to 30° (``std::numbers::pi / 6.0``) and the period to 4 s. Rebuild.
+    2. The yaw of ``pan_link`` in ``base_link`` is :math:`A \sin\frac{2\pi t}{T}`, where :math:`t` is the time of the transform. Before you run anything, work out the yaw at :math:`t` = 1.0 s, at :math:`t` = 2.0 s and at :math:`t` = 10.5 s.
+    3. Start the node, then run ``ros2 run tf2_ros tf2_echo base_link pan_link``. Read the time that ``tf2_echo`` prints with each answer, and compute the yaw that your formula gives for that time. Compare it with the yaw in degrees that ``tf2_echo`` prints. They should agree to within 0.1°.
+    4. While the node runs, count the messages on ``/tf`` with ``ros2 topic hz /tf``. The node still sends 20 transforms a second. Does the total rate change when you change the period? Say why.
+    5. Stop the node while ``tf2_echo`` runs. What does ``tf2_echo`` print, and how can you tell that the broadcaster has stopped?
