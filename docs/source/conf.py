@@ -108,8 +108,9 @@ numfig_format = {
 }
 
 html_static_path = ["_static"]
-# Files served as they are, next to the pages: the L12 interactive slides
-# (_extra/lectures/lecture12/interactive/, copied by tools/sync_l12_interactive.sh).
+# Files served as they are, next to the pages: the L12 and L13 interactive slides
+# (_extra/lectures/lecture12/interactive/ and lecture13/interactive/, copied by
+# tools/sync_l12_interactive.sh and tools/sync_l13_interactive.sh).
 html_extra_path = ["_extra"]
 exclude_patterns.append("_extra/**")
 master_doc = "index"

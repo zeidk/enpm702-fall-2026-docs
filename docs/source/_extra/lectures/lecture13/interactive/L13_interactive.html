@@ -1010,16 +1010,15 @@ code.wrap{white-space:normal}
 
 <section class="plate frame" data-scene="p4" data-name="Slide 2 · Prerequisites" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Prerequisites</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 2 of 89. Go to a slide">Slide 2 / 89</span></div>
   <h2>Before class</h2><div class="fit"><div class="fitin">
-  <p class="goal">Three steps to do before class, each with its commands:</p>
+  <!-- the simulation install was the last lecture's (user, 2026-11-28: "step 2 should have been completed in the previous lecture") -->
+  <p class="goal">Two steps to do before class, each with its commands:</p>
   <div id="pq">
       <div class="pq-step on" data-step="1" role="button" tabindex="0" aria-pressed="true"><b>Step 1:</b> Update your copy, from <span class="file" style="white-space:nowrap">~/ros2_ws/src/enpm702-fall-2026-ros</span> (set up with these <a href="https://enpm702-fall-2026-docs.readthedocs.io/en/latest/setup/ros_setup.html#ros-2-workspace" target="_blank" rel="noopener">instructions</a>).</div>
       <div class="pq-cmd lit" data-step="1"><pre class="code" data-lang="bash">git fetch upstream
 git merge --no-edit upstream/main
 git push</pre></div>
-      <div class="pq-step" data-step="2" role="button" tabindex="0" aria-pressed="false"><b>Step 2:</b> Install and build the simulation, in <span class="file">rosbot_sim</span>, with the <a href="https://enpm702-fall-2026-docs.readthedocs.io/en/latest/setup/rosbot_simulation.html" target="_blank" rel="noopener">ROSbot Simulation</a> page. Its last command starts Gazebo with the ROSbot; the first start is the slowest.</div>
-      <div class="pq-cmd off" data-step="2"><pre class="code" data-lang="bash">ros2 launch gp2_bringup gp2_sim.launch.py</pre></div>
-      <div class="pq-step" data-step="3" role="button" tabindex="0" aria-pressed="false"><b>Step 3:</b> Build this lecture's package, <span class="file">L13/l13_rosbot</span>, from <span class="file">~/ros2_ws</span>.</div>
-      <div class="pq-cmd off" data-step="3"><pre class="code" data-lang="bash">colcon build --packages-select l13_rosbot
+      <div class="pq-step" data-step="2" role="button" tabindex="0" aria-pressed="false"><b>Step 2:</b> Build this lecture's package, <span class="file">L13/l13_rosbot</span>, from <span class="file">~/ros2_ws</span>.</div>
+      <div class="pq-cmd off" data-step="2"><pre class="code" data-lang="bash">colcon build --packages-select l13_rosbot
 source install/setup.bash</pre></div>
   </div>
   <div class="box" style="margin-top:14px">Every student was asked to do the shell exercises on ReadTheDocs, which cover these commands, so I do not explain them in class.</div>
@@ -1737,7 +1736,7 @@ from 'odom' to 'dock'</pre>
   <table class="t">
     <tr><th style="width:36%">Transform</th><th style="width:26%">Sent by</th><th>Rate (view_frames)</th></tr>
     <tr><td><code class="fr">odom</code> to <code class="fr">base_link</code></td><td><code class="nd">ekf</code></td><td>about 20 messages a second</td></tr>
-    <tr><td><code class="fr">body_link</code> to each wheel</td><td><code class="nd">robot_state_publisher</code></td><td>about 17 messages a second, for each of the 4 wheels</td></tr>
+    <tr><td><code class="fr">body_link</code> to each wheel</td><td><code class="nd">robot_state_publisher</code></td><td>about 18 messages a second, for each of the 4 wheels</td></tr>
   </table>
   <div class="box" style="margin-top:14px">A second node that sends <code class="fr">base_link</code> under another parent would break the tree, so our new frame goes <b>under</b> <code class="fr">base_link</code>.</div>
 </div></div></section>

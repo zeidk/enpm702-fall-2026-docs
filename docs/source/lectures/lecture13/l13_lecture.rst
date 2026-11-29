@@ -5,7 +5,7 @@ Lecture
 Before Class
 ------------
 
-Three steps to do before class. Each has its commands.
+Two steps to do before class. Each has its commands.
 
 #. Update your copy of the course repository, from ``~/ros2_ws/src/enpm702-fall-2026-ros`` (assuming you have already followed the `instructions <../../setup/ros_setup.html#ros-2-workspace>`__):
 
@@ -14,12 +14,6 @@ Three steps to do before class. Each has its commands.
       git fetch upstream
       git merge --no-edit upstream/main
       git push
-
-#. Install and build the simulation, in ``rosbot_sim``, with the :doc:`ROSbot Simulation </setup/rosbot_simulation>` page. Its last command starts Gazebo with the ROSbot; the first start is the slowest:
-
-   .. code-block:: bash
-
-      ros2 launch gp2_bringup gp2_sim.launch.py
 
 #. Build this lecture's package, ``L13/l13_rosbot``, from ``~/ros2_ws``:
 
@@ -895,7 +889,7 @@ Nothing to write for these: the simulation's nodes send them on ``/tf``.
      - about 20 messages a second
    * - ``body_link`` to each wheel
      - ``robot_state_publisher``
-     - about 17 messages a second, for each of the 4 wheels
+     - about 18 messages a second, for each of the 4 wheels
 
 A second node that sends ``base_link`` under another parent would break the tree, so our new frame goes **under** ``base_link``.
 

@@ -5,10 +5,22 @@ Changelog
 All notable changes to the ENPM702 Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v1.19.0: Lecture 12, Simulation, Control and Parameters (2026-11-23)
+.. dropdown:: v1.20.0: Lecture 13, Frames and Transforms (2026-11-28)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   - **Lecture 13**: the lecture page is rewritten from the slides: why
+     frames, a robot's frames and the frame tree, static and dynamic
+     broadcasters, listening for transforms, KDL frames, when a lookup fails,
+     and debugging frames, with the code of the ``l13_rosbot`` package.
+   - **Lecture 13**: interactive slides, a page you can try in the browser.
+   - **Lecture 13**: new quiz, exercises and references.
+   - **Glossary**: an L13 section.
+
+.. dropdown:: v1.19.0: Lecture 12, Simulation, Control and Parameters (2026-11-23)
+   :icon: tag
+   :class-container: sd-border-success
 
    - **Lecture 12**: new lecture: the ROSbot in Gazebo, the bridge, RViz, the
      robot's topics, simulation time and timers, a proportional controller
