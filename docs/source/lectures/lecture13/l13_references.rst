@@ -13,7 +13,7 @@ References
 
         Coordinate frames and why a robot needs several: the stories of a mobile robot, an arm and a car, the frames of REP 105, the ROSbot's frames and where they come from, the frame tree and tf2. Static broadcasters: the ``TransformStamped`` message, the dock frame, and the command-line publisher. Dynamic broadcasters: a turning mount that sends its transform 20 times a second. Listening: the buffer, ``lookupTransform``, the time to ask for, moving a point from ``laser`` to ``odom``, KDL frames, and the three tf2 exceptions. Debugging: ``view_frames``, ``tf2_echo``, RViz and five broken trees.
 
-        **Before the lecture**: update your copy of the course repository, start the simulation with the :doc:`ROSbot Simulation </setup/rosbot_simulation>` page, and build ``l13_rosbot``.
+        **Before the lecture**: update your copy of the course repository and build ``l13_rosbot``.
 
         **Before next class**: complete the L13 exercises and quiz, and read REP 105 and the ROS 2 Jazzy tf2 pages below.
 
@@ -37,6 +37,7 @@ References
     **ROS Enhancement Proposals**
 
     - Wim Meeussen. `REP 105: Coordinate Frames for Mobile Platforms <https://www.ros.org/reps/rep-0105.html>`_
+    - Tully Foote and Mike Purvis. `REP 103: Standard Units of Measure and Coordinate Conventions <https://www.ros.org/reps/rep-0103.html>`_
 
 
 .. dropdown:: Further Reading

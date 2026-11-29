@@ -1154,8 +1154,8 @@ source install/setup.bash</pre></div>
   <div class="box def"><span class="bt">Coordinate frame</span>An origin and three perpendicular axes, \(x\), \(y\) and \(z\). Positions and orientations are measured from the origin, along the axes.</div>
   <div class="cols" style="margin-top:14px;grid-template-columns:1.1fr .9fr">
     <ul class="pl">
-      <li><span class="tg">1</span><code class="fr">odom</code> and <span class="tg">2</span><code class="fr">base_link</code> are two frames, each an origin and three axes: \(x\) red, \(y\) green, \(z\) blue. By REP 103, right-handed: \(x\) forward, \(y\) left, \(z\) up on a robot.</li>
-      <li><span class="tg">2</span><code class="fr">base_link</code> is "rigidly attached to the mobile robot base" (REP 105). On the ROSbot it sits on the floor under the robot's center, 0.0425 m below the body and the wheel axles, and it moves and turns with the robot.</li>
+      <li><span class="tg">1</span><code class="fr">odom</code> and <span class="tg">2</span><code class="fr">base_link</code> are two frames, each an origin and three axes: \(x\) red, \(y\) green, \(z\) blue. By REP 103 <span class="cite" data-key="rep103">[4]</span>, right-handed: \(x\) forward, \(y\) left, \(z\) up on a robot.</li>
+      <li><span class="tg">2</span><code class="fr">base_link</code> is "rigidly attached to the mobile robot base" (REP 105 <span class="cite" data-key="rep105">[1]</span>). On the ROSbot it sits on the floor under the robot's center, 0.0425 m below the body and the wheel axles, and it moves and turns with the robot.</li>
       <li><span class="tg">3</span> is one point. Measured from <span class="tg">1</span>, it is at (<span id="fd-o"></span>) m; from <span class="tg">2</span>, at (<span id="fd-b"></span>) m. The dashed lines are the two measurements.</li>
     </ul>
 <div class="fv" id="fr-def-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" style="height:420px" role="img" aria-label="A 3D view of two frames, tagged 1 odom and 2 base_link, each with a red x axis, a green y axis and a blue z axis. base_link sits inside an almost transparent ROSbot, turned 35 degrees to the left. One orange point, tagged 3, floats above the floor and is joined to both origins by a dashed line."></div>
@@ -2548,6 +2548,7 @@ connection between 'map' and 'base_link'</pre>
     <li value="1">Wim Meeussen. REP 105: Coordinate Frames for Mobile Platforms. <a href="https://www.ros.org/reps/rep-0105.html" target="_blank" rel="noopener">https://www.ros.org/reps/rep-0105.html</a>.</li>
     <li value="2">Open Robotics. tf2. <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html" target="_blank" rel="noopener">https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html</a>. ROS 2 Documentation: Jazzy.</li>
     <li value="3">Open Robotics. Concepts: Tf2. <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html" target="_blank" rel="noopener">https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html</a>. ROS 2 Documentation: Jazzy.</li>
+    <li value="4">Tully Foote and Mike Purvis. REP 103: Standard Units of Measure and Coordinate Conventions. <a href="https://www.ros.org/reps/rep-0103.html" target="_blank" rel="noopener">https://www.ros.org/reps/rep-0103.html</a>.</li>
   </ol>
 </div></div></section>
 
@@ -2638,7 +2639,7 @@ connection between 'map' and 'base_link'</pre>
 <div id="modebadge" role="status"></div>
 
 <script>
-var BIB = {"ros2tf2":{"title":"tf2"},"rep105":{"title":"REP 105: Coordinate Frames for Mobile Platforms"},"ros2tf2concept":{"title":"Concepts: Tf2"}};
+var BIB = {"ros2tf2":{"title":"tf2"},"rep105":{"title":"REP 105: Coordinate Frames for Mobile Platforms"},"ros2tf2concept":{"title":"Concepts: Tf2"},"rep103":{"title":"REP 103: Standard Units of Measure and Coordinate Conventions"}};
 var TFTREE = {
  "logical_camera_link": {
   "parent": "base_link",
