@@ -604,6 +604,9 @@ svg [role="button"]:focus-visible{outline:3px solid var(--focus);outline-offset:
 /* data-hint-at="in": inside the figure's bottom-left corner (only where that corner is empty); "top": its top-left corner */
 .fighint{transition:opacity .4s} .fighint.gone{opacity:0}
 .fighint.in,.fighint.top{position:absolute;left:8px;z-index:3;margin:0} .fighint.in{bottom:6px} .fighint.top{top:6px}
+/* the instructions inside a 3D view are small (user, 2026-11-29: "Make the instruction font smaller in all 3D views (these are the purple text)"):
+   15 px, under the 20 px floor by the user's choice; check_frames.py skips them, as it skips .fvplay */
+.fv .fighint{font-size:15px;padding:1px 8px;border-width:1px}
 #whypop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38)}
 #whypop.on{display:flex}
 #whypop .whycard{background:var(--card);color:var(--ink);border:3px solid var(--follow);border-radius:12px;width:min(1500px,92vw);height:auto;max-height:86vh;overflow:auto;
@@ -1079,7 +1082,9 @@ source install/setup.bash</pre></div>
 .sttab{width:100%;border-collapse:collapse;font-size:22px} .sttab th{text-align:left;font-size:20px;color:var(--muted);font-weight:600;padding:3px 6px}
 .sttab td{padding:5px 6px;border-top:1px solid var(--plate-edge)} .sttab td.vv{text-align:right;width:74px}
 .sttab tr.pick td{background:var(--hl)} .sttab tr[role=button]:hover td{background:var(--hover)} .sttab tr.pick td:first-child{box-shadow:inset 5px 0 0 var(--live)}
+.fdcards{display:flex;flex-direction:column;gap:12px} .fdcards .tf3c{padding:8px 18px 8px} .fdcards .tf3c b{font-size:25px;color:var(--ink)} .fdcards .tf3c p{margin:2px 0 0}
 .stsay{font-size:25px;line-height:1.35;margin-top:10px;min-height:172px}
+.nw{white-space:nowrap} .fv-tag{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);margin:0} .tg.want{background:#16A34A;color:#fff} :root[data-theme="dark"] .tg.want{background:#57F287;color:#121820}
 .tv-ball{fill:var(--follow);stroke:var(--card);stroke-width:2} .tv-fov{fill:var(--live);fill-opacity:.08;stroke:var(--live);stroke-width:2;stroke-dasharray:7 6}
 .tv-frame.dim{opacity:.35}
 .tpcols{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
@@ -1118,7 +1123,7 @@ source install/setup.bash</pre></div>
 
 <section class="plate frame s1" id="why-rosbot" data-scene="coordinate-frames-3" data-name="Slide 5 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 5 of 91. Go to a slide">Slide 5 / 91</span></div>
   <h2>A robot drives to what it sees</h2><div class="fit"><div class="fitin">
-  <p class="goal">The camera sees a ball. To reach it, the robot needs the ball in its own frame and in the world.</p>
+  <p class="goal">The camera sees a ball. To drive to it, the robot needs where the ball is in the world.</p>
   <div class="story">
     <div class="fv" id="st1-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view, from three quarters behind, of the ROSbot on a grid in odom, with its camera's field of view on the floor, an orange ball ahead and to its left, and the axes of three frames: the camera, base_link and odom."></div>
     <div>
@@ -1167,21 +1172,22 @@ source install/setup.bash</pre></div>
 
 <section class="plate frame s1" id="fr-def" data-notitle data-scene="coordinate-frames-7" data-name="Slide 9 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 9 of 91. Go to a slide">Slide 9 / 91</span></div>
   <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
-  <div class="box def"><span class="bt">Coordinate frame</span>An origin and three perpendicular axes, \(x\), \(y\) and \(z\). Positions and orientations are measured from the origin, along the axes.</div>
-  <div class="cols" style="margin-top:14px;grid-template-columns:1.1fr .9fr">
-    <ul class="pl">
-      <li><code class="fr">odom</code> and <code class="fr">base_link</code> are two frames, each an origin and three axes: \(x\) red, \(y\) green, \(z\) blue. By REP 103 <span class="cite" data-key="rep103">[4]</span>, right-handed: \(x\) forward, \(y\) left, \(z\) up on a robot.</li>
-      <li><code class="fr">base_link</code> is "rigidly attached to the mobile robot base" (REP 105 <span class="cite" data-key="rep105">[1]</span>). On the ROSbot it sits on the floor under the robot's center, 0.0425 m below the body and the wheel axles, and it moves and turns with the robot.</li>
-      <li>The orange point is one point. Measured from <code class="fr">odom</code>, it is at (<span id="fd-o"></span>) m; from <code class="fr">base_link</code>, at (<span id="fd-b"></span>) m. The dashed lines are the two measurements.</li>
-    </ul>
-<div class="fv" id="fr-def-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" style="height:420px" role="img" aria-label="A 3D view of two frames, odom and base_link, each with a red x axis, a green y axis and a blue z axis. base_link sits inside an almost transparent ROSbot, turned 35 degrees to the left. One orange point floats above the floor and is joined to both origins by a dashed line."></div>
+  <div class="box def"><span class="bt">Coordinate frame</span>A point to measure from, and three perpendicular directions, \(x\), \(y\) and \(z\), fixed to something: the floor, the robot, a sensor. Positions and turns are measured from it. ROS frames are right-handed: \(x\) forward, \(y\) left, \(z\) up (REP 103 <span class="cite" data-key="rep103">[4]</span>).</div>
+  <!-- three short cards beside a larger view (user, 2026-11-29: "slide 9: improve the explanation, maybe present these in a better layout") -->
+  <div class="cols" style="margin-top:14px;grid-template-columns:1fr 1.05fr">
+    <div class="fdcards">
+      <div class="tf3c"><b>Two frames</b><p><code class="fr">odom</code> stays on the floor; <code class="fr">base_link</code> moves with the robot. The robot's pose is the pose of <code class="fr">base_link</code> in <code class="fr">odom</code>.</p></div>
+      <div class="tf3c"><b>base_link on the ROSbot</b><p>On the floor under the robot's center, fixed to the robot (REP 105 <span class="cite" data-key="rep105">[1]</span>).</p></div>
+      <div class="tf3c"><b>One point, two answers</b><p><code class="fr">odom</code>: (<span id="fd-o"></span>) m<br><code class="fr">base_link</code>: (<span id="fd-b"></span>) m</p></div>
+    </div>
+<div class="fv" id="fr-def-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" style="height:448px" role="img" aria-label="A 3D view of two frames, odom and base_link, each with a red x axis, a green y axis and a blue z axis. base_link sits inside an almost transparent ROSbot, turned 35 degrees to the left. One orange point floats above the floor and is joined to both origins by a dashed line."></div>
   </div>
 
 </div></div></section>
 
 <section class="plate frame s1" id="fr-hdr" data-scene="coordinate-frames-8" data-name="Slide 10 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 10 of 91. Go to a slide">Slide 10 / 91</span></div>
   <h2>Stamped messages name their frame</h2><div class="fit"><div class="fitin">
-  <p class="goal">A message with a header, a stamped type, carries the frame's name in <code>header.frame_id</code>. A bare <code class="ty">geometry_msgs/msg/Point</code> or <code class="ty">Pose</code> has no header and names no frame.</p>
+  <p class="goal">A position is only useful if you know which frame it was measured from. Stamped messages carry a header, and its <code>frame_id</code> names that frame. A plain <code class="ty">geometry_msgs/msg/Point</code> or <code class="ty">Pose</code> has no header, so it cannot tell you.</p>
   <div class="cols" style="grid-template-columns:1fr 1fr;align-items:stretch">
     <div class="box"><span class="bt">The <span class="termhover" data-out="fd-scan" data-cmd="ros2 topic echo --once /scan" data-type="sensor_msgs/msg/LaserScan" data-big="1" tabindex="0" aria-label="scan: the measured message on /scan">scan</span> of last class, on <code class="tp">/scan</code></span>
 <pre class="code" data-lang="text" data-hl="5" style="font-size:24px">header:
@@ -1484,9 +1490,9 @@ twist:
   <h2>Two topics carry the tree</h2><div class="fit"><div class="fitin">
   <p class="goal">There is no tree stored in one place. Nodes publish transforms, and every listener builds its own copy of the tree from two topics:</p>
   <table class="t">
-    <tr><th style="width:19%">Topic</th><th style="width:25%">Type</th><th>Publishers here</th><th style="width:22%">Late listeners</th></tr>
-    <tr><td><code class="tp">/tf_static</code></td><td><code class="ty">tf2_msgs/msg/<wbr>TFMessage</code></td><td><code class="nd">robot_state_publisher</code>, <code class="nd">logical_camera_frame</code></td><td>Get the last message: durability transient local.</td></tr>
-    <tr><td><code class="tp">/tf</code></td><td><code class="ty">tf2_msgs/msg/<wbr>TFMessage</code></td><td><code class="nd">ekf</code> (<code class="fr">base_link</code>), <code class="nd">robot_state_publisher</code> (the wheels)</td><td>Get only new messages: durability volatile.</td></tr>
+    <tr><th style="width:15%">Topic</th><th style="width:31%">Type</th><th>Publishers here</th><th style="width:22%">Late listeners</th></tr>
+    <tr><td><code class="tp">/tf_static</code></td><td><code class="ty">tf2_msgs/msg/TFMessage</code></td><td><code class="nd">robot_state_publisher</code>, <code class="nd">logical_camera_frame</code></td><td>Get the last message: durability transient local.</td></tr>
+    <tr><td><code class="tp">/tf</code></td><td><code class="ty">tf2_msgs/msg/TFMessage</code></td><td><code class="nd">ekf</code> (<code class="fr">base_link</code>), <code class="nd">robot_state_publisher</code> (the wheels)</td><td>Get only new messages: durability volatile.</td></tr>
   </table>
   <div class="box" style="margin-top:12px">A third publisher of <code class="tp">/tf</code>, <code class="nd">differential_drive_controller</code>, sends no transform here: its <code class="pm">enable_odom_tf</code> is false, so only <code class="nd">ekf</code> gives <code class="fr">base_link</code> a parent.</div>
 </div></div></section>
@@ -1527,7 +1533,9 @@ ros2 topic hz /tf_static</pre></div>
     <text class="sm" x="600" y="170">header.frame_id: odom, child_frame_id: base_link</text><text class="sm" x="600" y="204">pose, twist and their covariances</text>
   </svg>
   <div class="echo4" style="grid-template-columns:repeat(3,1fr)">
-    <div class="tf3c"><b>odom</b><p>A frame fixed to the floor, where the robot stood when <code class="nd">ekf</code> started.</p></div>
+    <!-- user, 2026-11-29: "is not accurate. If I spawn the robot somewhere else, does that become odom?" Yes: the course ekf (rosbot_localization config.yaml) sets no initial_state and fuses the wheel odometry pose, which starts at zero; the estimate starts at the robot's own
+         start (measured: with the robot at its start, tf2_echo gave the dock at (2.003, -1.997) in base_link and (2, -2) in odom); drift: REP 105 -->
+    <div class="tf3c"><b>odom</b><p>Its origin is the robot's pose when odometry started. Spawn the robot elsewhere, and <code class="fr">odom</code> starts there.</p></div>
     <div class="tf3c"><b>One estimate</b><p>20 times a second, <code class="nd">ekf</code> fuses the wheels and the IMU into the pose of <code class="fr">base_link</code> in <code class="fr">odom</code>.</p></div>
     <div class="tf3c"><b>Sent twice</b><p>On <code class="tp">/odometry/filtered</code> for nodes, and on <code class="tp">/tf</code> for tf2.</p></div>
   </div>
@@ -1753,8 +1761,9 @@ toMsg(const tf2::Quaternion &amp; in)
 <section class="plate frame s2" id="st-late" data-scene="static-broadcasters-11" data-name="Slide 37 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 37 of 91. Go to a slide">Slide 37 / 91</span></div>
   <h2>Static frames wait for late readers</h2><div class="fit"><div class="fitin">
   <!-- tf2_echo instead of a listener node, which Section 3 teaches (user, 2026-11-29: "slide 36: we have not covered listener yet ... keep this
-       slide but rewrite it"). Measured 2026-11-29 in a private simulation: tf2_echo base_link dock, three runs (scratchpad late1 to late3). -->
-  <p class="goal"><code>tf2_echo</code>, started after the dock node, still gets the dock, as long as the dock node runs. A listener node behaves the same way (<span class="go" data-go="listening-for-transforms-3">slide 53</span>). <span class="try">try it</span></p>
+       slide but rewrite it"). Measured 2026-11-29 in a private simulation: tf2_echo base_link dock, three runs (scratchpad late1 to late3). RViz (2026-11-29, from its source, ros2/rviz jazzy frame_info.cpp and tf2 static_cache.cpp): a chain of
+       static transforms has latest time zero, and the TF display refreshes a frame whose time is zero, so it never reaches Frame Timeout. -->
+  <p class="goal"><code>tf2_echo</code>, started after the dock node, still gets the dock while the node runs; so does a listener node (<span class="go" data-go="listening-for-transforms-3">slide 53</span>). RViz keeps showing <code class="fr">dock</code> after the node stops: static frames never time out. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns: 1fr 1.2fr">
     <ol class="csteps" id="la-list">
       <li><b><code>tf2_echo</code> starts first</b>, then the dock node.</li>
@@ -1762,9 +1771,9 @@ toMsg(const tf2::Quaternion &amp; in)
       <li><b>The dock node is stopped</b>, then <code>tf2_echo</code> starts.</li>
     </ol>
     <div>
-      <svg id="la-svg" class="tv" viewBox="0 0 560 190" style="width: 100%" role="img" aria-label="Two time lines. The upper one shows when the dock node runs, the lower one when tf2_echo runs and what it finds."></svg>
+      <svg id="la-svg" class="tv" viewBox="0 0 560 166" style="width: 100%" role="img" aria-label="Two time lines. The upper one shows when the dock node runs, the lower one when tf2_echo runs and what it finds."></svg>
       <pre class="code" data-lang="text" id="la-out" style="font-size: 20px; min-height: 140px; margin-top: 8px"></pre>
-      <div class="box concl" id="la-say" style="margin-top: 8px; min-height: 84px"></div>
+      <div class="box concl" id="la-say" style="margin-top: 8px; min-height: 74px"></div>
     </div>
   </div>
 </div></div></section>
@@ -1834,7 +1843,7 @@ from 'odom' to 'dock'</pre>
   <h2>A mount that turns left and right</h2><div class="fit"><div class="fitin">
   <!-- what pan_link is, and the robot driving while it turns (user, 2026-11-29: "you should give a better explanation about the pan_link frame.
        What is it about? In slide 42, I want you to drive the robot while showing the pan_link frame moving"; "use A, and T next to the sliders") -->
-  <p class="goal"><code class="fr">pan_link</code> is a camera mount on a motor that turns it left and right, so the robot can look around. It sits 0.25 m above <code class="fr">base_link</code> and rides with the robot. Chosen for this example: the ROSbot has no such mount. <span class="try">try it</span></p>
+  <p class="goal"><code class="fr">pan_link</code> is a camera mount on a motor that turns it left and right, so the robot can look around. It sits 0.25 m above <code class="fr">base_link</code> and moves with the robot. Chosen for this example: the ROSbot has no such mount. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1fr 1fr">
     <div class="fv" id="pan3d" style="height:380px" role="img" aria-label="A 3D view of the ROSbot driving forward from the odom frame, with the axes of odom, base_link and pan_link. pan_link, above the robot, turns left and right while the robot drives."></div>
     <div>
@@ -1966,7 +1975,8 @@ private:
 <section class="plate frame s3" id="dy-stop" data-scene="dynamic-broadcasters-11" data-name="Slide 50 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 50 of 91. Go to a slide">Slide 50 / 91</span></div>
   <h2>When the broadcaster stops</h2><div class="fit"><div class="fitin">
   <!-- the layout of the static late-reader slide, with tf2_echo (user, 2026-11-29: "slide 49: rewrite in a similar way like slide 36"); outputs
-       from figures/data/tf_echo_pan_stopped.txt (tf2_echo odom pan_link) and tf_echo_pan_new_after.txt, unchanged but for the line breaks -->
+       from figures/data/tf_echo_pan_stopped.txt (tf2_echo odom pan_link) and tf_echo_pan_new_after.txt, unchanged but for the line breaks. RViz (ros2/rviz jazzy tf_display.cpp, frame_info.cpp): a frame whose
+       time stops changing is gray after a third of Frame Timeout, fades in the last third and is hidden past it; GP2's rosbot.rviz sets 15 s -->
   <p class="goal">A dynamic frame needs its node. When the node stops, <code>tf2_echo</code> shows two things, depending on when it started. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns: 1fr 1.2fr">
     <ol class="csteps" id="ds-list">
@@ -1974,7 +1984,7 @@ private:
       <li><b>The mount node stops</b>, then <code>tf2_echo</code> starts.</li>
     </ol>
     <div>
-      <svg id="ds-svg" class="tv" viewBox="0 0 560 190" style="width: 100%" role="img" aria-label="Two time lines. The upper one shows when the mount node runs, the lower one when tf2_echo runs and what it finds."></svg>
+      <svg id="ds-svg" class="tv" viewBox="0 0 560 166" style="width: 100%" role="img" aria-label="Two time lines. The upper one shows when the mount node runs, the lower one when tf2_echo runs and what it finds."></svg>
       <pre class="code" data-lang="text" id="ds-out" style="font-size: 20px; height: 128px; margin-top: 8px"></pre>
       <div class="box concl" id="ds-say" style="margin-top: 8px; min-height: 100px"></div>
     </div>
@@ -4157,6 +4167,9 @@ function framesView(box, opt){
         cam.position.lerpVectors(p0, P, e); controls.target.lerpVectors(t0, T, e); controls.update(); dirty = true; draw();
         if (u < 1) requestAnimationFrame(step); else { tw = null; if (done) done(); } })(st); },
     /* zoomTo(point, dist): fly to dist from a point, keeping the current direction of view */
+    /* zoomFixed(pt, dist): zoom on pt from the opening view's direction, whatever the current view (user, 2026-11-29, slides 5 to 7: "When
+       clicking on a frame from the table, always use the same view when zooming in") */
+    zoomFixed:function(pt, dist, done){ var d = new THREE.Vector3(home[0] - aim[0], home[1] - aim[1], home[2] - aim[2]).normalize().multiplyScalar(dist); this.fly([pt[0] + d.x, pt[1] + d.y, pt[2] + d.z], pt, done); },
     zoomTo:function(pt, dist, done){ var d = cam.position.clone().sub(controls.target).normalize().multiplyScalar(dist); this.fly([pt[0] + d.x, pt[1] + d.y, pt[2] + d.z], pt, done); }};
 }
 /* a listing explained step by step: <ol class="csteps" data-for="PRE-ID"><li data-l="20-23">...</li></ol>. A click (Enter, Space) on a
@@ -4184,7 +4197,7 @@ function armModel(group, o){
     p.col.forEach(function(c, i){ var q = A.palette[c]; col[3*i] = q[0]; col[3*i+1] = q[1]; col[3*i+2] = q[2]; });
     var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.setIndex(p.idx); g.computeVertexNormals();
-    if (o.wire){ wireOf(links[p.link], g, lines, o.gray ? shells : null); return; }
+    if (o.wire){ wireOf(links[p.link], g, lines, o.gray ? shells : null, o.faint); return; }
     links[p.link].add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.55, metalness:0.1}))); }); }
   function mat(k, f){ var n = A.links[k].length - 1, a = Math.max(0, Math.min(n, Math.floor(f))), b = Math.min(n, a + 1), u = Math.max(0, Math.min(1, f - a));
     var m0 = A.links[k][a], m1 = A.links[k][b], m = m0.map(function(v, i){ return v + (m1[i] - v) * u; });   /* a blend of two frames 1/30 s apart */
@@ -4213,7 +4226,7 @@ function teslaModel(group, o){
       var rim = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.62, R * 0.62, 0.03, 32), rm); rim.position.y = out * (sz.y / 2 - 0.02); host.add(rim);
       for (var sp = 0; sp < 5; sp++){ var b = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.02, R * 1.2), rm); b.rotation.y = sp * 2 * Math.PI / 5; b.position.y = out * (sz.y / 2 + 0.002); host.add(b); }
       wheels.push({g:host, r:R}); }
-    if (o.wire){ wireOf(host, g, lines); return; }
+    if (o.wire){ wireOf(host, g, lines, null, o.faint); return; }
     host.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors:true, roughness:k === "Body" ? 0.32 : 0.9, metalness:k === "Body" ? 0.25 : 0, side:THREE.DoubleSide}))); }); }
   /* roll(d): the wheels turned by a distance d driven forward, rolling without slipping */
   return {lines:lines, build:build, rims:rims, roll:function(d){ wheels.forEach(function(w){ w.g.rotation.y = d / w.r; }); }};
@@ -4221,10 +4234,68 @@ function teslaModel(group, o){
 /* wireOf(host, g, lines): a wireframe of geometry g (its edges where faces meet at more than 24 degrees) over a faint shell in the
    model's own colors; the line materials go into lines, so a slide can recolor them with the theme (user, 2026-11-28: "Use
    wireframes for slides 6 (only the robot in wireframe) and 7 too (only the car in wireframe)") */
-function wireOf(host, g, lines, shells){   /* shells: a list to collect the shell materials, drawn in one gray instead of the model's colors */
-  var sm = new THREE.MeshLambertMaterial({vertexColors:!shells, transparent:true, opacity:shells ? 0.3 : 0.22, depthWrite:false, side:THREE.DoubleSide}); if (shells) shells.push(sm);
+function wireOf(host, g, lines, shells, faint){   /* shells: a list to collect the shell materials, drawn in one gray instead of the model's colors */
+  /* faint: the ROSbot's look on slide 5 (framesView's opacity 0.05 and wire 0.16, edges past 30 degrees), so the three stories match (user,
+     2026-11-29: "slides 6 and 7: Can you draw the arm and the vehicle in the same wireframe style as the robot (slide 5)") */
+  var sm = new THREE.MeshLambertMaterial({vertexColors:!shells, transparent:true, opacity:faint ? 0.05 : (shells ? 0.3 : 0.22), depthWrite:false, side:THREE.DoubleSide}); if (shells) shells.push(sm);
   host.add(new THREE.Mesh(g, sm));
-  var lm = new THREE.LineBasicMaterial({transparent:true, opacity:0.7}); lines.push(lm); host.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 24), lm)); }
+  /* faint may also be {line, angle}: the arm's outline, stronger lines at more edges (user, 2026-11-29, slide 6: "put wireframes on all edges of
+     the robotic arm (the contour). Do not color the links or color all links the same color") */
+  var fl = faint && faint.line || 0.16, fa = faint && faint.angle || 30;
+  var lm = new THREE.LineBasicMaterial({transparent:true, opacity:faint ? fl : 0.7, depthWrite:!faint}); lines.push(lm); host.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, faint ? fa : 24), lm)); }
+
+/* arrowSet(V, box, o): the arrows of a story (user, 2026-11-29: "slides 5, 6, 7 ... I want some arrows to be drawn on the 3D view. For
+   instance: we know where the ball is ... (arrow)"). set([{a, b, tag, want}]) draws one arrow per item from point a to point b (meters,
+   the view's world): a known transform as a dotted violet arrow, the one the robot computes (want) as a dotted green arrow, the green of
+   slide 19's chain. Each arrow carries its tag (a digit or "?") in a free spot beside the line (placeTags). o.r: the shaft's radius, o.head: the head's length, in meters. */
+function arrowSet(V, box, o){
+  function hideTag(A){ A.tag.style.display = "none"; A.tag.style.left = A.tag.style.top = ""; }   /* a hidden tag keeps no place, so a return looks like the first showing */
+  var NDASH = 24, pool = [], items = [], up = new THREE.Vector3(0, 1, 0);
+  /* drawn over everything (user, 2026-11-29, slide 6: "some dashed lines are hidden by the stand that holds the cube"): no depth test, drawn last */
+  var kM = new THREE.MeshLambertMaterial({depthTest:false, depthWrite:false}), wM = new THREE.MeshLambertMaterial({depthTest:false, depthWrite:false});
+  var cyl = new THREE.CylinderGeometry(1, 1, 1, 12), cone = new THREE.ConeGeometry(1, 1, 16);
+  function arrow(){ var g = new THREE.Group(), shaft = [], i;
+    for (i = 0; i < NDASH; i++){ var m = new THREE.Mesh(cyl, kM); m.renderOrder = 10; g.add(m); shaft.push(m); }
+    var hd = new THREE.Mesh(cone, kM); hd.renderOrder = 10; g.add(hd); V.scene.add(g);
+    var t = document.createElement("span"); t.className = "tg fv-tag"; t.setAttribute("aria-hidden", "true"); box.appendChild(t);
+    return {g:g, shaft:shaft, hd:hd, tag:t}; }
+  function place(A, it){ var a = new THREE.Vector3().fromArray(it.a), b = new THREE.Vector3().fromArray(it.b), d = b.clone().sub(a), L = d.length();
+    A.g.visible = L > 1e-4; if (!A.g.visible){ hideTag(A); return; } A.tag.style.display = "";
+    /* every arrow is dotted (user, 2026-11-29: "Make the new arrows thinner and dotted"): short dashes, about 3 shaft widths long, at most
+       NDASH of them; the color and the tag tell a known arrow (violet) from the computed one (green, "?") */
+    var dir = d.clone().normalize(), q = new THREE.Quaternion().setFromUnitVectors(up, dir), H = Math.min(o.head, L * 0.4), body = L - H, mat = it.want ? wM : kM;
+    var n = Math.max(2, Math.min(NDASH, Math.round(body / (o.r * 6))));
+    A.shaft.forEach(function(m, i){ m.visible = i < n; if (!m.visible) return; var seg = body / (2 * n - 1), s0 = 2 * i * seg;
+      m.material = mat; m.quaternion.copy(q); m.scale.set(o.r, seg, o.r); m.position.copy(a).addScaledVector(dir, s0 + seg / 2); });
+    A.hd.material = mat; A.hd.quaternion.copy(q); A.hd.scale.set(o.r * 3, H, o.r * 3); A.hd.position.copy(a).addScaledVector(dir, body + H / 2);
+    A.tag.textContent = it.tag; A.tag.classList.toggle("want", !!it.want); A.mid = a.clone().addScaledVector(dir, L / 2); A.a = a; A.b = b; }
+  /* the tags go after the frame names (a microtask runs once draw() has placed them): each tag tries points along its arrow, the middle
+     first, then toward either end, on either side of the line, and takes the first spot inside the view that touches no frame name, no
+     hint or button and no tag placed before it */
+  V.onDraw(function(dk){ kM.color.set(dk ? "#B794F6" : "#6D28D9");   /* the known arrows in violet (user, 2026-11-29: "change the color of the dashed arrows ... to purple"); not the hints' fuchsia (--act), which means "do this" */ wM.color.set(dk ? "#57F287" : "#16A34A"); Promise.resolve().then(placeTags); });
+  function placeTags(){ V.cam.updateMatrixWorld(); var W = box.clientWidth, Hh = box.clientHeight, used = [], bb = box.getBoundingClientRect(), k = bb.width ? W / bb.width : 1;
+    [].forEach.call(box.querySelectorAll(".fv-name, .fighint, button"), function(e){ if (!e.offsetWidth || e.style.display === "none") return; var r = e.getBoundingClientRect();
+      used.push([(r.left - bb.left) * k, (r.top - bb.top) * k, r.width * k, r.height * k]); });
+    function px(v){ var p = v.clone().project(V.cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * Hh, p.z]; }
+    function free(x, y, w, h){ return x >= 2 && y >= 2 && x + w <= W - 2 && y + h <= Hh - 2 && !used.some(function(u){ return x < u[0] + u[2] + 2 && x + w + 2 > u[0] && y < u[1] + u[3] + 2 && y + h + 2 > u[1]; }); }
+    pool.forEach(function(A, i){ if (i >= items.length || !A.g.visible || !A.a){ hideTag(A); return; }
+      A.tag.style.display = ""; var w = A.tag.offsetWidth || 32, h = A.tag.offsetHeight || 32, pa = px(A.a), pb = px(A.b);
+      if (pa[2] > 1 && pb[2] > 1){ hideTag(A); return; }
+      var dx = pb[0] - pa[0], dy = pb[1] - pa[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, best = null;
+      [0.5, 0.38, 0.62, 0.26, 0.74, 0.15, 0.85].some(function(f){ var mx = pa[0] + dx * f, my = pa[1] + dy * f;
+        return [22, 44, 66].some(function(off){ return [1, -1].some(function(sd){ var cx = mx + nx * off * sd, cy = my + ny * off * sd;
+          if (free(cx - w / 2, cy - h / 2, w, h)){ best = [cx, cy]; return true; } return false; }); }); });
+      if (!best){ hideTag(A); return; }   /* no free spot in the view: the side text still names the arrow */
+      used.push([best[0] - w / 2, best[1] - h / 2, w, h]); A.tag.style.left = Math.round(best[0]) + "px"; A.tag.style.top = Math.round(best[1]) + "px"; }); }
+  /* fit(): a center and a distance that keep every arrow in view, for zoomTo (picking a row frames its whole chain, not one frame) */
+  function fit(){ var P = []; items.forEach(function(it){ P.push(it.a, it.b); }); if (!P.length) return null;
+    var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; P.forEach(function(p){ for (var k = 0; k < 3; k++){ lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } });
+    var c = [0, 1, 2].map(function(k){ return (lo[k] + hi[k]) / 2; }), rad = 0; P.forEach(function(p){ rad = Math.max(rad, Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2])); });
+    var half = Math.min(V.cam.fov, 2 * Math.atan(Math.tan(V.cam.fov * Math.PI / 360) * V.cam.aspect) * 180 / Math.PI) * Math.PI / 360;
+    return [c, Math.max(o.min || 0, 1.25 * rad / Math.sin(half))]; }
+  return {fit:fit, set:function(list){ items = list; while (pool.length < list.length) pool.push(arrow());
+    pool.forEach(function(A, i){ if (i < list.length) place(A, list[i]); else { A.g.visible = false; hideTag(A); } }); }};
+}
 
 /* storyPlayer(btn, host, dur, fn): a Play/Pause button for an animation of dur seconds; fn(u) draws it at u in [0, 1]. It runs only
    while its slide is on screen, shows the end at once under "reduce motion", and rewinds when the slide is left. */
@@ -4605,7 +4676,11 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
       var bt = prod.querySelector("button");
       bt._card = function(){ var f = window.katex ? katex.renderToString(lhs + " = " + F.join(" \\cdot "), {throwOnError:false, macros:KMACROS}) : lhs;
         return {head:"Where " + B + " is in " + A, label:"The product", hint:"term",
-          html:"<div class='prodpop'>" + f + "</div><p style='margin:10px 0 0'>One factor per lit edge, from " + A + " to " + B + ": a step down the tree is the transform as stored, a step up its inverse (−1).</p>"}; };
+          html:"<div class='prodpop'>" + f + "</div><p style='margin:10px 0 0'>One factor per lit edge, from " + A + " to " + B + ": a step down the tree is the transform as stored, a step up its inverse (−1).</p>" +
+          /* what T is and how the order works (user, 2026-11-29: "do the multiplications happen in the order written? From left to right? What is T?") */
+          "<ul style='margin:8px 0 0;padding-left:1.2em'><li>Each <i>T</i> is a transform: a rotation and a translation, written as a 4 × 4 matrix. <sup>X</sup><i>T</i><sub>Y</sub> is where frame Y is in frame X.</li>" +
+          "<li>The order is fixed: each factor's lower name is the next one's upper name. Swapping two factors gives a wrong answer.</li>" +
+          "<li>The grouping is free: multiplying left to right or right to left gives the same matrix. Applied to a point, the rightmost factor acts first.</li></ul>"}; };
       deckCard(bt);
       /* the formula on one line (user, 2026-11-28: "make the popup width long enough so it can show the full formula on one line. Feel free
          to adjust the text size"): once the card is open, the card takes the window's width and the formula shrinks in steps until it fits (the longest path, 7 factors, comes out near half size) */
@@ -4649,21 +4724,26 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   V.onDraw(function(d){ bm.color.set(d ? "#E39158" : "#B5622A"); });
   /* kept simple, without the optical frame (user, 2026-11-28: "rewrite the text from the bottom box. Do not talk about
      oak_rgb_camera_optical_frame. Keep it simple") */
-  var SAY = ["The camera measures the ball from where it sits: \\(x\\) straight ahead, \\(y\\) to its left. It sees 60° across and 36° up and down. Play: these numbers change at every step.",
-             "<code class='fr'>base_link</code> is the robot's body. The robot steers in this frame: turn until the ball is straight ahead, then drive.",
-             "<code class='fr'>odom</code> stays put while the robot drives. The ball does not move, so its <code class='fr'>odom</code> numbers never change."];
+  /* the arrows of each row (user, 2026-11-29: "slides 5,6,7 ... some arrows drawn on the 3D view"): solid, what is known; dashed "?", what
+     the robot computes by chaining them */
+  var SAY = ["<span class='tg'>1</span> The camera sees the ball and measures where it is. Play: these numbers change as the robot drives.",
+             "<span class='tg'>2</span> The camera is bolted to the robot. From where the camera is on the robot <span class='tg'>2</span> and where the ball is in the camera <span class='tg'>1</span>, the robot computes <span class='nw'><span class='tg want'>?</span>,</span> where the ball is in <code class='fr'>base_link</code>.",
+             "<span class='tg'>3</span> Odometry says where the robot is in <code class='fr'>odom</code>. From where the robot is <span class='tg'>3</span>, where the camera is on it <span class='tg'>2</span> and where the ball is in the camera <span class='tg'>1</span>, the robot computes <span class='nw'><span class='tg want'>?</span>,</span> where the ball is in <code class='fr'>odom</code>."];
+  var arrows = arrowSet(V, box, {r:0.0025, head:0.03});
   var tab = storyTable(document.getElementById("st1-tab"), [{n:1, name:"camera"}, {n:2, name:"base_link"}, {n:3, name:"odom"}], function(i){ cur = i; show(); zoomRow(); });
-  /* the camera row: seen from in front of the camera and to its left, 45 degrees around and 15 degrees up, 0.41 m away (user, 2026-11-28:
-     "I want this view when I select camera frame"); the other rows keep the direction of the current view */
+  /* every row zooms on its frame from the opening view's direction (user, 2026-11-29: "always use the same view when zooming in"); this
+     replaced the camera row's close-up of 2026-11-28 */
   function zoomRow(){ var B = pose(u), C = TF.compose(B, CAM);
-    if (cur === 0){ var r = 0.41, el = 15 * Math.PI / 180, hz = r * Math.cos(el) / Math.SQRT2; V.fly(TF.apply(C, [hz, hz, r * Math.sin(el)]), C.t); return; }
-    V.zoomTo([C.t, B.t, [0, 0, 0]][cur], [0.45, 0.5, 0.6][cur]); }
+    /* zoom on the picked frame, always from the opening view's direction (user, 2026-11-29) */
+    V.zoomFixed([C.t, B.t, [0, 0, 0]][cur], [0.45, 0.5, 0.6][cur]); }
   function pose(v){ var tTurn = 0.3, th = v < tTurn ? head * v / tTurn : head, d = v < tTurn ? 0 : dist * (v - tTurn) / (1 - tTurn);
     return TF.planar(START[0] + d * Math.cos(head), START[1] + d * Math.sin(head), th); }
   function show(){ var B = pose(u), C = TF.compose(B, CAM);
     fov.set(C);
     V.place(B); V.show({camera:C, base_link:B, odom:TF.planar(0, 0, 0)}, 0.12);
     tab.set(0, TF.apply(TF.inverse(C), BALL)); tab.set(1, TF.apply(TF.inverse(B), BALL)); tab.set(2, BALL); tab.pick(cur);
+    var A1 = {a:C.t, b:BALL, tag:"1"}, A2 = {a:B.t, b:C.t, tag:"2"}, A3 = {a:[0, 0, 0], b:B.t, tag:"3"};
+    arrows.set([[A1], [A1, A2, {a:B.t, b:BALL, tag:"?", want:true}], [A1, A2, A3, {a:[0, 0, 0], b:BALL, tag:"?", want:true}]][cur]);
     say.innerHTML = SAY[cur]; mathIn(say); V.touch(); }
   /* Play views the scene from behind the robot and follows it (user, 2026-11-28: "slide 5: view from the back of the robot when pressing
      play button"): 0.85 m behind base_link and 0.6 m up, looking 0.45 m ahead of it */
@@ -4679,7 +4759,7 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
 (function(){
   var box = document.getElementById("st2-3d"); if (!box || !window.ARM) return;
   var arm = null, F0 = 0, F1 = ARM.links[0].length - 1, cur = 0, f = F0, say = document.getElementById("st2-say");
-  var V = framesView(box, {model:function(g){ arm = armModel(g, {wire:true, gray:true}); return arm; }, floor:2, len:0.12, cam:[-2.55, -1.95, 1.45], aim:[0.25, -0.45, 0.8], maxDist:8});
+  var V = framesView(box, {model:function(g){ arm = armModel(g, {wire:true, gray:true, faint:{line:0.35, angle:12}}); return arm; }, floor:2, len:0.12, cam:[-2.55, -1.95, 1.45], aim:[0.25, -0.45, 0.8], maxDist:8});
   if (!V || !arm) return;
   var TL = ARM.tool.link, tip = new THREE.Vector3().fromArray(ARM.tool.tip), camP = new THREE.Vector3().fromArray(ARM.tool.cam), look = new THREE.Vector3().fromArray(ARM.tool.look).normalize();
   /* the camera's and the fingertips' axes, fixed on the gripper: x along the gripper, z across it, from one finger pad to the other
@@ -4708,7 +4788,7 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   var low = CUBE[2] - S / 2;   /* the stand's top: the cube's bottom face */
   var smat = new THREE.MeshStandardMaterial({roughness:0.8}), stand = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, low), smat);   /* a square pedestal, its top just under the cube */
   stand.rotation.z = Math.atan2(OW.y, OW.x); stand.position.set(CUBE[0], CUBE[1], low / 2); V.scene.add(stand);
-  V.onDraw(function(d){ cbm.color.set(d ? "#FF6B6B" : "#C62828"); mat.color.set(d ? "#E39158" : "#B5622A"); smat.color.set(d ? "#5E6A77" : "#A9B3BE"); arm.lines.forEach(function(m){ m.color.set(d ? "#AEB8C3" : "#9AA6B2"); }); arm.shells.forEach(function(m){ m.color.set(d ? "#8A96A3" : "#C9D1D9"); }); });
+  V.onDraw(function(d){ cbm.color.set(d ? "#FF6B6B" : "#C62828"); mat.color.set(d ? "#E39158" : "#B5622A"); smat.color.set(d ? "#5E6A77" : "#A9B3BE"); arm.lines.forEach(function(m){ m.color.set(d ? "#C9D4DF" : "#34506E"); }); arm.shells.forEach(function(m){ m.color.set(d ? "#8A96A3" : "#C9D1D9"); });   /* every link's shell one gray; the lines slate */ });
   /* the room's frame (user, 2026-11-28: "slide 6: we need a world frame"): on the floor 1.6 m along the base's x and 0.9 m along
      its -y, right of the stand in the opening view; its axes parallel to the base's; chosen for this example. The base is at the scene's
      origin, so world sits at (1.6, -0.9, 0) in base. */
@@ -4716,18 +4796,21 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   /* its field of view (user, 2026-11-28: "slides 6 and 7: show the 3d fov of the cameras"): 60 by 36 degrees, the OAK camera's of slide 5,
      chosen for this example; 0.6 m long, past the cube */
   var fov2 = fovFrustum(V, Math.PI / 3, 2 * Math.atan(Math.tan(Math.PI / 6) * 720 / 1280), 0.6);
-  var SAY = ["The camera rides on the gripper. It measures the cube from there, so its numbers change at every step of the motion.",
-             "<code class='fr'>end_effector_link</code> is the point between the fingers, with no part of its own. Play: the arm brings the cube to \\((0, 0, 0)\\) here. To grasp it, the gripper also needs the cube's orientation: a frame of its own.",
-             "The base is bolted to the floor. The cube does not move, so its numbers in <code class='fr'>base</code> stay the same.",
-             "<code class='fr'>world</code> is fixed to the room, here at a corner of the cell. The base is bolted at a known place in it, so a second arm or a conveyor placed in <code class='fr'>world</code> can use the same numbers for the cube."];
+  var SAY = ["<span class='tg'>1</span> The camera is mounted on the gripper and measures the cube from there, so its numbers change at every step of the motion.",
+             "<span class='tg'>2</span> From where the camera is fixed on the gripper <span class='tg'>2</span> and where the cube is in the camera <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is from <code class='fr'>end_effector_link</code>.",
+             "<span class='tg'>3</span> The joint angles say where the gripper is in <code class='fr'>base</code>. With that, where the camera is on it <span class='tg'>2</span> and where the cube is in the camera <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is in <code class='fr'>base</code>.",
+             "<span class='tg'>4</span> The base is bolted at a known place in the room. From that <span class='tg'>4</span> and the chain <span class='tg'>3</span>, <span class='tg'>2</span>, <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is in <code class='fr'>world</code>."];
+  var arrows = arrowSet(V, box, {r:0.0035, head:0.045});
   var tab = storyTable(document.getElementById("st2-tab"), [{n:1, name:"camera"}, {n:2, name:"end_effector_link"}, {n:3, name:"base"}, {n:4, name:"world"}], function(i){ cur = i; show();
-    /* world (user, 2026-11-28: "use this view for the world frame", with a picture): seen from beyond world, on the line from the base
-       through it, 4.1 m from the base and 17 degrees up, so world sits under the base and the stand to the left */
-    if (i === 3){ V.fly([3.41, -1.92, 1.2], [0.35, -0.2, 0.05]); return; }
-    var T = [frameAt(camP, f, LOCC), frameAt(tip, f), TF.planar(0, 0, 0)][i]; V.zoomTo(T.t, [0.45, 0.45, 1.1][i]); });
+    /* world: the same fixed-direction zoom as the other rows (user, 2026-11-29), which replaced its own view of 2026-11-28 */
+    /* zoom on the picked frame, always from the opening view's direction (user, 2026-11-29) */
+    var T = [frameAt(camP, f, LOCC), frameAt(tip, f), TF.planar(0, 0, 0), WORLD][i]; V.zoomFixed(T.t, [0.45, 0.45, 1.1, 2.5][i]); });
   function show(){ arm.pose(f); var C = frameAt(camP, f, LOCC), G = frameAt(tip, f), B = TF.planar(0, 0, 0), map = {};
     var names = ["camera", "end_effector_link", "base", "world"], Ts = [C, G, B, WORLD]; Ts.forEach(function(T, i){ map[names[i]] = T; });
     fov2.set(C); V.show(map, 0.12); Ts.forEach(function(T, i){ tab.set(i, TF.apply(TF.inverse(T), CUBE)); }); tab.pick(cur);
+    var A1 = {a:C.t, b:CUBE, tag:"1"}, A2 = {a:G.t, b:C.t, tag:"2"}, A3 = {a:B.t, b:G.t, tag:"3"}, A4 = {a:WORLD.t, b:B.t, tag:"4"};
+    arrows.set([[A1], [A1, A2, {a:G.t, b:CUBE, tag:"?", want:true}], [A1, A2, A3, {a:B.t, b:CUBE, tag:"?", want:true}],
+      [A1, A2, A3, A4, {a:WORLD.t, b:CUBE, tag:"?", want:true}]][cur]);
     say.innerHTML = SAY[cur]; mathIn(say); V.touch(); }
   /* while the arm moves, the camera glides from the opening view to a view from above, beyond the stand, that ends on the cube between
      the fingers (user, 2026-11-28: "I want the camera to move and end on this view when we Play", with a screenshot): about 55 degrees
@@ -4746,7 +4829,7 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   var box = document.getElementById("st3-3d"); if (!box || !window.TESLA) return;
   var LANE = -1.75, PED = [26.5, -0.6, 0], X1 = 25 - 3 - (TESLA.meta.length_mm - TESLA.meta.rear_overhang_mm) / 1000, CAM = TF.compose(TF.ID, {t:[1.57, 0, 1.32], q:[0, 0, 0, 1]});
   var cur = 0, x = 0, say = document.getElementById("st3-say"), car = null;
-  var V = framesView(box, {model:function(g){ car = teslaModel(g, {wire:true}); return car; }, floor:1, len:1.1, cam:[-6.8, -9.4, 4.3], aim:[4.6, -0.8, 0.3], maxDist:90, near:0.1, far:300, minDist:1});
+  var V = framesView(box, {model:function(g){ car = teslaModel(g, {wire:true, faint:{line:0.35, angle:12}}); return car; }, floor:1, len:1.1, cam:[-6.8, -9.4, 4.3], aim:[4.6, -0.8, 0.3], maxDist:90, near:0.1, far:300, minDist:1});
   if (!V) return;
   var road = new THREE.Group(); V.scene.add(road);
   function plane(w, h, cx, cy, z, m){ var p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.position.set(cx, cy, z); road.add(p); return p; }
@@ -4756,16 +4839,20 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   for (var j = -3; j <= 3; j += 1) plane(3, 0.45, 26.5, j, 0.005, paint);   /* the crosswalk's stripes, 25 m to 28 m */
   var ped = new THREE.Group(), legs = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 1.35, 20), body), headM = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), body);
   legs.rotation.x = Math.PI / 2; legs.position.z = 0.68; headM.position.z = 1.52; ped.add(legs); ped.add(headM); ped.position.set(PED[0], PED[1], 0); V.scene.add(ped);
-  V.onDraw(function(d){ asphalt.color.set(d ? "#4A525C" : "#9AA1AA"); paint.color.set(d ? "#C9D1D9" : "#FFFFFF"); body.color.set(d ? "#E39158" : "#B5622A"); car.lines.forEach(function(m){ m.color.set(d ? "#E4EAF0" : "#1E2935"); }); car.rims.forEach(function(m){ m.color.set(d ? "#C2CAD3" : "#A9B3BE"); }); });
+  V.onDraw(function(d){ asphalt.color.set(d ? "#4A525C" : "#9AA1AA"); paint.color.set(d ? "#C9D1D9" : "#FFFFFF"); body.color.set(d ? "#E39158" : "#B5622A"); car.lines.forEach(function(m){ m.color.set(d ? "#FFFFFF" : "#000000"); });   /* black in light mode, white in dark (user, 2026-11-29) */ car.rims.forEach(function(m){ m.color.set(d ? "#C2CAD3" : "#A9B3BE"); }); });
   /* its field of view (user, 2026-11-28): 60 by 36 degrees as on slides 5 and 6, chosen for this example; 30 m long, past the crosswalk */
   var fov3 = fovFrustum(V, Math.PI / 3, 2 * Math.atan(Math.tan(Math.PI / 6) * 720 / 1280), 30);
-  var SAY = ["The camera looks forward from behind the windshield, 1.32 m above the road. Play: its numbers shrink as the car drives up.",
-             "<code class='fr'>base_link</code> sits on the road under the rear axle. The car plans its stop in this frame: how far ahead, how far to the side.",
-             "<code class='fr'>map</code> is fixed to the road. The pedestrian stands still, so the <code class='fr'>map</code> numbers stay the same while the car drives."];
+  var SAY = ["<span class='tg'>1</span> The camera behind the windshield, 1.32 m above the road, measures the pedestrian. Play: the numbers shrink as the car drives up.",
+             "<span class='tg'>2</span> The camera is mounted at a known place on the car. From where the camera is on the car <span class='tg'>2</span> and where the pedestrian is in the camera <span class='tg'>1</span>, the car computes <span class='nw'><span class='tg want'>?</span>,</span> where the pedestrian is in <code class='fr'>base_link</code>, to plan its stop.",
+             "<span class='tg'>3</span> Localization says where the car is on the map. From where the car is <span class='tg'>3</span>, where the camera is on it <span class='tg'>2</span> and where the pedestrian is in the camera <span class='tg'>1</span>, the car computes <span class='nw'><span class='tg want'>?</span>,</span> where the pedestrian is on the <code class='fr'>map</code>."];
+  var arrows = arrowSet(V, box, {r:0.04, head:0.5});   /* thick: the chain spans 26 m, framed whole */
   var tab = storyTable(document.getElementById("st3-tab"), [{n:1, name:"camera"}, {n:2, name:"base_link"}, {n:3, name:"map"}], function(i){ cur = i; show();
-    var B = TF.planar(x, LANE, 0), T = [TF.compose(B, CAM), B, TF.planar(0, 0, 0)][i]; V.zoomTo(T.t, [4, 5, 6][i]); });
+    /* zoom on the picked frame (user, 2026-11-29: "slide 7: clicking on the frame from the table does not zoom on the frame") */
+    var B = TF.planar(x, LANE, 0), T = [TF.compose(B, CAM), B, TF.planar(0, 0, 0)][i]; V.zoomFixed(T.t, [4, 5, 6][i]); });   /* always from the opening view's direction */
   function show(){ var B = TF.planar(x, LANE, 0), C = TF.compose(B, CAM), Ts = [C, B, TF.planar(0, 0, 0)], map = {camera:C, base_link:B, map:Ts[2]};
     V.place(B); car.roll(x); fov3.set(C); V.show(map, 1.1); Ts.forEach(function(T, i){ tab.set(i, TF.apply(TF.inverse(T), PED)); }); tab.pick(cur);
+    var P1 = PED, A1 = {a:C.t, b:P1, tag:"1"}, A2 = {a:B.t, b:C.t, tag:"2"}, A3 = {a:[0, 0, 0], b:B.t, tag:"3"};   /* the arrows end where the table's numbers point: the pedestrian's feet */
+    arrows.set([[A1], [A1, A2, {a:B.t, b:P1, tag:"?", want:true}], [A1, A2, A3, {a:[0, 0, 0], b:P1, tag:"?", want:true}]][cur]);
     say.innerHTML = SAY[cur]; V.touch(); }
   /* a smooth start and stop: x = X1 (3 v^2 - 2 v^3) */
   /* Play keeps the view the user set (user, 2026-11-28: "slide 7: keep this view while we press Play"): the camera and its target move
@@ -4867,7 +4954,7 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   function pick(n){ var c = C[n]; items.forEach(function(li, i){ li.classList.toggle("on", i === n); li.setAttribute("aria-pressed", i === n); }); sv.innerHTML = "";
     [["dock node", 50, c.dock], ["tf2_echo", 120, c.lis]].forEach(function(r, i){ mk("text", {x:8, y:r[1] - 16, style:"font:600 21px var(--sans);fill:var(--slate)"}, r[0]); mk("line", {x1:20, x2:540, y1:r[1], y2:r[1], style:"stroke:var(--plate-edge);stroke-width:4;stroke-linecap:round"});
       mk("line", {x1:r[2][0], x2:r[2][1], y1:r[1], y2:r[1], style:"stroke:" + (i ? "var(--live)" : "var(--follow)") + ";stroke-width:10;stroke-linecap:round"}); });
-    verdictMark(sv, 33, 174, !!c.ok); mk("text", {x:54, y:181, style:"font:400 21px var(--sans);fill:var(--ink)"}, c.ok ? "tf2_echo gets the dock" : "tf2_echo never gets the dock");
+    verdictMark(sv, 33, 150, !!c.ok); mk("text", {x:54, y:157, style:"font:400 21px var(--sans);fill:var(--ink)"}, c.ok ? "tf2_echo gets the dock" : "tf2_echo never gets the dock");
     mk("text", {x:540, y:22, "text-anchor":"end", style:"font:400 19px var(--sans);fill:var(--muted)"}, "time");
     out.innerHTML = c.t.split("\n").map(function(l){ return "<span class='cl'>" + l.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>"; }).join(""); say.innerHTML = c.s; }
   items.forEach(function(li, n){ li.setAttribute("role", "button"); li.tabIndex = 0; li.addEventListener("click", function(){ pick(n); });
@@ -4927,13 +5014,13 @@ TERMS["pan-per"] = {title:"Period <i>T</i>", label:"The mount's motion", html:"T
   var sv = document.getElementById("ds-svg"), list = document.getElementById("ds-list"); if (!sv) return;
   var NSS = "http://www.w3.org/2000/svg", out = document.getElementById("ds-out"), say = document.getElementById("ds-say"), items = [].slice.call(list.children);
   var C = [
-    {node:[20, 300], lis:[100, 520], t:'At time 231.852000000\n- Translation: [1.680, 0.000, 0.250]\nAt time 231.852000000\n- Translation: [1.680, 0.000, 0.250]', v:"tf2_echo repeats a stale transform", s:"tf2_echo prints the last transform, with the same time, again and again. Nothing warns you: check the time."},
+    {node:[20, 300], lis:[100, 520], t:'At time 231.852000000\n- Translation: [1.680, 0.000, 0.250]\nAt time 231.852000000\n- Translation: [1.680, 0.000, 0.250]', v:"tf2_echo repeats a stale transform", s:"tf2_echo prints the last transform, with the same time, again and again. Check the time. With the course RViz setup, RViz grays pan_link out after 5 s and hides it after 15 s."},
     {node:[20, 200], lis:[260, 520], t:'Waiting for transform base_link ->\n pan_link: Invalid frame ID "pan_link"\npassed to canTransform argument\nsource_frame - frame does not exist', v:"tf2_echo never finds pan_link", s:"/tf keeps no old messages for late readers, unlike /tf_static."}];
   function mk(t, a, txt){ var e = document.createElementNS(NSS, t); for (var n in a) e.setAttribute(n, a[n]); if (txt) e.textContent = txt; sv.appendChild(e); }
   function pick(n){ var c = C[n]; items.forEach(function(li, i){ li.classList.toggle("on", i === n); li.setAttribute("aria-pressed", i === n); }); sv.innerHTML = "";
     [["mount node", 50, c.node], ["tf2_echo", 120, c.lis]].forEach(function(r, i){ mk("text", {x:8, y:r[1] - 16, style:"font:600 21px var(--sans);fill:var(--slate)"}, r[0]); mk("line", {x1:20, x2:540, y1:r[1], y2:r[1], style:"stroke:var(--plate-edge);stroke-width:4;stroke-linecap:round"});
       mk("line", {x1:r[2][0], x2:r[2][1], y1:r[1], y2:r[1], style:"stroke:" + (i ? "var(--live)" : "var(--follow)") + ";stroke-width:10;stroke-linecap:round"}); });
-    verdictMark(sv, 33, 174, false); mk("text", {x:54, y:181, style:"font:400 21px var(--sans);fill:var(--ink)"}, c.v);
+    verdictMark(sv, 33, 150, false); mk("text", {x:54, y:157, style:"font:400 21px var(--sans);fill:var(--ink)"}, c.v);
     mk("text", {x:540, y:22, "text-anchor":"end", style:"font:400 19px var(--sans);fill:var(--muted)"}, "time");
     out.innerHTML = c.t.split("\n").map(function(l){ return "<span class='cl'>" + l.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>"; }).join(""); say.innerHTML = c.s; }
   items.forEach(function(li, n){ li.setAttribute("role", "button"); li.tabIndex = 0; li.addEventListener("click", function(){ pick(n); });
