@@ -1481,24 +1481,30 @@ A lookup says where a frame is. More often, you have a point, such as a lidar re
 Moving a Point by Hand
 """"""""""""""""""""""
 
-The lidar sees a point at (-1.82, -0.58) m in ``laser``. Carry it up the tree to ``odom``, one step at a time.
+The lidar sees a point at (-1.82, -0.58) m in ``laser``. Three steps carry it to ``odom``.
+
+#. **In** ``laser``: the lidar's numbers. The lidar measures 1.91 m along a beam at -162.2°: the point is at (-1.82, -0.58, 0) m in ``laser``, arrow 1. The frame's :math:`x` points backward, so the point is ahead of the robot, to its left.
+#. **To** ``base_link``: four URDF links. From the URDF: ``body_link`` 0.0425 m up (2a), ``cover_link`` 0.0603 m up (2b), ``rplidar_link`` 0.02 m ahead (2c), ``laser`` 0.0285 m up, turned 180° (2d). Together: turn 180°, add (0.020, 0, 0.131), since 0.0425 + 0.0603 + 0.0285 = 0.131. With 1, they give the point in ``base_link``: (1.84, 0.58, 0.13) m.
+#. **To** ``odom``: odometry. Odometry puts ``base_link`` at (1.680, 0, 0) m in ``odom``, turned 77.7° (3). Turn the point by 77.7°, then add (1.680, 0, 0) m: 3, 2 and 1 give the point in ``odom``, (1.50, 1.92, 0.13) m. The wall's face is at y = 1.95 m.
+
+.. figure:: /_static/images/l13/point_chain_links_3d.png
+   :width: 100%
+   :alt: Left, the three steps with the second open: From the URDF, body_link 0.0425 m up (2a), cover_link 0.0603 m up (2b), rplidar_link 0.02 m ahead (2c), laser 0.0285 m up, turned 180 degrees (2d); together, turn 180 degrees, add (0.020, 0, 0.131); with 1, they give the point, (1.84, 0.58, 0.13) m. Right, a close 3D view of the see-through ROSbot from its right side, with small axes for base_link, body_link, cover_link, rplidar_link and laser stacked up its middle, violet arrows tagged 2a to 2d between them, a violet dotted arrow tagged 1 from laser toward the point, and a green dotted arrow with a question mark from base_link toward the point.
+
+   Step 2, up close: the four links of the URDF between ``base_link`` and ``laser``.
 
 .. figure:: /_static/images/l13/point_chain_3d.png
    :width: 100%
-   :alt: Left, three steps, the third picked: In laser, the lidar's own numbers; To base_link, turn 180 degrees, add (0.020, 0, 0.131); To odom, turn 77.7 degrees, add (1.680, 0, 0). Under them a box reads: In odom, (1.50, 1.92, 0.13) m; 3 (odometry), 2 and 1 give the question mark; the wall's face is at y = 1.95 m. Right, a 3D view of the hall with the odom frame at the front left, the see-through ROSbot at the right with its laser and base_link frames, and an orange point on a gray wall. Violet dotted arrows, tagged 1, 2 and 3, join laser to the point (1), base_link to laser (2) and odom to base_link (3). A green dotted arrow tagged with a question mark joins odom to the point.
+   :alt: Left, the three steps with the third open: odometry puts base_link at (1.680, 0, 0) m in odom, turned 77.7 degrees (3); turn the point by 77.7 degrees, then add (1.680, 0, 0) m; 3, 2 and 1 give the point, (1.50, 1.92, 0.13) m; the wall's face is at y = 1.95 m. Right, a 3D view of the hall with the odom frame at the front left, the see-through ROSbot at the right with its laser and base_link frames, and an orange point on a gray wall. Violet dotted arrows, tagged 1, 2 and 3, join laser to the point (1), base_link to laser (2) and odom to base_link (3). A green dotted arrow tagged with a question mark joins odom to the point.
 
-   The last step: the frames and transforms that carry the point to ``odom``. Violet arrows are known, and the green arrow is computed from them.
+   Step 3: the frames and transforms that carry the point to ``odom``. Violet arrows are known, and the green arrow is computed from them.
 
-#. **In** ``laser``: the lidar's own numbers, (-1.82, -0.58, 0.00) m. This is arrow 1, what the lidar measures.
-#. **To** ``base_link``: turn 180°, add (0.020, 0, 0.131). Arrow 2 is where the lidar sits on the robot, from the URDF. From 2 and 1, the point is at (1.84, 0.58, 0.13) m in ``base_link``.
-#. **To** ``odom``: turn 77.7°, add (1.680, 0, 0). Arrow 3 is where odometry puts the robot. From 3, 2 and 1, the point is at (1.50, 1.92, 0.13) m in ``odom``.
-
-The wall's face is at y = 1.95 m. In the interactive slides, you click each step: the 3D view draws the frames that step uses and the arrows that join them, and the box shows the numbers.
+In the interactive slides, the three steps start closed; a click opens one, and the 3D view draws the frames it uses and the arrows that join them. Step 2 looks at the robot up close.
 
 Coding the Nearest Point Together
 """""""""""""""""""""""""""""""""
 
-Take the nearest return of each scan and move it from ``laser`` to ``odom``.
+The node finds the obstacle nearest to the lidar in each scan and asks tf2 where it is in ``odom``, the frame fixed to the room. In ``odom``, the obstacle keeps its numbers while the robot drives.
 
 .. list-table::
    :widths: 25 75
@@ -1512,24 +1518,96 @@ Take the nearest return of each scan and move it from ``laser`` to ``odom``.
    * - Executable
      - ``nearest_point_exe``
 
-- **tf2 knows the lidar.** The node subscribes to ``/scan``, and never adds 0.020 m or turns 180° itself.
-- **Skip the robot.** 22 of 3000 beams hit the robot itself, 0.05 to 0.083 m away. The node skips returns closer than 0.3 m.
+#. **Find the nearest return.** Keep the smallest of the 3000 ranges in a ``/scan`` message. Skip ``inf`` (no hit) and ranges of 0.3 m or less (the robot's own body: 22 beams hit it, 0.05 to 0.083 m away, measured in the simulation).
+#. **Make it a point.** Range :math:`r` and beam angle :math:`\theta` give :math:`x = r\cos\theta`, :math:`y = r\sin\theta` in ``laser``, at the scan's time.
+#. **Move it to** ``odom``. tf2 moves the point with the robot's pose at the scan's time. The node never adds 0.020 m or turns 180°.
 
-Step 1: Find the Nearest Return
-"""""""""""""""""""""""""""""""
+The Class's Three Data Members
+""""""""""""""""""""""""""""""
+
+``nearest_point_node.hpp``, the private part: one callback and three members, each with its own job.
 
 .. code-block:: cpp
-   :caption: src/nearest_point_node.cpp, lines 24 to 37
+   :caption: include/l13_rosbot/nearest_point_node.hpp, lines 25 to 31
    :linenos:
-   :lineno-start: 24
-   :emphasize-lines: 5-6, 7-9, 12-14
+   :lineno-start: 25
 
+     private:
+       void scan_callback(const sensor_msgs::msg::LaserScan &scan);
+       tf2_ros::Buffer buffer_;              // keeps the transforms
+       tf2_ros::TransformListener listener_; // fills the buffer
+       rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr
+           scan_subscription_;
+   };
+
+- Line 26: ``scan_callback`` runs once per scan and does the work; ``nearest_point_node.cpp`` defines it (Steps 1 to 4).
+- Line 27: ``buffer_`` keeps every transform the node hears, for the last 10 s (the default), so it can answer for a past time.
+- Line 28: ``listener_`` subscribes to ``/tf`` and ``/tf_static`` and puts each transform in ``buffer_``.
+- Lines 29 and 30: ``scan_subscription_`` receives the ``/scan`` messages of the lidar.
+
+The Constructor Builds Them
+"""""""""""""""""""""""""""
+
+The constructor names the node and builds the members in the order they are declared: buffer, listener, subscription.
+
+.. code-block:: cpp
+   :caption: include/l13_rosbot/nearest_point_node.hpp, lines 14 to 23
+   :linenos:
+   :lineno-start: 14
+
+   class NearestPointNode : public rclcpp::Node {
+     public:
+       NearestPointNode()
+           : rclcpp::Node{"nearest_point_node"}, buffer_{get_clock()},
+             listener_{buffer_},
+             scan_subscription_{
+                 create_subscription<sensor_msgs::msg::LaserScan>(
+                     "scan", rclcpp::SensorDataQoS{},
+                     std::bind(&NearestPointNode::scan_callback, this,
+                               std::placeholders::_1))} {}
+
+- Lines 14 to 17: a ``NearestPointNode`` is an ``rclcpp::Node`` named ``nearest_point_node``.
+- Line 17: ``buffer_`` gets the node's clock: it reads time the way the node does, simulated time here.
+- Line 18: ``listener_`` gets the buffer it fills. It needs ``buffer_`` to exist first: it is declared after it.
+- Lines 19 to 21: subscribe to ``/scan``. ``rclcpp::SensorDataQoS`` is the QoS for sensor streams: best effort (a lost message is not sent again), keep the last 5 messages.
+- Lines 22 and 23: ``std::bind`` makes each message call ``scan_callback`` on this node; ``_1`` is the message.
+
+Step 1: Test Every Beam
+"""""""""""""""""""""""
+
+``nearest_point_node.cpp``: the callback looks at the range of every beam and keeps the ones that count.
+
+.. code-block:: cpp
+   :caption: src/nearest_point_node.cpp, lines 20 to 29
+   :linenos:
+   :lineno-start: 20
+
+   void NearestPointNode::scan_callback(
+       const sensor_msgs::msg::LaserScan &scan) {
+       // The nearest return. A beam that hit nothing is inf: it is not a
+       // distance. A return closer than robot_reach_m hit the robot.
        double nearest_m{std::numeric_limits<double>::infinity()};
        double angle_rad{0.0};
        for (std::size_t i{0}; i < scan.ranges.size(); ++i) {
            const double range_m{scan.ranges[i]};
            if (std::isfinite(range_m) && range_m > robot_reach_m &&
                range_m < nearest_m) {
+
+- Lines 20 and 21: ``scan_callback`` gets one ``LaserScan``: about 3000 ranges, one per beam, all measured in the lidar's frame.
+- Lines 24 and 25: ``nearest_m`` starts at infinity, so the first real range is nearer. ``angle_rad`` will hold the nearest beam's angle.
+- Lines 26 and 27: ``i`` counts the beams; ``range_m`` is beam ``i``'s range, in meters.
+- Lines 28 and 29: a range counts if it is finite (``inf``: the beam hit nothing), beyond ``robot_reach_m`` (0.3 m, line 17: closer returns hit the robot), and nearer than the best so far.
+
+Step 2: Keep the Nearest Beam
+"""""""""""""""""""""""""""""
+
+A beam that passes the test becomes the nearest so far. After the loop, the nearest return is known, or the scan had none.
+
+.. code-block:: cpp
+   :caption: src/nearest_point_node.cpp, lines 30 to 37
+   :linenos:
+   :lineno-start: 30
+
                nearest_m = range_m;
                angle_rad = scan.angle_min +
                            static_cast<double>(i) * scan.angle_increment;
@@ -1539,41 +1617,75 @@ Step 1: Find the Nearest Return
            return; // no return in this scan
        }
 
-- Lines 28 and 29: skip ``inf`` (no hit) and returns closer than ``robot_reach_m`` (the robot).
-- Lines 30 to 32: the nearest return so far, and its beam's angle.
-- Lines 35 to 37: no return in this scan means no point, so the callback stops.
+- Line 30: keep its range, the nearest so far.
+- Lines 31 and 32: keep its angle. The first beam points at ``angle_min``; beam ``i`` is ``i`` steps of ``angle_increment`` further.
+- Lines 35 to 37: if no beam hit anything, ``nearest_m`` is still infinity: there is no point to move, and the callback returns.
 
-Step 2: Move the Point to odom
-""""""""""""""""""""""""""""""
+Step 3: Make It a Point in laser
+""""""""""""""""""""""""""""""""
+
+Lines 41 and 42 turn the nearest range and angle into a point; a ``PointStamped`` holds it with its frame and time.
 
 .. code-block:: cpp
-   :caption: src/nearest_point_node.cpp, lines 39 to 46
+   :caption: src/nearest_point_node.cpp, lines 38 to 42
    :linenos:
-   :lineno-start: 39
-   :emphasize-lines: 2, 3-4, 7-8
+   :lineno-start: 38
 
+       // The point in the lidar's frame, at the time of the scan.
        geometry_msgs::msg::PointStamped in_laser{};
        in_laser.header = scan.header; // frame laser, the scan's stamp
        in_laser.point.x = nearest_m * std::cos(angle_rad);
        in_laser.point.y = nearest_m * std::sin(angle_rad);
+
+- Line 39: a ``geometry_msgs::msg::PointStamped``: a point and a header, which names the point's frame and time.
+- Line 40: the scan's own header: frame ``laser``, the time of the scan. tf2 reads both.
+- Lines 41 and 42: the range :math:`r` and angle :math:`\theta` become :math:`x = r\cos\theta` and :math:`y = r\sin\theta` in ``laser``. :math:`z` stays 0: the lidar scans a plane.
+
+.. figure:: /_static/images/l13/point_polar.png
+   :width: 60%
+   :alt: A top view of the laser frame, x to the right in red and y up in green. An orange arrow labeled r = 1.91 m goes from the origin down and to the left to a point. An arc from the x axis, labeled theta = -162.2 degrees, turns to the arrow. Dashed lines drop from the point to the axes, labeled x = -1.82 and y = -0.58.
+
+   The point of "Moving a Point by Hand": :math:`r = 1.91` m, :math:`\theta = -162.2°`.
+
+Step 4: Move It to odom
+"""""""""""""""""""""""
+
+tf2 does the arithmetic of "Moving a Point by Hand": it chains the transforms from the point's frame to ``odom``.
+
+.. code-block:: cpp
+   :caption: src/nearest_point_node.cpp, lines 43 to 58
+   :linenos:
+   :lineno-start: 43
+
        try {
            // Wait at most 0.1 s for the robot's pose at that time.
            const auto in_odom{buffer_.transform(
                in_laser, "odom", tf2::durationFromSec(0.1))};
+           RCLCPP_INFO_STREAM_THROTTLE(
+               get_logger(), *get_clock(), 1000,
+               std::fixed << std::setprecision(2) << "nearest point: "
+                          << in_laser.header.frame_id << " ("
+                          << in_laser.point.x << ", "
+                          << in_laser.point.y << "), odom ("
+                          << in_odom.point.x << ", " << in_odom.point.y
+                          << ")");
+       } catch (const tf2::TransformException &error) {
+           RCLCPP_WARN_STREAM(get_logger(),
+                              "point dropped: " << error.what());
+       }
 
-- Line 40: the scan's header: frame ``laser``, and the time of the scan. tf2 moves the point from this frame.
-- Lines 41 and 42: from range and angle to :math:`x` and :math:`y` in ``laser``.
-- Lines 45 and 46: to ``odom``, at the scan's time. The call waits at most 0.1 s for that transform.
-
-The point's header says which frame it is in. If the header names the wrong frame, tf2 moves it from the wrong place, with no error.
+- Lines 45 and 46: ``transform`` returns the point in ``odom``: it looks up the point's frame, ``laser``, in ``odom`` at the header's time and multiplies.
+- Line 46: the robot's pose at the scan's time may not be in the buffer yet: wait at most 0.1 s for it.
+- Lines 47 to 54: print the point in ``laser`` and in ``odom``, at most once a second (``THROTTLE``, 1000 ms).
+- Lines 43 and 55 to 57: if tf2 cannot answer in time, it throws an exception (line 55): warn, drop this point, and wait for the next scan.
 
 Right Frame, Wrong Frame
 """"""""""""""""""""""""
 
-The same scan point, at (-1.82, -0.58), moved to ``odom`` twice: once with the right frame in its header, once with a wrong one.
+Line 40 of ``nearest_point_node.cpp`` copies the scan's header, so tf2 knows the numbers were measured in ``laser``. A header that names another frame moves the same numbers with that frame's transforms.
 
-- **Right: the header says** ``laser``. The point in ``odom`` is (1.50, 1.92) m. It is on the wall: its face is at y = 1.95 m.
-- **Wrong: the header says** ``base_link``. The point in ``odom`` is (1.86, -1.90) m, in the empty hall: no wall stands there. tf2 raises no error, because the frame exists.
+- **Right:** ``in_laser.header = scan.header;``. In ``odom``: (1.50, 1.92) m. tf2 turns the point by ``laser``'s 180°, then by the robot's pose: it lands on the wall, whose face is at y = 1.95 m.
+- **Wrong:** if the code wrote ``in_laser.header.frame_id = "base_link";``. In ``odom``: (1.86, -1.90) m. tf2 skips ``laser``'s 180° turn: the point lands behind the robot, in the empty hall. No error: ``base_link`` exists, so tf2 cannot tell.
 
 .. figure:: /_static/images/l13/wrong_frame_3d.png
    :width: 100%
@@ -1586,12 +1698,12 @@ In the interactive slides, two buttons switch between the right and the wrong ca
 KDL Frames
 ^^^^^^^^^^
 
-tf2 did the multiplication for the listener. KDL, a library of frames, lets a node do it itself, with transforms it gets without a listener.
+So far, tf2 found the transforms and multiplied them for the node. KDL, the Kinematics and Dynamics Library, gives a node that math as C++ types: a ``KDL::Frame`` holds one transform, and ``*`` chains two frames or moves a point. This part rebuilds the nearest-point node with KDL: it reads the URDF and the odometry itself, multiplies the frames in its own code, and gets the same point in ``odom``, with no listener.
 
 A KDL Frame Is a Transform
 """"""""""""""""""""""""""
 
-KDL, the Kinematics and Dynamics Library, stores a transform as a ``KDL::Frame``. A node turns poses into frames, multiplies them, and turns the result back into a pose.
+**The goal:** where a lidar point on the wall is in ``odom``. Odometry gives ``base_link`` in ``odom``, and the URDF gives ``laser`` in ``base_link``. KDL [4]_ stores each as a ``KDL::Frame``: their product is ``laser`` in ``odom``, which moves the point. A node turns poses into frames, multiplies them, and turns the result back into a pose.
 
 The robot's pose here is chosen for this example, so the numbers come out round: ``base_link`` at (1, 1) m in ``odom``, turned 90°. ``laser`` in ``base_link`` is the URDF's. In the math below, :math:`{}^{A}T_{B}` is the pose of frame :math:`B` in frame :math:`A`.
 
@@ -2085,11 +2197,12 @@ The next lecture is **Robot Autonomy Architecture**, on Tuesday, December 8, 202
 Before then:
 
 - Complete the L13 :doc:`exercises <l13_exercises>` and :doc:`quiz <l13_quiz>` on ReadTheDocs.
-- Read `REP 105 <https://www.ros.org/reps/rep-0105.html>`_ [2]_ and `ROS 2 Jazzy: tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_ [4]_.
+- Read `REP 105 <https://www.ros.org/reps/rep-0105.html>`_ [2]_ and `ROS 2 Jazzy: tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_ [5]_.
 
 Also: :doc:`GP2 </assignments/gp2>`, due December 11, uses this lecture in Week 2: the checkpoint frames (R7) and the camera-to-``odom`` transform (R10).
 
 .. [1] Tully Foote and Mike Purvis. REP 103: Standard Units of Measure and Coordinate Conventions. https://www.ros.org/reps/rep-0103.html.
 .. [2] Wim Meeussen. REP 105: Coordinate Frames for Mobile Platforms. https://www.ros.org/reps/rep-0105.html.
 .. [3] Open Robotics. Concepts: Tf2. https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html. ROS 2 Documentation: Jazzy.
-.. [4] Open Robotics. tf2. https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html. ROS 2 Documentation: Jazzy.
+.. [4] Orocos Project. Kinematics and Dynamics Library (KDL). https://www.orocos.org/kdl.
+.. [5] Open Robotics. tf2. https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html. ROS 2 Documentation: Jazzy.

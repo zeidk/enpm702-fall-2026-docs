@@ -39,6 +39,10 @@ References
     - Wim Meeussen. `REP 105: Coordinate Frames for Mobile Platforms <https://www.ros.org/reps/rep-0105.html>`_
     - Tully Foote and Mike Purvis. `REP 103: Standard Units of Measure and Coordinate Conventions <https://www.ros.org/reps/rep-0103.html>`_
 
+    **Libraries**
+
+    - Orocos Project. `Kinematics and Dynamics Library (KDL) <https://www.orocos.org/kdl>`_
+
 
 .. dropdown:: Further Reading
     :class-container: sd-border-secondary
