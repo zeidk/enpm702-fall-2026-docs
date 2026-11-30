@@ -1354,24 +1354,22 @@ The third argument of ``lookupTransform`` is the time you ask for, and its value
    buffer_.lookupTransform("odom", "laser", stamp,
        rclcpp::Duration::from_seconds(0.1));
 
-.. list-table::
-   :header-rows: 1
-   :widths: 30 20 50
-
-   * - Case
-     - Call 1
-     - Calls 2 and 3
-   * - **Not here yet**
-     - never
-     - Call 2 throws; call 3 waits up to 0.1 s, then throws.
-   * - **In the buffer**
-     - always
-     - tf2 interpolates.
-   * - **Dropped**
-     - never
-     - Both throw.
+#. **Call 1.** ``tf2::TimePointZero`` asks for the newest time both frames have, so it is always **in the buffer**. That time can lag by up to 50 ms, plus the time a message takes to arrive: ``base_link`` arrives every 0.05 s (20 times a second), and ``base_link`` to ``laser`` is static.
+#. **Call 2.** ``stamp`` is when the scan was taken. In the last 10 s, it is **in the buffer**, and tf2 interpolates (next part). An older stamp was **dropped**; a stamp newer than the newest transform is **not here yet**. Both cases throw ``tf2::ExtrapolationException``.
+#. **Call 3.** The same stamp, with a 0.1 s timeout. If the transform is **not here yet**, the call waits up to 0.1 s for it, then throws if it never came. Otherwise, it acts like call 2.
 
 Call 1 answers whenever both frames are in the buffer, so the dock listener uses it. A sensor's data belongs to its own time, so a node that moves a scan point asks for the scan's stamp, as in calls 2 and 3.
+
+How tf2 Interpolates
+""""""""""""""""""""
+
+The buffer rarely holds a transform at exactly the time you ask for. tf2 then takes the two stored just before and just after, and assumes the robot moved steadily between them. In this example, chosen for the numbers, ``base_link`` is stored at 2.20 s (x 1.00 m, heading 10.0°) and at 2.25 s (x 1.02 m, heading 11.0°), and a node asks for 2.23 s:
+
+#. **How far along.** 2.23 s is 0.03 s after 2.20 s, in a 0.05 s gap: 0.03 / 0.05 = 0.6 of the way.
+#. **Position.** 0.6 of the way from 1.00 m to 1.02 m: 1.00 + 0.6 × 0.02 = 1.012 m.
+#. **Heading.** 0.6 of the way from 10.0° to 11.0°: 10.0 + 0.6 × 1.0 = 10.6°.
+
+tf2 moves the position along a straight line and turns the rotation at a steady rate (slerp). The robot of the example drives at 0.4 m/s and turns at 20°/s; 0.05 s is the gap between two of the 20 transforms a second.
 
 A Missing Frame, Then the Dock
 """"""""""""""""""""""""""""""
@@ -1842,10 +1840,10 @@ Three Tools
 
 Three tools show the tree that is really running: ``view_frames`` writes it to a PDF, ``rqt_tf_tree`` draws it in a window, and RViz shows the frames in 3D.
 
-Draw the Running Tree with view_frames
-""""""""""""""""""""""""""""""""""""""
+Tool #1: view_frames
+""""""""""""""""""""
 
-It listens for 5 s, then writes a PDF of the tree in the current folder.
+``view_frames`` draws the running tree: it listens for 5 s, then writes a PDF of the tree in the current folder.
 
 .. code-block:: bash
 
@@ -1880,27 +1878,27 @@ With the simulation and our four nodes, the PDF has 27 arrows. A static transfor
 
 In the interactive slides, you click an arrow of this list to see its numbers.
 
-Draw the Live Tree with rqt_tf_tree
-"""""""""""""""""""""""""""""""""""
+Tool #2: rqt_tf_tree
+""""""""""""""""""""
 
-``rqt_tf_tree`` draws the tree in a window, and its Refresh button draws it again. No file is written.
+``rqt_tf_tree`` draws the live tree in a window. Its Refresh button, the second in the toolbar, draws the tree again whenever you like. ``view_frames`` cannot: it writes one PDF and stops. ``rqt_tf_tree`` writes no file.
 
 .. code-block:: bash
 
    ros2 run rqt_tf_tree rqt_tf_tree
 
-.. figure:: /_static/images/l13/rqt_tf_tree.png
+.. figure:: /_static/images/l13/rqt_tf_tree_window.png
    :width: 100%
-   :alt: rqt_tf_tree's drawing of the simulation's tree, in black on white. odom is at the top, then base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: the four range sensors, camera_mount_link, cover_link, imu_link and the four wheels. Below camera_mount_link is oak_link with its camera and IMU frames; below cover_link are rplidar_link and laser. Each arrow lists its broadcaster, default_authority, and its average rate, buffer length and oldest and newest transform times. The average rates of this run are 21.084 a second for odom to base_link, 17.708 for each wheel, and 10000.0 for every static transform.
+   :alt: The rqt window titled rqt_tf_tree__RosTfTree - rqt, with a panel named TF Tree. Its toolbar has, from the left, the Clear TF Buffer and Refresh TF Tree buttons, the checked boxes Highlight and Fit, the Fit in view button and, on the right, four save and load buttons. Below, the tree of the simulation: odom at the top, then base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: the four wheels, the four range sensors, camera_mount_link, cover_link and imu_link. Below camera_mount_link is oak_link with the camera's frames; below cover_link are rplidar_link and laser. Each arrow lists its broadcaster, default_authority, and its average rate, buffer length and oldest and newest transform times. The average rates of this run are 20.108 a second for odom to base_link, 17.416 for each wheel, and 10000.0 for every static transform.
 
-   The tree as ``rqt_tf_tree`` draws it, with the simulation alone.
+   The ``rqt_tf_tree`` window, with the simulation alone. The title bar and border are drawn on the capture.
 
 Each arrow lists what ``view_frames`` prints too. This run had the simulation alone, so ``dock`` and ``pan_link`` are not in it.
 
-See the Frames in 3D with RViz
-""""""""""""""""""""""""""""""
+Tool #3: RViz
+"""""""""""""
 
-RViz on the running simulation, with our four nodes. Three captures show it.
+RViz shows the frames in 3D, here on the running simulation with our four nodes. Three captures show it.
 
 .. figure:: /_static/images/l13/rviz_all_frames.png
    :width: 60%
