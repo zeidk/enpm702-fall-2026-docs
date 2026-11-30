@@ -74,7 +74,7 @@ Every position and orientation is measured in a **coordinate frame**. Converting
 
         P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A
 
-   - **ROS convention** (REP 103 [4]_). Frames are right-handed (:math:`\hat{x}_A \times \hat{y}_A = \hat{z}_A`), with distances in meters. A body frame has :math:`x` forward, :math:`y` left and :math:`z` up.
+   - **ROS convention** (REP 103 [1]_). Frames are right-handed (:math:`\hat{x}_A \times \hat{y}_A = \hat{z}_A`), with distances in meters. A body frame has :math:`x` forward, :math:`y` left and :math:`z` up.
 
 .. figure:: /_static/images/l13/frame_notation_3d.png
    :width: 60%
@@ -85,7 +85,7 @@ Every position and orientation is measured in a **coordinate frame**. Converting
 The Frame Names of REP 105
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-REP 105 [1]_ names four frames and joins them in one chain, so any node can use any robot.
+REP 105 [2]_ names four frames and joins them in one chain, so any node can use any robot.
 
 .. list-table::
    :header-rows: 1
@@ -2077,11 +2077,11 @@ The next lecture is **Robot Autonomy Architecture**, on Tuesday, December 8, 202
 Before then:
 
 - Complete the L13 :doc:`exercises <l13_exercises>` and :doc:`quiz <l13_quiz>` on ReadTheDocs.
-- Read `REP 105 <https://www.ros.org/reps/rep-0105.html>`_ [1]_ and `ROS 2 Jazzy: tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_ [2]_.
+- Read `REP 105 <https://www.ros.org/reps/rep-0105.html>`_ [2]_ and `ROS 2 Jazzy: tf2 <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_ [4]_.
 
 Also: :doc:`GP2 </assignments/gp2>`, due December 11, uses this lecture in Week 2: the checkpoint frames (R7) and the camera-to-``odom`` transform (R10).
 
-.. [1] Wim Meeussen. REP 105: Coordinate Frames for Mobile Platforms. https://www.ros.org/reps/rep-0105.html.
-.. [2] Open Robotics. tf2. https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html. ROS 2 Documentation: Jazzy.
+.. [1] Tully Foote and Mike Purvis. REP 103: Standard Units of Measure and Coordinate Conventions. https://www.ros.org/reps/rep-0103.html.
+.. [2] Wim Meeussen. REP 105: Coordinate Frames for Mobile Platforms. https://www.ros.org/reps/rep-0105.html.
 .. [3] Open Robotics. Concepts: Tf2. https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html. ROS 2 Documentation: Jazzy.
-.. [4] Tully Foote and Mike Purvis. REP 103: Standard Units of Measure and Coordinate Conventions. https://www.ros.org/reps/rep-0103.html.
+.. [4] Open Robotics. tf2. https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html. ROS 2 Documentation: Jazzy.
