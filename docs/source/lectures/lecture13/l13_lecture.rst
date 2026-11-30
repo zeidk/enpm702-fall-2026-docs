@@ -73,17 +73,19 @@ In all three tables, the positions are chosen for the example. The ROSbot's came
 A Robot Drives to What It Sees
 """"""""""""""""""""""""""""""
 
-The camera sees a ball. To reach it, the robot needs the ball in its own frame and in the world.
+The camera sees a ball. To drive to it, the robot needs where the ball is in the world.
 
 .. figure:: /_static/images/l13/story_rosbot.png
    :width: 100%
-   :alt: A 3D view of the ROSbot standing on a grid. A green see-through pyramid, the camera's field of view, opens ahead of the robot and holds an orange ball. The axes of three frames are drawn and named: camera, base_link and odom. A table on the right gives the ball's x, y and z in meters in each frame: camera 1.32, 0.55, -0.13; base_link 1.30, 0.55, 0.06; odom 0.80, 0.15, 0.06.
+   :alt: A 3D view of the ROSbot on a grid. A green see-through pyramid, the camera's field of view, opens ahead of the robot and holds an orange ball. Three frames are drawn and named: camera, base_link and odom. Violet dashed arrows, tagged 1, 2 and 3, join odom to base_link (3), base_link to the camera (2) and the camera to the ball (1). A green dashed arrow tagged with a question mark joins odom to the ball. On the right, a table gives the ball's x, y and z in meters: camera 1.32, 0.55, -0.13; base_link 1.30, 0.55, 0.06; odom 0.80, 0.15, 0.06, the odom row picked. A box under it says: odometry says where the robot is in odom; from where the robot is (3), where the camera is on it (2) and where the ball is in the camera (1), the robot computes (?), where the ball is in odom.
 
-   The ball in three frames. In the table, 1 is the camera, 2 is ``base_link`` and 3 is ``odom``.
+   The ball in three frames, with the ``odom`` row picked. Tag 1 is the camera, 2 is ``base_link`` and 3 is ``odom``. The violet arrows are the transforms the robot knows, and the green arrow with a question mark is the one it computes from them.
 
-- The camera measures the ball from where it sits: :math:`x` straight ahead and :math:`y` to its left. It sees 60° across and 36° up and down. In the interactive slides, Play runs the motion, and these numbers change at every step.
-- ``base_link`` is the robot's body. The robot steers in this frame: it turns until the ball is straight ahead, then drives.
-- ``odom`` stays put while the robot drives. The ball does not move, so its ``odom`` numbers never change.
+Each row of the table says where its numbers come from:
+
+#. The camera sees the ball and measures where it is: :math:`x` straight ahead and :math:`y` to its left. It sees 60° across and 36° up and down.
+#. The camera is bolted to the robot. From where the camera is on the robot (2) and where the ball is in the camera (1), the robot computes where the ball is in ``base_link`` (?).
+#. Odometry says where the robot is in ``odom``. From where the robot is (3), where the camera is on it (2) and where the ball is in the camera (1), the robot computes where the ball is in ``odom`` (?). The ball does not move, so its ``odom`` numbers never change.
 
 In the interactive slides, Play turns the robot on the spot toward the ball, then drives it straight until the ball is 0.30 m ahead of ``base_link``. At the end, the ball is at (0.32, 0.00, -0.13) m in the camera frame and at (0.30, 0.00, 0.06) m in ``base_link``. In ``odom`` it is still at (0.80, 0.15, 0.06) m.
 
@@ -94,14 +96,16 @@ A camera on the gripper sees a cube. The arm moves from its base, so it needs th
 
 .. figure:: /_static/images/l13/story_arm.png
    :width: 100%
-   :alt: A 3D view of a robotic arm drawn as a see-through model, bent over a gray stand that holds an orange cube. A red box, the camera, sits on the side of the gripper at the top, with a green see-through pyramid pointing at the cube. Four frames are drawn and named: camera and end_effector_link at the gripper, base at the foot of the arm, and world on the floor to the right. A table gives the cube's x, y and z in meters: camera 0.45, 0.00, 0.00; end_effector_link -0.41, 0.05, 0.41; base 0.47, -0.88, 1.20; world -1.13, 0.02, 1.20.
+   :alt: A 3D view of a robotic arm drawn as a see-through model, bent over a gray stand that holds an orange cube. A red box, the camera, sits at the gripper, with a green see-through pyramid pointing at the cube. Four frames are drawn and named: camera and end_effector_link at the gripper, base at the foot of the arm, and world on the floor to the right. Violet dashed arrows, tagged 1 to 4, join world to base (4), base to end_effector_link (3), end_effector_link to the camera (2) and the camera to the cube (1). A green dashed arrow tagged with a question mark joins world to the cube. On the right, a table gives the cube's x, y and z in meters: camera 0.45, 0.00, 0.00; end_effector_link -0.41, 0.05, 0.41; base 0.47, -0.88, 1.20; world -1.13, 0.02, 1.20, the world row picked. A box under it says: the base is bolted at a known place in the room; from that (4) and the chain 3, 2, 1, the arm computes (?), where the cube is in world.
 
-   The cube in four frames. In the table, 1 is the camera, 2 is ``end_effector_link``, 3 is ``base`` and 4 is ``world``.
+   The cube in four frames, with the ``world`` row picked. Tag 1 is the camera, 2 is ``end_effector_link``, 3 is ``base`` and 4 is ``world``. The violet arrows are known, and the green arrow is computed from them.
 
-- The camera rides on the gripper. It measures the cube from there, so its numbers change at every step of the motion.
-- ``end_effector_link`` is the point between the fingers, with no part of its own. In the interactive slides, Play moves the arm until the cube is at (0, 0, 0) in this frame. To grasp the cube, the gripper also needs its orientation: a frame of its own.
-- The base is bolted to the floor. The cube does not move, so its numbers in ``base`` stay the same: (0.47, -0.88, 1.20) m.
-- ``world`` is fixed to the room, here at a corner of the cell. The base is bolted at a known place in it, so a second arm or a conveyor placed in ``world`` can use the same numbers for the cube: (-1.13, 0.02, 1.20) m.
+Each row of the table says where its numbers come from:
+
+#. The camera is mounted on the gripper and measures the cube from there, so its numbers change at every step of the motion.
+#. From where the camera is fixed on the gripper (2) and where the cube is in the camera (1), the arm computes where the cube is from ``end_effector_link`` (?). ``end_effector_link`` is the point between the fingers, with no part of its own.
+#. The joint angles say where the gripper is in ``base``. With that, where the camera is on it (2) and where the cube is in the camera (1), the arm computes where the cube is in ``base`` (?).
+#. The base is bolted at a known place in the room. From that (4) and the chain 3, 2, 1, the arm computes where the cube is in ``world`` (?).
 
 The Play motion is the last second of the arm's own recorded motion, before the gripper ends level with its fingers vertical. At the end, the cube is at (-0.09, -0.06, -0.20) m in the camera frame. The cube stands where the fingertips end. The ``world`` frame sits at (1.6, -0.9, 0) m in the base frame, chosen for this example. The camera's field of view, 60° by 36°, is the one of the ROSbot's camera, chosen for this example.
 
@@ -112,42 +116,60 @@ The car's camera sees a pedestrian ahead. To plan its stop, the car needs where 
 
 .. figure:: /_static/images/l13/story_car.png
    :width: 100%
-   :alt: A 3D view of a white see-through Tesla Model 3 in the right lane of a two-lane road, with a crosswalk ahead and a small orange pedestrian standing on it. A green see-through pyramid, the camera's field of view, opens ahead of the car. The axes of three frames are drawn and named: camera, behind the windshield; base_link, on the road under the rear axle; and map, at the start of the road. A table gives the pedestrian's x, y and z in meters: camera 24.93, 1.15, -1.32; base_link 26.50, 1.15, 0.00; map 26.50, -0.60, 0.00.
+   :alt: A 3D view of a white see-through Tesla Model 3 on a gray two-lane road, with a crosswalk far ahead and a small orange pedestrian on it. A green see-through pyramid, the camera's field of view, opens ahead of the car. Three frames are drawn and named: camera, behind the windshield; base_link, on the road under the rear axle; and map, at the start of the road. Violet dashed arrows, tagged 1, 2 and 3, join map to base_link (3), base_link to the camera (2) and the camera to the pedestrian (1). A green dashed arrow tagged with a question mark joins map to the pedestrian. On the right, a table gives the pedestrian's x, y and z in meters: camera 24.93, 1.15, -1.32; base_link 26.50, 1.15, 0.00; map 26.50, -0.60, 0.00, the map row picked. A box under it says: localization says where the car is on the map; from where the car is (3), where the camera is on it (2) and where the pedestrian is in the camera (1), the car computes (?), where the pedestrian is on the map.
 
-   The pedestrian in three frames. In the table, 1 is the camera, 2 is ``base_link`` and 3 is ``map``.
+   The pedestrian in three frames, with the ``map`` row picked. Tag 1 is the camera, 2 is ``base_link`` and 3 is ``map``. The violet arrows are known, and the green arrow is computed from them.
 
-- The camera looks forward from behind the windshield, 1.32 m above the road. In the interactive slides, Play drives the car up to the crosswalk, and the camera's numbers shrink as it drives.
-- ``base_link`` sits on the road under the rear axle. The car plans its stop in this frame: how far ahead, how far to the side.
-- ``map`` is fixed to the road. The pedestrian stands still, so the ``map`` numbers stay the same while the car drives: (26.50, -0.60, 0.00) m.
+Each row of the table says where its numbers come from:
+
+#. The camera behind the windshield, 1.32 m above the road, measures the pedestrian. In the interactive slides, Play drives the car up to the crosswalk, and these numbers shrink.
+#. The camera is mounted at a known place on the car. From where the camera is on the car (2) and where the pedestrian is in the camera (1), the car computes where the pedestrian is in ``base_link`` (?), to plan its stop.
+#. Localization says where the car is on the map. From where the car is (3), where the camera is on it (2) and where the pedestrian is in the camera (1), the car computes where the pedestrian is on the map (?).
 
 The car stops 3 m before the crosswalk. At the end of the motion, the pedestrian is at (6.57, 1.15, -1.32) m in the camera frame and at (8.14, 1.15, 0.00) m in ``base_link``. The camera's field of view, 60° by 36°, is the one of the ROSbot's camera, chosen for this example.
 
 Frames of a Robot
 ^^^^^^^^^^^^^^^^^
 
-Every part of a robot has its own frame, and so does the world.
+Every part of a robot has its own frame. The world has one too.
 
 .. admonition:: Coordinate frame
    :class: tip
 
-   An origin and three perpendicular axes, :math:`x`, :math:`y` and :math:`z`. Positions and orientations are measured from the origin, along the axes.
+   A coordinate frame :math:`\{A\}` is an origin :math:`O_A` and three mutually perpendicular unit vectors :math:`\hat{x}_A, \hat{y}_A, \hat{z}_A`. It is rigidly attached to one object, such as the floor, the robot or a sensor, and moves with it.
 
-.. figure:: /_static/images/l13/frame_definition.png
+   - **Point coordinates.** A point :math:`P` has coordinates :math:`{}^{A}p = (x, y, z)` in :math:`\{A\}`: from :math:`O_A`, you reach :math:`P` by moving :math:`x` along :math:`\hat{x}_A`, :math:`y` along :math:`\hat{y}_A` and :math:`z` along :math:`\hat{z}_A`.
+
+     .. math::
+
+        P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A
+
+   - **ROS convention** (REP 103 [4]_). Frames are right-handed (:math:`\hat{x}_A \times \hat{y}_A = \hat{z}_A`), with distances in meters. A body frame has :math:`x` forward, :math:`y` left and :math:`z` up.
+
+A frame and a transform are two different things:
+
+- A **coordinate frame** is the origin and the three axes themselves.
+- A **transform** (or pose) is the position and orientation of one frame, measured in another.
+
+One Point, Two Sets of Numbers
+""""""""""""""""""""""""""""""
+
+One point, read in two frames: ``odom``, fixed to the world, and ``base_link``, fixed to the robot.
+
+.. figure:: /_static/images/l13/point_two_frames.png
    :width: 70%
-   :alt: A 3D view of two frames: odom at the lower left, and base_link inside an almost transparent ROSbot that is turned to the left. Each frame has a red x axis, a green y axis and a blue z axis. An orange point floats above the floor, joined to both origins by dashed lines.
+   :alt: A 3D view of a large grid. The odom frame, with red, green and blue axes, is at the lower left. The ROSbot, very small, stands to the right with its base_link frame. An orange point floats above the floor, joined to the origin of each frame by a dashed line.
 
-   Two frames, ``odom`` and ``base_link``, and one orange point.
+   The point at (3, 1, 0.5) m in ``odom``, with the robot at (2, -1, 0) m and turned 30°.
 
-- ``odom`` and ``base_link`` are two frames, each an origin and three axes: :math:`x` red, :math:`y` green, :math:`z` blue. By REP 103, the axes are right-handed: :math:`x` forward, :math:`y` left, :math:`z` up on a robot.
-- ``base_link`` is "rigidly attached to the mobile robot base" (REP 105). On the ROSbot it sits on the floor under the robot's center, 0.0425 m below the body and the wheel axles, and it moves and turns with the robot.
-- The orange point is one point. Measured from ``odom``, it is at (0.95, 0.42, 0.15) m. Measured from ``base_link``, it is at (0.64, 0.21, 0.15) m. The dashed lines are the two measurements. The robot is turned 35° to the left. The robot is drawn to scale (0.20 m long), so the scene is small, and the positions are chosen for this example.
+In the interactive slides, six sliders move the point in :math:`x`, :math:`y` and :math:`z` and the robot in :math:`x`, :math:`y` and yaw, and the page shows both sets of numbers. The figure shows the start values: the point at (3, 1, 0.5) m in ``odom``, and the robot at (2, -1, 0) m with a yaw of 30°. The point is at (1.87, 1.23, 0.50) m in ``base_link``.
 
-In the interactive slides, you can turn the view with the mouse.
+A point that stands still keeps its ``odom`` numbers when the robot turns, and its ``base_link`` numbers change.
 
 Stamped Messages Name Their Frame
 """""""""""""""""""""""""""""""""
 
-A message with a header, a stamped type, carries the frame's name in ``header.frame_id``. A bare ``geometry_msgs/msg/Point`` or ``Pose`` has no header and names no frame.
+A position is only useful if you know which frame it was measured from. Stamped messages carry a header, and its ``frame_id`` names that frame. A plain ``geometry_msgs/msg/Point`` or ``Pose`` has no header, so it cannot tell you.
 
 - A scan message on ``/scan`` carries ``frame_id: laser``. It holds ranges measured from the lidar, in ``laser``.
 - An odometry message on ``/odometry/filtered`` carries ``frame_id: odom`` and ``child_frame_id: base_link``. It says where ``base_link`` is, in ``odom``.
@@ -243,21 +265,6 @@ A message with a header, a stamped type, carries the frame's name in ``header.fr
             z: -0.0021448003828776984
         covariance: '<array type: double[36]>'
       ---
-
-One Point, Two Sets of Numbers
-""""""""""""""""""""""""""""""
-
-One point, read in two frames: ``odom``, fixed to the world, and ``base_link``, fixed to the robot.
-
-.. figure:: /_static/images/l13/point_two_frames.png
-   :width: 70%
-   :alt: A 3D view of a large grid. The odom frame, with red, green and blue axes, is at the lower left. The ROSbot, very small, stands to the right with its base_link frame. An orange point floats above the floor, joined to the origin of each frame by a dashed line.
-
-   The point at (3, 1, 0.5) m in ``odom``, with the robot at (2, -1, 0) m and turned 30°.
-
-In the interactive slides, six sliders move the point in :math:`x`, :math:`y` and :math:`z` and the robot in :math:`x`, :math:`y` and yaw, and the page shows both sets of numbers. The figure shows the start values: the point at (3, 1, 0.5) m in ``odom``, and the robot at (2, -1, 0) m with a yaw of 30°. The point is at (1.87, 1.23, 0.50) m in ``base_link``.
-
-A point that stands still keeps its ``odom`` numbers when the robot turns, and its ``base_link`` numbers change.
 
 Why a Robot Needs Several Frames
 """"""""""""""""""""""""""""""""
@@ -413,7 +420,7 @@ Transform
 .. admonition:: Transform
    :class: tip
 
-   Where one frame, the child, is in another frame, the parent: a translation and a rotation.
+   Where one frame, the child, is in another frame, the parent: a translation and a rotation. In ROS, every frame except the root of the tree is defined by its transform from its parent.
 
 .. figure:: /_static/images/l13/transform_parent_child.png
    :width: 60%
@@ -498,28 +505,6 @@ In the interactive slides, you click a box to see its pose in its parent: the po
    Two frames picked: ``laser`` first, then ``imu_link``. The pose of ``imu_link`` in ``laser`` is the product of the 4 transforms along the lit path.
 
 Exactly one path joins any two frames: tf2 multiplies the transforms along it. For ``laser`` and ``imu_link``, the path has 4 edges, and the pose of ``imu_link`` in ``laser`` is (0.017, 0.050, -0.045) m, with the orientation (0, 0, -1, 0). In the interactive slides, a button shows the whole product, with one factor per lit edge. A step down the tree is the transform as stored, and a step up is its inverse.
-
-Three Ways to See the Tree
-""""""""""""""""""""""""""
-
-Each tool draws the tree of the running simulation, so you can check the chains yourself:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 20 50 30
-
-   * - Tool
-     - What it does
-     - Command
-   * - ``view_frames``
-     - Listens for 5 s, then writes the tree to a PDF in the current folder, with the rate of each transform (see "Draw the Running Tree with view_frames" below).
-     - ``ros2 run tf2_tools view_frames``
-   * - ``rqt_tf_tree``
-     - Opens a window that draws the tree. Its refresh button draws it again from the transforms it has received.
-     - ``ros2 run rqt_tf_tree rqt_tf_tree``
-   * - RViz
-     - Starts the simulation with RViz, whose TF display draws each frame in 3D, joined to its parent by a line (see "See the Frames in 3D with RViz" below).
-     - ``ros2 launch gp2_bringup gp2_sim.launch.py rviz:=true``
 
 Print One Transform with tf2_echo
 """""""""""""""""""""""""""""""""
@@ -629,14 +614,16 @@ The odom Frame and /odometry/filtered
 
    The ``ekf`` node sends one estimate twice.
 
-- **odom.** ``odom`` is the ``world_frame`` of ``ekf``: a frame fixed to the floor, at the robot's pose when ``ekf`` started. Right after the start (4.3 s), its message reads (0, 0).
+- **odom.** Its origin is the robot's pose when odometry started. Spawn the robot elsewhere, and ``odom`` starts there. ``odom`` is the ``world_frame`` of ``ekf``. Right after the start (4.3 s), its message reads (0, 0).
 - **One estimate.** ``ekf`` fuses the wheels' odometry and the IMU, 20 times a second, into one estimate: where ``base_link`` is in ``odom``.
 - **Sent twice.** ``ekf`` sends that estimate twice: as a message on ``/odometry/filtered``, for nodes, with its velocity and uncertainty, and, because ``publish_tf`` is true, as the transform on ``/tf``, so tf2 can use it.
 
 Static Broadcasters
 -------------------
 
-A **static broadcaster** is a node that sends a transform once, on ``/tf_static``, for a frame that never moves in its parent. Use one for anything fixed: a sensor bolted to the robot, or a place in the room. Here, the place is a charging dock, so any node can ask where the dock is.
+A **broadcaster** is an object from ``tf2_ros`` that your node holds. It publishes each ``TransformStamped`` you give it, so your node creates no publisher of its own.
+
+A **static broadcaster** sends a frame that never moves in its parent once, on ``/tf_static``, and keeps it for listeners that start later. Use one for anything fixed: a sensor bolted to the robot, or a place in the room. Here, a charging dock.
 
 The Message
 ^^^^^^^^^^^
@@ -686,7 +673,9 @@ In the interactive slides, you click a field and the drawing marks it. A click o
 Write a Static Broadcaster
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A static frame needs one message, sent once. This part writes the node that sends it.
+- The node holds one object of type ``tf2_ros::StaticTransformBroadcaster``.
+- It fills one ``TransformStamped`` for ``dock``, under ``odom``, and publishes it once with ``sendTransform``.
+- The node keeps running, so the broadcaster can hand the frame to listeners that start later.
 
 Coding the Dock Frame Together
 """"""""""""""""""""""""""""""
@@ -817,10 +806,46 @@ The listing is ``src/dock_frame_node.cpp``. The numbers come from the class's me
 #. **Rotation**, lines 16 to 18: ``setRPY`` turns ``dock_yaw_rad_``, a 90° yaw, into a quaternion, and ``toMsg`` copies it into the message.
 #. **Send**, line 19: the node publishes on ``/tf_static``, once, because the dock never moves.
 
+toMsg Turns a tf2 Type into a Message
+"""""""""""""""""""""""""""""""""""""
+
+tf2 does its math with its own types. A message needs message types. ``tf2::toMsg`` converts one into the other. In ``dock_frame_node.cpp``:
+
+.. code-block:: cpp
+   :emphasize-lines: 3
+
+   tf2::Quaternion rotation{};
+   rotation.setRPY(0.0, 0.0, dock_yaw_rad_); // roll, pitch, yaw
+   transform.transform.rotation = tf2::toMsg(rotation);
+
+What it does, in ``tf2_geometry_msgs.hpp`` (ROS 2 Jazzy):
+
+.. code-block:: cpp
+
+   geometry_msgs::msg::Quaternion
+   toMsg(const tf2::Quaternion & in)
+   {
+     geometry_msgs::msg::Quaternion out;
+     out.w = in.getW();
+     out.x = in.getX();
+     out.y = in.getY();
+     out.z = in.getZ();
+     return out;
+   }
+
+- ``tf2::Quaternion`` is a tf2 class with math, such as ``setRPY``.
+- ``geometry_msgs/msg/Quaternion`` is a message: four numbers, ``x``, ``y``, ``z`` and ``w``, that can go on a topic.
+- ``toMsg`` copies the four numbers. For the dock: (0, 0, 0.707, 0.707).
+- It comes from ``tf2_geometry_msgs``. ``tf2::fromMsg`` goes the other way.
+
 Run It, and Check the Frame
 """""""""""""""""""""""""""
 
-Start the simulation, then the node, then ask tf2 for the new frame:
+Start the simulation with RViz, then the node, then ask tf2 for the new frame:
+
+.. code-block:: bash
+
+   ros2 launch gp2_bringup gp2_sim.launch.py rviz:=true
 
 .. code-block:: bash
 
@@ -843,12 +868,13 @@ Start the simulation, then the node, then ask tf2 for the new frame:
 
 - **Same numbers.** The node's log line and ``tf2_echo`` agree: 2 m, -2 m, 90°. The quaternion (0, 0, 0.707, 0.707) is :math:`\sin 45°` and :math:`\cos 45°`: a turn by 90° about :math:`z`.
 - **At time 0.0.** The dock never changes.
-- **In the tree.** ``tf2_echo base_link dock`` works too, with no new code.
+- **In the tree.** ``tf2_echo base_link dock`` works too.
+- **In RViz.** With Fixed Frame ``odom``, the TF display shows ``dock``.
 
 Static Frames Wait for Late Readers
 """""""""""""""""""""""""""""""""""
 
-``tf2_echo``, started after the dock node, still gets the dock, as long as the dock node runs. A listener node, written in the next section, behaves the same way. Three cases were run in the simulation with ``ros2 run tf2_ros tf2_echo base_link dock``. Each figure shows two time lines: when the dock node runs and when ``tf2_echo`` runs.
+``tf2_echo``, started after the dock node, still gets the dock while the node runs. So does a listener node, written in the next section. RViz keeps showing ``dock`` after the node stops: static frames never time out. Three cases were run in the simulation with ``ros2 run tf2_ros tf2_echo base_link dock``. Each figure shows two time lines: when the dock node runs and when ``tf2_echo`` runs.
 
 #. **tf2_echo starts first**, then the dock node.
 
@@ -901,7 +927,7 @@ The dock shows at (2.003, -1.997) instead of (2, -2) because ``tf2_echo`` reads 
 From the Command Line
 ^^^^^^^^^^^^^^^^^^^^^
 
-A frame that is only numbers does not need a node of your own. tf2 ships one that does the same job.
+You can also broadcast a static frame from the command line, with no code of your own.
 
 The Same Dock from a Terminal
 """""""""""""""""""""""""""""
@@ -920,14 +946,17 @@ One command publishes the dock frame. It keeps running: the frame lasts as long 
    rotation: ('0.000000', '0.000000', '0.707108', '0.707105')
    from 'odom' to 'dock'
 
-- The parent is ``--frame-id``, the child ``--child-frame-id``. An option you leave out is 0.
+- The parent is ``--frame-id``, the child ``--child-frame-id``.
+- A position or angle you leave out is 0. This command gives no ``--z``, ``--roll`` or ``--pitch``, so all three are 0.
 - Use it to try a frame, or for a fixed sensor in a launch file. ``gp2_sim.launch.py`` does this for ``logical_camera_link``.
 - Write a node when the numbers come from somewhere else, such as a parameter or a computation.
 
 Dynamic Broadcasters
 --------------------
 
-The dock of the last section never moves, so one message was enough. The same message type describes a frame that moves. This section writes a node that sends the transform again and again, for a camera mount that turns left and right.
+The dock never moves, so one message was enough. A frame that moves needs a new ``TransformStamped`` each time, with its own time.
+
+A **dynamic broadcaster** sends them on ``/tf``, again and again. Nothing is kept for listeners that start later. Here, a camera mount that turns left and right on the robot.
 
 A Frame That Moves
 ^^^^^^^^^^^^^^^^^^
@@ -958,7 +987,7 @@ A second node that sends ``base_link`` under another parent would break the tree
 A Mount That Turns Left and Right
 """""""""""""""""""""""""""""""""
 
-``pan_link`` is a camera mount on a motor that turns it left and right, so the robot can look around. It sits 0.25 m above ``base_link`` and rides with the robot. The numbers are chosen for this example: the ROSbot has no such mount.
+``pan_link`` is a camera mount on a motor that turns it left and right, so the robot can look around. It sits 0.25 m above ``base_link`` and moves with the robot. The numbers are chosen for this example: the ROSbot has no such mount.
 
 .. figure:: /_static/images/l13/pan_mount.png
    :width: 100%
@@ -977,7 +1006,8 @@ where :math:`A` is the **amplitude**, the largest turn to each side of straight 
 Write a Dynamic Broadcaster
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The node sends a new transform 20 times a second, each with its own time.
+- The node holds one object of type ``tf2_ros::TransformBroadcaster``.
+- A timer fires 20 times a second. Each time, the node fills a ``TransformStamped`` for ``pan_link``, under ``base_link``, stamped with the current time, and sends it with ``sendTransform``.
 
 Coding the Turning Mount Together
 """""""""""""""""""""""""""""""""
@@ -1113,7 +1143,7 @@ When the Broadcaster Stops
 
 A dynamic frame needs its node. When the node stops, ``tf2_echo`` shows two things, depending on when it started.
 
-#. **tf2_echo runs**, then the mount node stops. ``tf2_echo odom pan_link`` prints the last transform, with the same time, again and again. Nothing warns you:
+#. **tf2_echo runs**, then the mount node stops. ``tf2_echo odom pan_link`` prints the last transform, with the same time, again and again. Nothing warns you. With the course RViz setup, RViz grays ``pan_link`` out after 5 s and hides it after 15 s:
 
    .. code-block:: text
 
@@ -1143,35 +1173,18 @@ A **listener** reads the frame tree that the broadcasters publish. A node uses o
 Look Up a Transform
 ^^^^^^^^^^^^^^^^^^^
 
-A node asks its buffer one question: where is one frame in another, at one time?
+A node asks its buffer one question: where is one frame in another, at one time? Four steps set up a listener, in the order the dock listener's code takes them:
 
-.. admonition:: Buffer and transform listener
-   :class: tip
-
-   The **buffer** stores the transforms that arrive. By default it keeps the last 10 s of them. The **transform listener** subscribes to ``/tf`` and ``/tf_static`` and fills the buffer.
-
-- **One question.** ``lookupTransform(target, source, time)``: where is the source frame in the target frame?
-- **tf2 does the math.** It follows the path between the two frames and multiplies the transforms on it.
-- **Only the last 10 s.** Between two stored transforms, it interpolates. Outside those 10 s, it refuses.
-
-Ask for ``laser`` in ``odom``: tf2 uses every frame in between, so your node never multiplies transforms.
-
-Which Times the Buffer Can Answer
-"""""""""""""""""""""""""""""""""
-
-A listener that has run for more than 10 s holds the transforms of the last 10 s.
-
-.. figure:: /_static/images/l13/buffer_times.png
+.. figure:: /_static/images/l13/listener_steps.png
    :width: 100%
-   :alt: A time line. A light teal band, labeled transforms the buffer holds, runs from 10 s ago on the left to newest on the right, with a row of teal dots inside it. A black vertical line labeled asked, with a check mark, stands inside the band, about 4 s before the newest end.
+   :alt: A flowchart of four boxes joined left to right by arrows. 1, Buffer, tf2_ros::Buffer: keeps the transforms of the last 10 s, on the node's clock. 2, Listener, tf2_ros::TransformListener: subscribes to /tf and /tf_static, and fills the buffer. 3, Timer, create_timer: calls your lookup function, here once a second. 4, Lookup, in a green box, lookupTransform(target, source, time): gives the source's pose in the target, or throws if it cannot.
 
-   A time asked for 4 s before the newest transform. It is inside the buffer.
+   The four steps that set up a listener.
 
-The simulation sends 20 transforms a second, so 10 s hold about 200. The drawing shows one dot for every 10. In the interactive slides, a slider moves the time asked, from 13 s before the newest transform to 2 s after it. Three cases follow:
-
-- **Inside the buffer** (for example 4.00 s ago): OK. tf2 takes the transforms just before and just after, and interpolates between them: a transform part way from one to the other.
-- **Before the oldest transform** (for example 12 s ago, 2.00 s before the oldest): extrapolation into the past. tf2 refuses: it does not guess.
-- **After the newest transform** (for example 1 s after it): extrapolation into the future. tf2 refuses, or waits if you gave a timeout.
+#. **Buffer.** A ``tf2_ros::Buffer`` keeps the transforms of the last 10 s, on the node's clock.
+#. **Listener.** A ``tf2_ros::TransformListener`` subscribes to ``/tf`` and ``/tf_static``, and fills the buffer.
+#. **Timer.** ``create_timer`` calls your lookup function, here once a second.
+#. **Lookup.** ``lookupTransform(target, source, time)`` gives the source's pose in the target, or throws if it cannot.
 
 Target Frame and Source Frame
 """""""""""""""""""""""""""""
@@ -1281,6 +1294,45 @@ The Lookup, and When It Fails
 - Lines 13 to 16: target ``base_link``, source ``dock``, at the latest time both have.
 - Lines 12 and 17 to 21: if tf2 cannot answer, it throws. The node logs a warning and asks again in 1 s.
 - Lines 22 to 27: the node prints where the dock is in ``base_link``, in meters.
+
+How tf2 Answers a Lookup
+""""""""""""""""""""""""
+
+.. admonition:: Buffer and transform listener
+   :class: tip
+
+   The **buffer** stores the transforms that arrive. By default it keeps the last 10 s of them. The **transform listener** subscribes to ``/tf`` and ``/tf_static`` and fills the buffer.
+
+.. figure:: /_static/images/l13/lookup_flowchart.png
+   :width: 100%
+   :alt: A flowchart. At the top, Your node calls lookupTransform(target, source, time). Three checks follow, one under the other. Do both frames exist? No leads right to LookupException. Are they joined in one tree? No leads to ConnectivityException. Is the time inside the last 10 s? No leads to ExtrapolationException. The three exceptions are in red boxes. Yes after the third check leads to a green box: tf2 multiplies the transforms on the path, and your node gets the source's pose in the target. A note beside it says: between two stored times, tf2 interpolates.
+
+   How tf2 answers ``lookupTransform``.
+
+tf2 checks three things, in this order, and throws a different exception for each one that fails:
+
+#. **Do both frames exist?** If not, ``LookupException``.
+#. **Are they joined in one tree?** If not, ``ConnectivityException``.
+#. **Is the time inside the last 10 s?** If not, ``ExtrapolationException``.
+
+If all three pass, tf2 multiplies the transforms on the path, and your node gets the source's pose in the target. Between two stored times, tf2 interpolates.
+
+Which Times the Buffer Can Answer
+"""""""""""""""""""""""""""""""""
+
+The buffer keeps only the last 10 s. In the interactive slides, Play runs the clock, and one moment passes through the buffer.
+
+.. figure:: /_static/images/l13/buffer_times.png
+   :width: 100%
+   :alt: A time line from left to right. A light teal box, labeled the buffer, runs from 10 s ago to now and holds a row of teal dots. A green vertical line, labeled the moment you ask about, stands inside the box between two dots, which are drawn larger. The axis is labeled time.
+
+   The moment you ask about, inside the buffer, between two stored transforms.
+
+One dot stands for 10 transforms: the simulation sends 20 a second. The moment you ask about is in one of three places:
+
+- **Not here yet.** Newer than the newest transform: ``ExtrapolationException``, or wait with a timeout.
+- **In the buffer.** tf2 interpolates between the transforms just before and just after.
+- **Dropped.** Older than 10 s: ``ExtrapolationException``.
 
 A Missing Frame, Then the Dock
 """"""""""""""""""""""""""""""
@@ -1460,13 +1512,43 @@ A KDL Frame Is a Transform
 
 KDL, the Kinematics and Dynamics Library, stores a transform as a ``KDL::Frame``. Your code multiplies frames itself.
 
-- **A frame.** A rotation ``M`` (a ``KDL::Rotation``) and a position ``p`` (a ``KDL::Vector``). Here ``laser`` in ``base_link``: ``p`` = (0.020, 0, 0.131) m, and ``M`` turns it 180° about :math:`z`.
-- **Frame × frame.** Two transforms in a row make one: ``odom`` to ``base_link``, times ``base_link`` to ``laser``, gives ``odom`` to ``laser``.
-- **Frame × vector.** A point moves to another frame: (-0.05, -1.91) m in ``laser`` becomes (0.07, 1.91) m in ``odom``, on the wall.
+In the math below, :math:`{}^{A}T_{B}` is the pose of frame :math:`B` in frame :math:`A`.
+
+#. **A frame.** A ``KDL::Frame`` holds a rotation :math:`M` (a ``KDL::Rotation``) and a position :math:`p` (a ``KDL::Vector``). Here ``laser`` in ``base_link``:
+
+   .. math::
+
+      {}^{\text{base\_link}}T_{\text{laser}} = \left[\begin{array}{ccc|c} -1 & 0 & 0 & 0.020 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 1 & 0.131 \\ \hline 0 & 0 & 0 & 1 \end{array}\right]
+
+   :math:`M` turns by 180° about :math:`z`. :math:`p` is the arrow from ``base_link`` to ``laser``, in m.
+
+#. **Frame × frame.** Two transforms in a row make one:
+
+   .. math::
+
+      {}^{\text{odom}}T_{\text{laser}} = {}^{\text{odom}}T_{\text{base\_link}}\; {}^{\text{base\_link}}T_{\text{laser}}
+
+   With :math:`M_1, p_1` from the first and :math:`M_2, p_2` from the second:
+
+   a. Rotation: :math:`M = M_1 M_2`.
+   b. Position: :math:`p = M_1 p_2 + p_1`.
+
+   At the start, :math:`M_1` turns by 0° and :math:`p_1 = 0`.
+
+#. **Frame × vector.** A point :math:`q` moves to another frame:
+
+   .. math::
+
+      {}^{\text{odom}}q = {}^{\text{odom}}T_{\text{laser}}\; {}^{\text{laser}}q = M\, {}^{\text{laser}}q + p
+
+   For the lidar point (-0.05, -1.91, 0.00) m in ``laser``:
+
+   a. Turn: :math:`M` (-0.05, -1.91, 0.00) = (0.05, 1.91, 0.00).
+   b. Shift: (0.05, 1.91, 0.00) + (0.02, 0.00, 0.13) = (0.07, 1.91, 0.13) m in ``odom``, on the wall.
 
 .. figure:: /_static/images/l13/kdl_frame_3d.png
    :width: 100%
-   :alt: Left, three steps, the third picked: A frame, Frame times frame, Frame times vector. Under them a box reads: A point moves to another frame, (-0.05, -1.91) m in laser becomes (0.07, 1.91) m in odom, on the wall. Right, a 3D view of the see-through ROSbot at its start, with the odom frame at its base and the laser frame on top, and a dashed line from the robot to an orange point on a gray wall.
+   :alt: Left, three steps, the third picked: A frame, Frame times frame, Frame times vector. Under them a box reads: A point q moves to another frame: odom q equals odom T laser times laser q, equals M laser q plus p. 1. Turn: M (-0.05, -1.91, 0.00) = (0.05, 1.91, 0.00). 2. Shift: (0.05, 1.91, 0.00) + (0.02, 0.00, 0.13) = (0.07, 1.91, 0.13) m, on the wall. Right, a 3D view of the see-through ROSbot at its start in a hall, with the odom and laser frames drawn at the robot, and an orange point on the gray wall, joined to laser by a dashed line.
 
    Frame × vector, with the robot at its start: the point moves from ``laser`` to ``odom``.
 
@@ -1718,7 +1800,7 @@ The last section caught failed lookups in code. This section shows three tools t
 Three Tools
 ^^^^^^^^^^^
 
-Three tools show the tree that is really running: ``view_frames`` draws it, ``tf2_echo`` prints one transform, and RViz shows the frames in 3D.
+Three tools show the tree that is really running: ``view_frames`` writes it to a PDF, ``rqt_tf_tree`` draws it in a window, and RViz shows the frames in 3D.
 
 Draw the Running Tree with view_frames
 """"""""""""""""""""""""""""""""""""""
@@ -1757,6 +1839,23 @@ With the simulation and our four nodes, the PDF has 27 arrows. A static transfor
      - static
 
 In the interactive slides, you click an arrow of this list to see its numbers.
+
+Draw the Live Tree with rqt_tf_tree
+"""""""""""""""""""""""""""""""""""
+
+``rqt_tf_tree`` draws the tree in a window, and its Refresh button draws it again. No file is written.
+
+.. code-block:: bash
+
+   ros2 run rqt_tf_tree rqt_tf_tree
+
+.. figure:: /_static/images/l13/rqt_tf_tree.png
+   :width: 100%
+   :alt: rqt_tf_tree's drawing of the simulation's tree, in black on white. odom is at the top, then base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: the four range sensors, camera_mount_link, cover_link, imu_link and the four wheels. Below camera_mount_link is oak_link with its camera and IMU frames; below cover_link are rplidar_link and laser. Each arrow lists its broadcaster, default_authority, and its average rate, buffer length and oldest and newest transform times. The average rates of this run are 21.084 a second for odom to base_link, 17.708 for each wheel, and 10000.0 for every static transform.
+
+   The tree as ``rqt_tf_tree`` draws it, with the simulation alone.
+
+Each arrow lists what ``view_frames`` prints too. This run had the simulation alone, so ``dock`` and ``pan_link`` are not in it.
 
 See the Frames in 3D with RViz
 """"""""""""""""""""""""""""""
@@ -1871,8 +1970,8 @@ A second broadcaster gives ``base_link`` a second parent, ``map``. Then ask for 
 - **Then cut off.** ``ekf`` sends 20 times a second: ``base_link`` is back under ``odom``.
 - **The fix.** Give a new frame its own name, as ``dock`` and ``pan_link`` have.
 
-When a Lookup Fails
-"""""""""""""""""""
+Find Why a Lookup Fails
+"""""""""""""""""""""""
 
 Check four questions in this order, from the cheapest to the slowest:
 
@@ -1911,3 +2010,4 @@ Also: :doc:`GP2 </assignments/gp2>`, due December 11, uses this lecture in Week 
 .. [1] Wim Meeussen. REP 105: Coordinate Frames for Mobile Platforms. https://www.ros.org/reps/rep-0105.html.
 .. [2] Open Robotics. tf2. https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html. ROS 2 Documentation: Jazzy.
 .. [3] Open Robotics. Concepts: Tf2. https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html. ROS 2 Documentation: Jazzy.
+.. [4] Tully Foote and Mike Purvis. REP 103: Standard Units of Measure and Coordinate Conventions. https://www.ros.org/reps/rep-0103.html.
