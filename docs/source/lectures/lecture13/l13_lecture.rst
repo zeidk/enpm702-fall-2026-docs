@@ -405,7 +405,7 @@ Transform
    Where one frame, the child :math:`\{B\}`, is in another frame, the parent :math:`\{A\}`: a translation and a rotation, written together as :math:`{}^{A}T_B`. In ROS, every frame except the root of the tree is defined by its transform from its parent.
 
    - **Translation** :math:`{}^{A}t_B`: the position of :math:`O_B` in :math:`\{A\}`, in meters.
-   - **Rotation** :math:`{}^{A}R_B`: a 3×3 matrix whose columns are :math:`\hat{x}_B, \hat{y}_B, \hat{z}_B` written in :math:`\{A\}`. A turn by :math:`\theta` about :math:`z`:
+   - **Rotation** :math:`{}^{A}R_B`: a 3×3 matrix whose columns are :math:`\hat{x}_B, \hat{y}_B, \hat{z}_B` written in :math:`\{A\}`. ROS sends and stores it as a quaternion, four numbers (next section); ``tf2::Transform`` turns it back into this matrix. A turn by :math:`\theta` about :math:`z`:
 
      .. math::
 
@@ -431,15 +431,23 @@ The numbers in the figure are chosen for this example: :math:`{}^{A}t_B = (2, 1,
 A Transform in Numbers
 """"""""""""""""""""""
 
-Move and turn the child frame, and the same transform shows the way a URDF and tf2 store it.
+Move and turn the child frame :math:`\{B\}`. The box gives its rotation three ways: the matrix of ``tf2::Transform``, a URDF's roll, pitch and yaw, and the quaternion :math:`(x, y, z, w)` of a ``/tf`` message.
 
-.. figure:: /_static/images/l13/transform_parent_child.png
-   :width: 60%
-   :alt: A top view on a grid. A parent frame has a red x axis pointing right and a green y axis pointing up. A child frame, up and to the right of it, has its axes turned to the left by about 40 degrees. An orange arrow goes from the parent's origin to the child's origin.
+.. figure:: /_static/images/l13/transform_numbers_3d.png
+   :width: 100%
+   :alt: Left, a 3D view on a grid with frame A at the origin and frame B two meters along x-hat A and one along y-hat A, turned 90 degrees, joined by a violet dotted arrow labeled A t B. Right, six sliders: x 2.0, y 1.0 and z 0.0 meters, roll 0, pitch 0 and yaw 90 degrees. Under them a box reads: translation A t B = (2.0, 1.0, 0.0) m; tf2::Transform A R B = the matrix with rows (0.00, -1.00, 0.00), (1.00, 0.00, 0.00), (0.00, 0.00, 1.00); URDF rpy = (0.000, 0.000, 1.571) rad; /tf quaternion (x, y, z, w): (0.000, 0.000, 0.707, 0.707).
 
-   A child frame in a parent frame. The orange arrow goes from the parent's origin to the child's.
+   The child frame at the start values, the same pose as the example above.
 
-The arrow goes from the parent's origin to the child's. The translation is the arrow, and the rotation turns the child's axes. The figure shows the start values of the interactive slide: a translation of (2.00, 0.80, 0) m and a rotation of 40° about :math:`z`. The quaternion of that rotation is (0, 0, 0.342, 0.940). In the interactive slides, three sliders change the translation :math:`x` (1 to 3 m), the translation :math:`y` (-1 to 1 m) and the rotation (-180° to 180°).
+The start values are the pose of the example above: :math:`{}^{A}t_B = (2, 1, 0)` m, turned 90° about :math:`z`. The same rotation, three ways:
+
+- **The matrix**, as ``tf2::Transform`` holds it: its first column, :math:`(0, 1, 0)`, is :math:`\hat{x}_B` written in :math:`\{A\}`, so :math:`\hat{x}_B` points along :math:`\hat{y}_A`.
+- **Roll, pitch and yaw**, as a URDF writes them: (0, 0, 1.571) rad, since 90° is 1.571 rad.
+- **The quaternion** :math:`(x, y, z, w)`, as a ``/tf`` message carries it: (0, 0, 0.707, 0.707). For a turn by :math:`\theta` about :math:`z`, it is :math:`(0, 0, \sin(\theta/2), \cos(\theta/2))`.
+
+A ``geometry_msgs/msg/Transform`` carries a ``Vector3`` translation and a ``Quaternion`` rotation, and tf2's buffer stores each transform the same way. ``tf2::Transform``, the class that moves a point, holds the rotation as a 3×3 matrix.
+
+In the interactive slides, six sliders move :math:`\{B\}` along :math:`x` (-1 to 3 m), :math:`y` (-2 to 2 m) and :math:`z` (0 to 2 m) and turn it by roll (-180° to 180°), pitch (-90° to 90°) and yaw (-180° to 180°), and the box follows. The rotation is built as a URDF and tf2's ``setRPY`` read the three angles: roll about :math:`x`, then pitch about :math:`y`, then yaw about :math:`z`, all about the fixed axes of :math:`\{A\}`.
 
 .. admonition:: A frame and a transform
    :class: important
@@ -1477,15 +1485,15 @@ The lidar sees a point at (-1.82, -0.58) m in ``laser``. Carry it up the tree to
 
 .. figure:: /_static/images/l13/point_chain_3d.png
    :width: 100%
-   :alt: Left, three steps, the third picked: In laser, the lidar's own numbers; To base_link, turn 180 degrees, add (0.020, 0, 0.131); To odom, turn 77.7 degrees, add (1.680, 0, 0). Under them a box reads: The point in odom, (1.50, 1.92, 0.13) m, on the wall, its face is at y = 1.95 m. Right, a 3D view of the hall: the odom frame at the front, the see-through ROSbot at the right, and a dashed line from the robot to an orange point on a gray wall.
+   :alt: Left, three steps, the third picked: In laser, the lidar's own numbers; To base_link, turn 180 degrees, add (0.020, 0, 0.131); To odom, turn 77.7 degrees, add (1.680, 0, 0). Under them a box reads: In odom, (1.50, 1.92, 0.13) m; 3 (odometry), 2 and 1 give the question mark; the wall's face is at y = 1.95 m. Right, a 3D view of the hall with the odom frame at the front left, the see-through ROSbot at the right with its laser and base_link frames, and an orange point on a gray wall. Violet dotted arrows, tagged 1, 2 and 3, join laser to the point (1), base_link to laser (2) and odom to base_link (3). A green dotted arrow tagged with a question mark joins odom to the point.
 
-   The last step: the point in ``odom`` is on the wall.
+   The last step: the frames and transforms that carry the point to ``odom``. Violet arrows are known, and the green arrow is computed from them.
 
-#. **In** ``laser``: the lidar's own numbers, (-1.82, -0.58, 0.00) m.
-#. **To** ``base_link``: turn 180°, add (0.020, 0, 0.131). The point is at (1.84, 0.58, 0.13) m.
-#. **To** ``odom``: turn 77.7°, add (1.680, 0, 0). The point is at (1.50, 1.92, 0.13) m.
+#. **In** ``laser``: the lidar's own numbers, (-1.82, -0.58, 0.00) m. This is arrow 1, what the lidar measures.
+#. **To** ``base_link``: turn 180°, add (0.020, 0, 0.131). Arrow 2 is where the lidar sits on the robot, from the URDF. From 2 and 1, the point is at (1.84, 0.58, 0.13) m in ``base_link``.
+#. **To** ``odom``: turn 77.7°, add (1.680, 0, 0). Arrow 3 is where odometry puts the robot. From 3, 2 and 1, the point is at (1.50, 1.92, 0.13) m in ``odom``.
 
-The wall's face is at y = 1.95 m. In the interactive slides, you click each step: the 3D view draws that step's frame, and the box shows the numbers.
+The wall's face is at y = 1.95 m. In the interactive slides, you click each step: the 3D view draws the frames that step uses and the arrows that join them, and the box shows the numbers.
 
 Coding the Nearest Point Together
 """""""""""""""""""""""""""""""""

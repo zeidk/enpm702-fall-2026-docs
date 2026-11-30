@@ -1121,6 +1121,9 @@ source install/setup.bash</pre></div>
 #ft-pose .posetab td:first-child{text-align:left;padding-left:0;color:var(--muted);font-style:italic;width:1.2em}
 .fv-name .fk-dyn{color:#B5622A} .fv-name .fk-st{color:#2D6CA2} :root[data-theme="dark"] .fv-name .fk-dyn{color:#E39158} :root[data-theme="dark"] .fv-name .fk-st{color:#4F7FD6}
 #tf-3d .fv-tag{display:none !important}   /* the translation arrow is named by its KaTeX label, not the plain-text tag */
+#tn-3d .fv-tag{display:none !important}
+.tn-sl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px} .tn-sl .row{margin:4px 0;flex-wrap:nowrap} .tn-sl .row .lbl{min-width:4.4em;white-space:nowrap} .tn-sl .rng{flex:1 1 0;min-width:0} .tn-sl .rng input[type=range]{width:100%}
+#tn-num{line-height:1.35} #tn-num .tn-m{margin:4px 0}   /* slide 18's numbers: the matrix on its own line, the quaternion on two */
 </style>
 
 <section class="plate frame s1" data-scene="coordinate-frames-1" data-name="Slide 3 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 3 of 95. Go to a slide">Slide 3 / 95</span></div>
@@ -1390,32 +1393,40 @@ twist:
   <!-- the math of a transform, drawn on two frames (user, 2026-11-30: "I need a mathematical formulation (like we did on the Frames slide 3)
        for slide Transform"); the sliders moved to the next slide -->
   <div class="box def"><span class="bt">Transform</span>Where one frame, the child \(\{B\}\), is in another frame, the parent \(\{A\}\): a translation and a rotation, written together as \({}^{A}T_B\). In ROS, every frame except the root of the tree is defined by its transform from its parent.
-  <div class="cols" style="grid-template-columns:1.15fr 0.85fr;gap:20px;margin-top:6px;align-items:start">
+  <div class="cols" style="grid-template-columns:1.4fr 0.6fr;gap:20px;margin-top:6px;align-items:start">
   <ul class="pl" style="margin:0">
     <li><b>Translation</b> \({}^{A}t_B\): the position of \(O_B\) in \(\{A\}\), in meters.</li>
-    <li><b>Rotation</b> \({}^{A}R_B\): a 3×3 matrix whose columns are \(\hat{x}_B, \hat{y}_B, \hat{z}_B\) written in \(\{A\}\). A turn by \(\theta\) about \(z\):
+    <li><b>Rotation</b> \({}^{A}R_B\): a 3×3 matrix whose columns are \(\hat{x}_B, \hat{y}_B, \hat{z}_B\) written in \(\{A\}\). ROS sends and stores it as a quaternion, four numbers (next slide); <code>tf2::Transform</code> turns it back into this matrix. A turn by \(\theta\) about \(z\):
       <div style="text-align:center;margin:4px 0">\({}^{A}R_B = \begin{bmatrix}\cos\theta & -\sin\theta & 0\\ \sin\theta & \cos\theta & 0\\ 0 & 0 & 1\end{bmatrix}\)</div></li>
     <li><b>A point</b> known in \(\{B\}\) is found in \(\{A\}\) with
       <div style="text-align:center;margin:4px 0">\({}^{A}p = {}^{A}R_B\,{}^{B}p + {}^{A}t_B\)</div></li>
-    <li><b>In the view</b> (chosen for this example): <span style="white-space:nowrap">\({}^{A}t_B = (2, 1, 0)\) m</span>, \(\theta = 90°\) and \({}^{B}p = (2, 0, 1)\). Turning \({}^{B}p\) by 90° about \(z\) gives \((0, 2, 1)\). Adding \({}^{A}t_B\) gives \({}^{A}p = (2, 3, 1)\).</li>
+    <li><b>In the view</b> (chosen for this example): <span style="white-space:nowrap">\({}^{A}t_B = (2, 1, 0)\) m</span>, \(\theta = 90°\), \({}^{B}p = (2, 0, 1)\). Turning \({}^{B}p\) by 90° about \(z\) gives \((0, 2, 1)\); adding \({}^{A}t_B\) gives \({}^{A}p = (2, 3, 1)\).</li>
   </ul>
   <div>
-    <div class="fv" id="tf-3d" data-hint="drag to turn" data-hint-at="in" style="height:440px" role="img" aria-label="A 3D view of two frames, A at the origin and B two meters along x-hat A and one along y-hat A, turned 90 degrees about z, so x-hat B points along y-hat A. A violet dotted arrow, the translation A t B, goes from O_A to O_B. A point P sits two meters along x-hat B and one meter up. The grid squares are one meter."></div>
+    <div class="fv" id="tf-3d" data-hint="drag to turn" data-hint-at="in" style="height:420px" role="img" aria-label="A 3D view of two frames, A at the origin and B two meters along x-hat A and one along y-hat A, turned 90 degrees about z, so x-hat B points along y-hat A. A violet dotted arrow, the translation A t B, goes from O_A to O_B. A point P sits two meters along x-hat B and one meter up. The grid squares are one meter."></div>
   </div>
   </div></div>
 </div></div></section>
 
 <section class="plate frame s1" id="fr-tfnum" data-scene="coordinate-frames-16" data-name="Slide 18 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 18 of 95. Go to a slide">Slide 18 / 95</span></div>
   <h2>A transform in numbers</h2><div class="fit"><div class="fitin">
-  <p class="goal">Move and turn the child frame. The box shows the same transform the way a URDF and tf2 store it.</p>
-  <div class="cols" style="grid-template-columns:1.1fr 1fr;margin-top:10px">
-    <svg class="tv" id="tr-svg" style="width:100%" role="img" aria-label="A top view with a fixed parent frame and a child frame that the sliders move and turn. An orange arrow joins their origins."></svg>
+  <!-- a 3D view where the child frame moves and turns (user, 2026-11-30: "rewrite slide 18 to use a 3D view where we can translate and
+       rotate the child frame"); the rotation three ways, after "Does ROS use a 3x3 matrix for the rotation?": tf2::Transform stores a
+       Matrix3x3 (m_basis, tf2/LinearMath/Transform.hpp, Jazzy) and doTransform uses it; the buffer stores a Quaternion
+       (TransformStorage::rotation_, tf2/transform_storage.hpp); a geometry_msgs/Transform carries a Quaternion; a URDF writes rpy -->
+  <p class="goal">Move and turn the child frame \(\{B\}\). The box gives its rotation three ways: the matrix of <code>tf2::Transform</code>, a URDF's roll, pitch and yaw, and the quaternion \((x, y, z, w)\) of a <code>/tf</code> message.</p>
+  <div class="cols" style="grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);margin-top:6px;align-items:start">
+    <div class="fv" id="tn-3d" data-hint="drag to turn" data-hint-at="in" style="height:490px" role="img" aria-label="A 3D view on a grid of one-meter squares with the parent frame A at the origin and the child frame B, each drawn as red, green and blue arrows one meter long. A violet dotted arrow, the translation, goes from O_A to O_B. Six sliders move B along x, y and z and turn it by roll, pitch and yaw."></div>
     <div>
-      <div class="row"><span class="lbl">translation \(x\)</span><input type="range" id="tr-x" min="1" max="3" step="0.1" value="2" aria-label="translation x in meters"></div>
-      <div class="row"><span class="lbl">translation \(y\)</span><input type="range" id="tr-y" min="-1" max="1" step="0.1" value="0.8" aria-label="translation y in meters"></div>
-      <div class="row"><span class="lbl">rotation °</span><input type="range" id="tr-a" min="-180" max="180" step="5" value="40" aria-label="rotation about z in degrees"></div>
-      <div class="box numbox" id="tr-num" style="margin-top:6px"></div>
-      <ul class="pl" style="margin:8px 0 0"><li>The arrow goes from the parent's origin to the child's. The translation is the arrow, and the rotation turns the child's axes.</li></ul>
+      <div class="tn-sl">
+        <div class="row"><span class="lbl">\(x\) (m)</span><input type="range" id="tn-x" min="-1" max="3" step="0.1" value="2" aria-label="translation x in meters"></div>
+        <div class="row"><span class="lbl">roll (°)</span><input type="range" id="tn-r" min="-180" max="180" step="5" value="0" aria-label="roll, about x, in degrees"></div>
+        <div class="row"><span class="lbl">\(y\) (m)</span><input type="range" id="tn-y" min="-2" max="2" step="0.1" value="1" aria-label="translation y in meters"></div>
+        <div class="row"><span class="lbl">pitch (°)</span><input type="range" id="tn-p" min="-90" max="90" step="5" value="0" aria-label="pitch, about y, in degrees"></div>
+        <div class="row"><span class="lbl">\(z\) (m)</span><input type="range" id="tn-z" min="0" max="2" step="0.1" value="0" aria-label="translation z in meters"></div>
+        <div class="row"><span class="lbl">yaw (°)</span><input type="range" id="tn-w" min="-180" max="180" step="5" value="90" aria-label="yaw, about z, in degrees"></div>
+      </div>
+      <div class="box numbox" id="tn-num" style="margin-top:6px"></div>
     </div>
   </div>
 </div></div></section>
@@ -2290,7 +2301,7 @@ when looking up transform from frame [pan_link]</pre>
       </ol>
       <div class="box numbox" id="ch-num" style="margin-top: 8px; min-height: 160px"></div>
     </div>
-    <div class="fv" id="ch-3d" data-hint="drag to turn · scroll to zoom" data-hint-at="in" style="height: 420px" role="img" aria-label="A 3D view of the hall. The robot stands at 1.68, 0 meters, facing almost north, and a line goes from its lidar to the point on the wall. The frame of the picked step is drawn."></div>
+    <div class="fv" id="ch-3d" data-hint="drag to turn · scroll to zoom" data-hint-at="in" style="height: 420px" role="img" aria-label="A 3D view of the hall. The robot stands at 1.68, 0 meters, facing almost north, and a point sits on the wall. Each step draws its frames and violet arrows: 1 from the lidar to the point, 2 from base_link to the lidar, 3 from odom to base_link, and a green arrow with a question mark from the step's frame to the point."></div>
   </div>
 </div></div></section>
 
@@ -4371,11 +4382,12 @@ function wireOf(host, g, lines, shells, faint){   /* shells: a list to collect t
    offset from it (the definition slides' O_A, x̂_A, P ...; user, 2026-11-30: "Show a frame (3D) with the math notation applied to it") */
 function texLabels(V, box, list){
   var L = list.map(function(a){ var s = document.createElement("span"); s.className = "fv-name"; if (window.katex) katex.render(a[0], s, {throwOnError:false}); else s.textContent = a[0];
-    box.appendChild(s); return {s:s, p:a[1], dx:a[2], dy:a[3]}; });
+    s.style.display = "none"; box.appendChild(s);   /* hidden until the first draw places it: unplaced, it stacked under the canvas and overflowed the view */ return {s:s, p:a[1], dx:a[2], dy:a[3]}; });
   V.onDraw(function(){ V.cam.updateMatrixWorld(); var W = box.clientWidth, H = box.clientHeight;
-    L.forEach(function(q){ var v = new THREE.Vector3(q.p[0], q.p[1], q.p[2]).project(V.cam);
+    L.forEach(function(q){ var pt = typeof q.p === "function" ? q.p() : q.p, v = new THREE.Vector3(pt[0], pt[1], pt[2]).project(V.cam);   /* a function: the label follows a moving frame */
       if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1){ q.s.style.display = "none"; return; } q.s.style.display = "";
-      q.s.style.left = Math.round((v.x + 1) / 2 * W + q.dx) + "px"; q.s.style.top = Math.round((1 - v.y) / 2 * H + q.dy) + "px"; }); }); }
+      var w = q.s.offsetWidth, h = q.s.offsetHeight;   /* kept inside the view's box, so a narrow view never cuts a label */
+      q.s.style.left = Math.round(Math.max(2, Math.min(W - w - 2, (v.x + 1) / 2 * W + q.dx))) + "px"; q.s.style.top = Math.round(Math.max(2, Math.min(H - h - 2, (1 - v.y) / 2 * H + q.dy))) + "px"; }); }); }
 
 /* arrowSet(V, box, o): the arrows of a story (user, 2026-11-29: "slides 5, 6, 7 ... I want some arrows to be drawn on the 3D view. For
    instance: we know where the ball is ... (arrow)"). set([{a, b, tag, want}]) draws one arrow per item from point a to point b (meters,
@@ -4629,7 +4641,7 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
    and P at Bp = (2, 0, 1), which is Ap = (2, 3, 1) (user, 2026-11-30: "I need a mathematical formulation ... for slide Transform") --- */
 (function(){
   var box = document.getElementById("tf-3d"); if (!box) return;
-  var V = framesView(box, {model:function(){ return {}; }, len:1, floor:8, cell:1, cam:[5.3, -4.4, 4.3], aim:[1.15, 1.45, 0.45], maxDist:20, labelIf:function(){ return false; }}); if (!V) return;
+  var V = framesView(box, {model:function(){ return {}; }, len:1, floor:8, cell:1, cam:[5.0, -4.4, 4.4], aim:[1.05, 1.5, 0.5], maxDist:20, labelIf:function(){ return false; }}); if (!V) return;
   var B = TF.planar(2, 1, Math.PI / 2), P = [2, 3, 1];
   var pm = new THREE.MeshStandardMaterial({roughness:0.6}), pt = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 16), pm); pt.position.set(P[0], P[1], P[2]); V.scene.add(pt);
   /* P's legs in {B}: 2 along x̂_B (which points along ŷ_A), then 1 up */
@@ -4638,21 +4650,41 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
   V.onDraw(function(d){ pm.color.set(d ? "#E39158" : "#B5622A"); dm.color.set(d ? "#E39158" : "#B5622A"); });
   texLabels(V, box, [["O_A", [0, 0, 0], -36, 4], ["\\hat{x}_A", [1.15, 0, 0], -4, 2], ["\\hat{y}_A", [0, 1.15, 0], 4, -36], ["\\hat{z}_A", [0, 0, 1.15], -14, -34],
     ["O_B", [2, 1, 0], 6, 8], ["\\hat{x}_B", [2, 2.15, 0], 6, -6], ["\\hat{y}_B", [0.85, 1, 0], -34, -14], ["\\hat{z}_B", [2, 1, 1.15], -14, -34],
-    ["{}^{A}t_B", [1, 0.5, 0], 2, 6], ["P", [2, 3, 1], 10, -32]]);
+    ["{}^{A}t_B", [1, 0.5, 0], 2, 6], ["P", [2, 3, 1], -30, -32]]);
   V.show({A:TF.planar(0, 0, 0), B:B}, 1); arrows.set([{a:[0, 0, 0], b:[2, 1, 0], tag:""}]);
   onReset(box, function(){ V.home(); });
 })();
 
-/* --- fr-tf: a child frame moved and turned in its parent --- */
+/* --- fr-tfnum: {B} moved and turned in {A}, in 3D (user, 2026-11-30); the rotation from roll, pitch, yaw as a URDF and tf2's setRPY
+   read them (fixed axes: roll about x, then pitch about y, then yaw about z, so q = qz qy qx), shown as the matrix, the rpy and the
+   quaternion --- */
 (function(){
-  var sv = document.getElementById("tr-svg"); if (!sv) return;
-  var S = {x:document.getElementById("tr-x"), y:document.getElementById("tr-y"), a:document.getElementById("tr-a")}, def = {x:S.x.value, y:S.y.value, a:S.a.value}, num = document.getElementById("tr-num");
-  num.innerHTML = "<b>translation:</b> (<span class='vv' id='tr-v'></span>) m<br><b>rotation:</b> <span class='vv' id='tr-d'></span>° about \\(z\\)<br><b>in a URDF,</b> roll, pitch, yaw = (0, 0, <span class='vv' id='tr-r'></span>) rad<br><b>in tf2,</b> \\((x, y, z, w)\\) = <span style='white-space:nowrap'>(0, 0, <span class='vv' id='tr-q'></span>)</span>"; mathIn(num);
-  function draw(){ sv.innerHTML = ""; var tv = topView(sv, {x0:-1.4, x1:4.2, y0:-2.1, y1:2.1}, 92), P = TF.planar(0, 0, 0), a = +S.a.value * Math.PI / 180, C = TF.planar(+S.x.value, +S.y.value, a);
-    tv.grid(1); tv.axes(P, 0.8, "parent", -4, 36, {letters:1}); tv.arrow([0, 0], [C.t[0], C.t[1]], "live"); tv.axes(C, 0.7, "child", 0, 40, {letters:1});
-    document.getElementById("tr-v").textContent = nn(C.t[0]) + ", " + nn(C.t[1]) + ", 0"; document.getElementById("tr-d").textContent = nn(+S.a.value, 0); document.getElementById("tr-r").textContent = nn(a, 3); document.getElementById("tr-q").textContent = nn(C.q[2], 3) + ", " + nn(C.q[3], 3); }
-  ["x", "y", "a"].forEach(function(k){ S[k].addEventListener("input", draw); });
-  onReset(sv, function(){ ["x", "y", "a"].forEach(function(k){ S[k].value = def[k]; }); draw(); }); draw();
+  var box = document.getElementById("tn-3d"); if (!box) return;
+  var V = framesView(box, {model:function(){ return {}; }, len:1, floor:8, cell:1, cam:[4.6, -5.0, 4.4], aim:[1.0, 0.6, 0.5], maxDist:20, labelIf:function(){ return false; }}); if (!V) return;
+  var ids = ["x", "y", "z", "r", "p", "w"], S = {}, def = {}; ids.forEach(function(k){ S[k] = document.getElementById("tn-" + k); def[k] = S[k].value; });
+  var num = document.getElementById("tn-num"), arrows = arrowSet(V, box, {r:0.02, head:0.22}), B = TF.ID;
+  function ax(q, a){ var h = a / 2, s = Math.sin(h); return [q[0] * s, q[1] * s, q[2] * s, Math.cos(h)]; }
+  function qmul(a, b){ return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1], a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0], a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]; }
+  function mat(q){ var x = q[0], y = q[1], z = q[2], w = q[3];
+    return [[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]]; }
+  /* every number keeps its width, so the box never changes size: a hidden minus before a positive one */
+  function f(v, d){ var s = nn(v, d); return s.charAt(0) === "−" ? s : "\\phantom{-}" + s; }
+  function tx(v, d){ var s = nn(v, d); return s.charAt(0) === "−" ? s : "<span style='visibility:hidden'>−</span>" + s; }
+  texLabels(V, box, [["O_A", [0, 0, 0], -36, 4], ["\\hat{x}_A", [1.15, 0, 0], -4, 2], ["\\hat{y}_A", [0, 1.15, 0], 4, -36], ["\\hat{z}_A", [0, 0, 1.15], -14, -34],
+    ["O_B", function(){ return B.t; }, 6, 8], ["\\hat{x}_B", function(){ return TF.apply(B, [1.15, 0, 0]); }, 4, -10], ["\\hat{y}_B", function(){ return TF.apply(B, [0, 1.15, 0]); }, 4, -10],
+    ["\\hat{z}_B", function(){ return TF.apply(B, [0, 0, 1.15]); }, -14, -34], ["{}^{A}t_B", function(){ return [B.t[0] / 2, B.t[1] / 2, B.t[2] / 2]; }, 4, 6]]);
+  function draw(){ var r = +S.r.value * Math.PI / 180, p = +S.p.value * Math.PI / 180, w = +S.w.value * Math.PI / 180;
+    var q = qmul(qmul(ax([0, 0, 1], w), ax([0, 1, 0], p)), ax([1, 0, 0], r));
+    B = {t:[+S.x.value, +S.y.value, +S.z.value], q:q};
+    V.show({A:TF.ID, B:B}, 1); arrows.set([{a:[0, 0, 0], b:B.t, tag:""}]);
+    var R = mat(q), M = R.map(function(row){ return row.map(function(v){ return f(v, 2); }).join(" & "); }).join("\\\\");
+    num.innerHTML = "<b>translation</b> \\({}^{A}t_B\\) = (<span class='vv'>" + tx(B.t[0], 1) + ", " + tx(B.t[1], 1) + ", " + tx(B.t[2], 1) + "</span>) m" +
+      "<div class='tn-m'><b>tf2::Transform</b> \\({}^{A}R_B = \\begin{bmatrix}" + M + "\\end{bmatrix}\\)</div>" +
+      "<b>URDF</b> rpy = (<span class='vv'>" + tx(r, 3) + ", " + tx(p, 3) + ", " + tx(w, 3) + "</span>) rad<br>" +
+      "<b>/tf quaternion</b> \\((x, y, z, w)\\):<br>(<span class='vv'>" + q.map(function(v){ return tx(v, 3); }).join(", ") + "</span>)";
+    mathIn(num); V.touch(); }
+  ids.forEach(function(k){ S[k].addEventListener("input", draw); });
+  onReset(box, function(){ ids.forEach(function(k){ S[k].value = def[k]; }); draw(); V.home(); }); draw();
 })();
 
 /* --- fr-rep: REP 105's chain, a card on each frame (user, 2026-11-28: "slide 13: I want the hierarchy of REP 105 to be shown here.
@@ -5291,16 +5323,26 @@ function pointScene(box, cam, aim){
   V.onDraw(function(){ pm.color.set(css(col) || "#B5622A"); lm.color.set(css("--muted") || "#5B6B7C"); });
   return {V:V, set:function(from, to, colorVar){ col = colorVar || "--follow"; pt.position.set(to[0], to[1], to[2]); lg.setFromPoints([new THREE.Vector3(from[0], from[1], from[2]), new THREE.Vector3(to[0], to[1], to[2])]); ray.computeLineDistances(); V.touch(); }};
 }
+/* us-chain: each step draws the frames it uses and the transforms that join them, as the opening stories do (user, 2026-11-30, slide
+   66: "show the different frames and connections between them when going from 1 to 2 and from 2 to 3"): violet arrows are known, 1 the
+   point in laser (the scan), 2 laser in base_link (the URDF), 3 base_link in odom (odometry); the green "?" arrow is what the step computes */
 (function(){
   var box = document.getElementById("ch-3d"), list = document.getElementById("ch-list"), num = document.getElementById("ch-num"); if (!box) return; var items = [].slice.call(list.children);
-  var S = pointScene(box, [0.2, -2.0, 2.6], [1.45, 0.9, 0.1]); if (!S) return;
+  var S = pointScene(box, [-0.3, -3.0, 3.1], [1.05, 0.75, 0.1]); if (!S) return;   /* wide enough for odom's origin and the wall point */
   var L = TF.lookup(L13T, "odom", "laser"), R = L13T.base_link, o = TF.apply(L, L13P), pB = TF.apply(TF.lookup(L13T, "base_link", "laser"), L13P);
-  S.set(L.t, o); ["laser", "base_link", "odom"].forEach(function(n){ S.V.add(n, 0.4); });   /* every label exists from the start, so a reset leaves none behind */
+  var arrows = arrowSet(S.V, box, {r:0.008, head:0.08});
+  S.set(o, o); ["laser", "base_link", "odom"].forEach(function(n){ S.V.add(n, 0.4); });   /* every label exists from the start, so a reset leaves none behind; no dashed line: the arrows join the frames */
+  var A1 = {a:L.t, b:o, tag:"1"}, A2 = {a:R.t, b:L.t, tag:"2"}, A3 = {a:[0, 0, 0], b:R.t, tag:"3"};
+  var SAY = ["<span class='tg'>1</span> is what the lidar measures.",
+             "<span class='tg'>2</span> (the URDF) and <span class='tg'>1</span> give <span class='tg want'>?</span>.",
+             "<span class='tg'>3</span> (odometry), <span class='tg'>2</span> and <span class='tg'>1</span> give <span class='tg want'>?</span>. The wall's face is at y = 1.95 m."];
   function pick(n){ items.forEach(function(li, i){ li.classList.toggle("on", i === n); li.setAttribute("aria-pressed", i === n); });
-    S.V.show([{laser:L}, {base_link:R}, {odom:TF.ID}][n], 0.4); S.V.touch();
+    S.V.show([{laser:L}, {laser:L, base_link:R}, {laser:L, base_link:R, odom:TF.ID}][n], 0.4);
+    arrows.set([[A1], [A2, A1, {a:R.t, b:o, tag:"?", want:true}], [A3, A2, A1, {a:[0, 0, 0], b:o, tag:"?", want:true}]][n]); S.V.touch();
     var v = [L13P, pB, o][n], fr = ["laser", "base_link", "odom"][n];
-    num.innerHTML = "<b>The point in <code class='fr'>" + fr + "</code>:</b><br>(<span class='vv'>" + nn(v[0]) + ", " + nn(v[1]) + ", " + nn(v[2]) + "</span>) m" + (n === 2 ? "<br>On the wall: its face is at y = 1.95 m." : ""); }
+    num.innerHTML = "<b>In <code class='fr'>" + fr + "</code>:</b> (<span class='vv'>" + nn(v[0]) + ", " + nn(v[1]) + ", " + nn(v[2]) + "</span>) m<br>" + SAY[n]; }
   items.forEach(function(li, n){ li.setAttribute("role", "button"); li.tabIndex = 0; li.addEventListener("click", function(){ pick(n); }); li.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); pick(n); } }); });
+  arrows.set([A3, A2, A1, {a:[0, 0, 0], b:o, tag:"?", want:true}]);   /* all four arrows exist from the start, so a reset leaves the page as it was */
   onReset(list, function(){ pick(0); S.V.home(); }); pick(0);
 })();
 
