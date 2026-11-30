@@ -1193,11 +1193,11 @@ Target Frame and Source Frame
 
 .. figure:: /_static/images/l13/target_source_3d.png
    :width: 100%
-   :alt: Left, a 3D view of the hall's floor grid. The base_link frame of the see-through ROSbot is near the top, and the dock frame is near the bottom, each with red, green and blue axes. A thin line joins the two origins. Right, two buttons, dock in base_link (picked) and base_link in dock, then a box that reads lookupTransform("base_link", "dock", ...), (x, y) = (-1.89, -0.74) m, yaw of dock in base_link: 12.3 degrees, and a box that says the numbers are measured along the target's axes.
+   :alt: Left, a 3D view of a floor grid of 1 meter squares. The odom frame is at the left, the base_link frame of the small see-through ROSbot is 1 square to its right, and the dock frame is 1 square further right and 2 squares toward the viewer. Each frame has red, green and blue axes. A thin teal line joins base_link to the dock. Right, two buttons, dock in base_link (picked) and base_link in dock. A box reads lookupTransform("base_link", "dock", ...), (x, y) = (1.00, -2.00) m, yaw of dock in base_link: 90.0°. The dock is 1 m ahead of the robot and 2 m to its right. A second box reads: Chosen for this example: the robot at (1, 0) in odom, facing along x. One grid square is 1 m. The numbers are measured along the target's axes.
 
-   ``lookupTransform("base_link", "dock", ...)``: the line goes from the target, ``base_link``, to the source, ``dock``.
+   ``lookupTransform("base_link", "dock", ...)``: the line goes from the target, ``base_link``, to the source, ``dock``. One grid square is 1 m.
 
-The robot is at (1.68, 0) m in ``odom``, and the dock is at (2, -2) m. The numbers are measured along the **target's** axes:
+The robot's pose is chosen for this example, so the numbers come out round: the robot is at (1, 0) m in ``odom``, facing along :math:`x`, and the dock is at (2, -2) m, where the dock node puts it. The numbers are measured along the **target's** axes:
 
 .. list-table::
    :header-rows: 1
@@ -1207,13 +1207,16 @@ The robot is at (1.68, 0) m in ``odom``, and the dock is at (2, -2) m. The numbe
      - (x, y) in m
      - Yaw
    * - ``lookupTransform("base_link", "dock", ...)``
-     - (-1.89, -0.74)
-     - 12.3° (the dock in ``base_link``)
+     - (1.00, -2.00)
+     - 90.0° (the dock in ``base_link``)
    * - ``lookupTransform("dock", "base_link", ...)``
-     - (2.00, 0.32)
-     - -12.3° (``base_link`` in the dock)
+     - (2.00, 1.00)
+     - -90.0° (``base_link`` in the dock)
 
-The robot faces almost north (77.7°). The dock is behind it, so :math:`x` is negative in ``base_link``. In the interactive slides, two buttons switch between the two calls.
+- **The dock in base_link.** The dock is 1 m ahead of the robot and 2 m to its right.
+- **base_link in the dock.** The dock faces along :math:`y` of ``odom``, so the robot is 2 m ahead of the dock and 1 m to its left.
+
+The robot and the dock face different ways, so the inverse is not just the first answer with its signs changed. In the interactive slides, two buttons switch between the two calls.
 
 Coding the Dock Listener Together
 """""""""""""""""""""""""""""""""
@@ -1333,6 +1336,42 @@ One dot stands for 10 transforms: the simulation sends 20 a second. The moment y
 - **Not here yet.** Newer than the newest transform: ``ExtrapolationException``, or wait with a timeout.
 - **In the buffer.** tf2 interpolates between the transforms just before and just after.
 - **Dropped.** Older than 10 s: ``ExtrapolationException``.
+
+The Time You Ask For Picks the Case
+"""""""""""""""""""""""""""""""""""
+
+The third argument of ``lookupTransform`` is the time you ask for, and its value decides which of the three cases you get. A fourth argument, a timeout, lets the call wait. A call that cannot answer throws ``tf2::ExtrapolationException``.
+
+.. code-block:: cpp
+
+   // 1. the newest time both frames have
+   buffer_.lookupTransform("odom", "laser",
+                           tf2::TimePointZero);
+   // 2. the scan's own time
+   const rclcpp::Time stamp{scan.header.stamp};
+   buffer_.lookupTransform("odom", "laser", stamp);
+   // 3. the scan's time, waiting up to 0.1 s
+   buffer_.lookupTransform("odom", "laser", stamp,
+       rclcpp::Duration::from_seconds(0.1));
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Case
+     - Call 1
+     - Calls 2 and 3
+   * - **Not here yet**
+     - never
+     - Call 2 throws; call 3 waits up to 0.1 s, then throws.
+   * - **In the buffer**
+     - always
+     - tf2 interpolates.
+   * - **Dropped**
+     - never
+     - Both throw.
+
+Call 1 answers whenever both frames are in the buffer, so the dock listener uses it. A sensor's data belongs to its own time, so a node that moves a scan point asks for the scan's stamp, as in calls 2 and 3.
 
 A Missing Frame, Then the Dock
 """"""""""""""""""""""""""""""
@@ -1510,17 +1549,15 @@ tf2 did the multiplication for the listener. KDL, a library of frames, lets a no
 A KDL Frame Is a Transform
 """"""""""""""""""""""""""
 
-KDL, the Kinematics and Dynamics Library, stores a transform as a ``KDL::Frame``. Your code multiplies frames itself.
+KDL, the Kinematics and Dynamics Library, stores a transform as a ``KDL::Frame``. A node turns poses into frames, multiplies them, and turns the result back into a pose.
 
-In the math below, :math:`{}^{A}T_{B}` is the pose of frame :math:`B` in frame :math:`A`.
+The robot's pose here is chosen for this example, so the numbers come out round: ``base_link`` at (1, 1) m in ``odom``, turned 90°. ``laser`` in ``base_link`` is the URDF's. In the math below, :math:`{}^{A}T_{B}` is the pose of frame :math:`B` in frame :math:`A`.
 
-#. **A frame.** A ``KDL::Frame`` holds a rotation :math:`M` (a ``KDL::Rotation``) and a position :math:`p` (a ``KDL::Vector``). Here ``laser`` in ``base_link``:
+#. **Pose to frame.** The odometry gives ``base_link`` in ``odom`` (arrow 1 in the figure) as a pose: position (1.00, 1.00, 0.00) m, orientation (0, 0, 0.707, 0.707), a 90° turn. ``KDL::Frame`` takes it as a rotation :math:`M_1` (a ``KDL::Rotation``) and a position :math:`p_1` (a ``KDL::Vector``). The URDF gives ``laser`` in ``base_link`` (arrow 2) as a frame: :math:`p_2` = (0.02, 0.00, 0.13) m, rounded from the matrix below, and :math:`M_2` a 180° turn:
 
    .. math::
 
       {}^{\text{base\_link}}T_{\text{laser}} = \left[\begin{array}{ccc|c} -1 & 0 & 0 & 0.020 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 1 & 0.131 \\ \hline 0 & 0 & 0 & 1 \end{array}\right]
-
-   :math:`M` turns by 180° about :math:`z`. :math:`p` is the arrow from ``base_link`` to ``laser``, in m.
 
 #. **Frame × frame.** Two transforms in a row make one:
 
@@ -1528,29 +1565,32 @@ In the math below, :math:`{}^{A}T_{B}` is the pose of frame :math:`B` in frame :
 
       {}^{\text{odom}}T_{\text{laser}} = {}^{\text{odom}}T_{\text{base\_link}}\; {}^{\text{base\_link}}T_{\text{laser}}
 
-   With :math:`M_1, p_1` from the first and :math:`M_2, p_2` from the second:
+   a. Rotation: :math:`M = M_1 M_2`, a 90° and a 180° turn: 270°, the same as -90°.
+   b. Position: :math:`p = M_1 p_2 + p_1` = (0.00, 0.02, 0.13) + (1.00, 1.00, 0.00) = (1.00, 1.02, 0.13) m.
 
-   a. Rotation: :math:`M = M_1 M_2`.
-   b. Position: :math:`p = M_1 p_2 + p_1`.
+#. **Frame to pose.** The frame goes back into a pose, the pose of ``laser`` in ``odom`` (the arrow marked ?):
 
-   At the start, :math:`M_1` turns by 0° and :math:`p_1 = 0`.
+   a. Position: :math:`p` = (1.00, 1.02, 0.13) m.
+   b. Orientation: ``M.GetQuaternion(x, y, z, w)`` gives (0, 0, -0.707, 0.707), a -90° turn.
 
-#. **Frame × vector.** A point :math:`q` moves to another frame:
+#. **Frame × vector.** A point :math:`q` on the wall ahead moves to ``odom``:
 
    .. math::
 
       {}^{\text{odom}}q = {}^{\text{odom}}T_{\text{laser}}\; {}^{\text{laser}}q = M\, {}^{\text{laser}}q + p
 
-   For the lidar point (-0.05, -1.91, 0.00) m in ``laser``:
+   For the point (-0.89, 0.00, 0.00) m in ``laser``, chosen on the wall ahead:
 
-   a. Turn: :math:`M` (-0.05, -1.91, 0.00) = (0.05, 1.91, 0.00).
-   b. Shift: (0.05, 1.91, 0.00) + (0.02, 0.00, 0.13) = (0.07, 1.91, 0.13) m in ``odom``, on the wall.
+   a. Turn: :math:`M` (-0.89, 0.00, 0.00) = (0.00, 0.89, 0.00).
+   b. Shift: (0.00, 0.89, 0.00) + (1.00, 1.02, 0.13) = (1.00, 1.91, 0.13) m in ``odom``, on the wall.
 
 .. figure:: /_static/images/l13/kdl_frame_3d.png
    :width: 100%
-   :alt: Left, three steps, the third picked: A frame, Frame times frame, Frame times vector. Under them a box reads: A point q moves to another frame: odom q equals odom T laser times laser q, equals M laser q plus p. 1. Turn: M (-0.05, -1.91, 0.00) = (0.05, 1.91, 0.00). 2. Shift: (0.05, 1.91, 0.00) + (0.02, 0.00, 0.13) = (0.07, 1.91, 0.13) m, on the wall. Right, a 3D view of the see-through ROSbot at its start in a hall, with the odom and laser frames drawn at the robot, and an orange point on the gray wall, joined to laser by a dashed line.
+   :alt: Top, four steps in a row, the second picked: Pose to frame, Frame times frame, Frame to pose, Frame times vector. Left, a box reads: odom T laser equals odom T base_link times base_link T laser. 1. Rotation: M = M1 M2, a 90° and a 180° turn: 270°, the same as -90°. 2. Position: p = M1 p2 + p1 = (0.00, 0.02, 0.13) + (1.00, 1.00, 0.00) = (1.00, 1.02, 0.13) m. Right, a 3D view of a hall with gray walls: the odom frame at the left, the small see-through ROSbot at the right with its base_link and laser frames. A violet dotted arrow tagged 1 runs from odom to base_link along the floor, a short violet arrow tagged 2 rises from base_link to laser, and a green dotted arrow tagged with a question mark runs from odom to laser.
 
-   Frame × vector, with the robot at its start: the point moves from ``laser`` to ``odom``.
+   Frame × frame: arrows 1 and 2 are known, and the green arrow is computed from them.
+
+The KDL point node does steps 1, 2 and 4 with the real odometry. It never needs step 3, because it publishes no pose: it only logs numbers.
 
 Coding the KDL Point Together
 """""""""""""""""""""""""""""
