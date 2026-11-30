@@ -63,6 +63,77 @@ Coordinate Frames
 
 Every position and orientation is measured in a **coordinate frame**. Converting it from one frame to another lets every part of a system agree on where things are.
 
+.. admonition:: Coordinate frame
+   :class: tip
+
+   A coordinate frame :math:`\{A\}` is an origin :math:`O_A` and three mutually perpendicular unit vectors :math:`\hat{x}_A, \hat{y}_A, \hat{z}_A`. It is rigidly attached to one object, such as the floor, the robot or a sensor, and moves with it.
+
+   - **Point coordinates.** A point :math:`P` has coordinates :math:`{}^{A}p = (x, y, z)` in :math:`\{A\}`: from :math:`O_A`, you reach :math:`P` by moving :math:`x` along :math:`\hat{x}_A`, :math:`y` along :math:`\hat{y}_A` and :math:`z` along :math:`\hat{z}_A`.
+
+     .. math::
+
+        P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A
+
+   - **ROS convention** (REP 103 [4]_). Frames are right-handed (:math:`\hat{x}_A \times \hat{y}_A = \hat{z}_A`), with distances in meters. A body frame has :math:`x` forward, :math:`y` left and :math:`z` up.
+
+.. figure:: /_static/images/l13/frame_notation_3d.png
+   :width: 60%
+   :alt: A 3D view on a grid of one-meter squares. Frame A has its origin O_A on the floor, with a red arrow x-hat A, a green arrow y-hat A and a blue arrow z-hat A, each one meter long. An orange point P floats above the floor. Dashed lines lead from O_A to P: 3 x-hat A along the red axis, then 2 y-hat A, then 2 z-hat A up, each labeled.
+
+   Frame :math:`\{A\}` and a point :math:`P` at :math:`{}^{A}p = (3, 2, 2)` m, chosen for this example: :math:`P = O_A + 3\,\hat{x}_A + 2\,\hat{y}_A + 2\,\hat{z}_A`. One grid square is 1 m.
+
+The Frame Names of REP 105
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+REP 105 [1]_ names four frames and joins them in one chain, so any node can use any robot.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 33 45
+
+   * - Frame
+     - Fixed to
+     - Over time
+   * - ``earth``
+     - Earth's center
+     - Joins robots' maps
+   * - ``map``
+     - The world
+     - No drift; may jump
+   * - ``odom``
+     - The world
+     - Drifts; never jumps
+   * - ``base_link``
+     - The robot
+     - Moves with it
+
+.. figure:: /_static/images/l13/rep105_chain.png
+   :width: 45%
+   :alt: Four rounded boxes from top to bottom, earth, map, odom and base_link, joined by vertical lines. The boxes for earth and map have dashed edges. The links are labeled static, localization and odometry (ekf). The two links from map down to base_link are drawn in green, and the map and base_link boxes are filled in light blue.
+
+   The REP 105 chain, each link labeled with who broadcasts it. Here ``map`` and ``base_link`` are picked: the two links between them are lit.
+
+- Each line goes from a parent to its child: "The ``map`` frame is the parent of ``odom``, and ``odom`` is the parent of ``base_link``".
+- Both ``map`` and ``odom`` locate the robot, but only ``odom`` is attached to ``base_link``: "each frame can only have one parent".
+- A dashed box means that nothing publishes that frame in the course simulation.
+
+Who broadcasts each link (REP 105, "Frame Authorities"):
+
+- ``odom`` to ``base_link``: "computed and broadcast by one of the odometry sources". In the course simulation, the ``ekf``.
+- ``map`` to ``odom``: "The transform from ``map`` to ``base_link`` is computed by a localization component. However, the localization component does not broadcast the transform from ``map`` to ``base_link``. Instead, it first receives the transform from ``odom`` to ``base_link``, and uses this information to broadcast the transform from ``map`` to ``odom``".
+- ``earth`` to ``map``: "statically published and configured by the choice of map frame".
+
+Simulators and fixed arms add a fifth frame, ``world``, which REP 105 does not name. ``world`` is the fixed frame of a Gazebo world and of a fixed robot arm. The course simulation's tree has none: its root is ``odom``.
+
+In the interactive slides, you click two frames in the table and the chain between them lights up. The slide says how many links it has and whether the course simulation publishes them: it has no ``map`` and no ``earth``, so a lookup through them fails there.
+
+In the interactive slides, a card opens when you hover over a frame of the chain. The cards quote REP 105's source (``rep-0105.rst``, status Active, created 27 October 2010). Here is what each says:
+
+- ``earth``: "The coordinate frame called ``earth`` is the origin of ECEF". ECEF means Earth-Centered, Earth-Fixed: a frame at the center of the Earth that turns with it. It is "designed to allow the interaction of multiple robots in different map frames". "If the application only needs one map the ``earth`` coordinate frame is not expected to be present". Here: not in the course simulation.
+- ``map``: "a world fixed frame, with its Z-axis pointing upwards". The robot's pose in it "should not significantly drift over time", but it "can change in discrete jumps at any time": a localization node corrects the pose when new sensor data arrives. Here: not used. Nothing publishes it in the course simulation.
+- ``odom``: "a world-fixed frame". The robot's pose in it "can drift over time, without any bounds", but it is "guaranteed to be continuous": it changes "without discrete jumps". It is "computed based on an odometry source, such as wheel odometry, visual odometry or an inertial measurement unit". Here: the ROSbot starts at its origin, and the ``ekf`` publishes ``odom`` to ``base_link``.
+- ``base_link``: "rigidly attached to the mobile robot base". It "can be attached to the base in any arbitrary position or orientation": each robot picks a point. Here: on the floor under the ROSbot's center, :math:`x` forward, :math:`y` left.
+
 Why Frames
 ^^^^^^^^^^
 
@@ -92,22 +163,22 @@ In the interactive slides, Play turns the robot on the spot toward the ball, the
 A Gripper Grasps What Its Camera Sees
 """""""""""""""""""""""""""""""""""""
 
-A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in the base frame.
+A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in ``base_link``.
 
 .. figure:: /_static/images/l13/story_arm.png
    :width: 100%
-   :alt: A 3D view of a robotic arm drawn as a see-through model, bent over a gray stand that holds an orange cube. A red box, the camera, sits at the gripper, with a green see-through pyramid pointing at the cube. Four frames are drawn and named: camera and end_effector_link at the gripper, base at the foot of the arm, and world on the floor to the right. Violet dashed arrows, tagged 1 to 4, join world to base (4), base to end_effector_link (3), end_effector_link to the camera (2) and the camera to the cube (1). A green dashed arrow tagged with a question mark joins world to the cube. On the right, a table gives the cube's x, y and z in meters: camera 0.45, 0.00, 0.00; end_effector_link -0.41, 0.05, 0.41; base 0.47, -0.88, 1.20; world -1.13, 0.02, 1.20, the world row picked. A box under it says: the base is bolted at a known place in the room; from that (4) and the chain 3, 2, 1, the arm computes (?), where the cube is in world.
+   :alt: A 3D view of a robotic arm drawn as a see-through model, bent over a gray stand that holds an orange cube. A red box, the camera, sits at the gripper, with a green see-through pyramid pointing at the cube. Four frames are drawn and named: camera and end_effector_link at the gripper, base_link at the foot of the arm, and world on the floor to the right. Violet dashed arrows, tagged 1 to 4, join world to base_link (4), base_link to end_effector_link (3), end_effector_link to the camera (2) and the camera to the cube (1). A green dashed arrow tagged with a question mark joins world to the cube. On the right, a table gives the cube's x, y and z in meters: camera 0.45, 0.00, 0.00; end_effector_link -0.41, 0.05, 0.41; base_link 0.47, -0.88, 1.20; world -1.13, 0.02, 1.20, the world row picked. A box under it says: the base is bolted at a known place in the room; from that (4) and the chain 3, 2, 1, the arm computes (?), where the cube is in world.
 
-   The cube in four frames, with the ``world`` row picked. Tag 1 is the camera, 2 is ``end_effector_link``, 3 is ``base`` and 4 is ``world``. The violet arrows are known, and the green arrow is computed from them.
+   The cube in four frames, with the ``world`` row picked. Tag 1 is the camera, 2 is ``end_effector_link``, 3 is ``base_link`` and 4 is ``world``. The violet arrows are known, and the green arrow is computed from them.
 
 Each row of the table says where its numbers come from:
 
 #. The camera is mounted on the gripper and measures the cube from there, so its numbers change at every step of the motion.
 #. From where the camera is fixed on the gripper (2) and where the cube is in the camera (1), the arm computes where the cube is from ``end_effector_link`` (?). ``end_effector_link`` is the point between the fingers, with no part of its own.
-#. The joint angles say where the gripper is in ``base``. With that, where the camera is on it (2) and where the cube is in the camera (1), the arm computes where the cube is in ``base`` (?).
+#. The joint angles say where the gripper is in ``base_link``. With that, where the camera is on it (2) and where the cube is in the camera (1), the arm computes where the cube is in ``base_link`` (?).
 #. The base is bolted at a known place in the room. From that (4) and the chain 3, 2, 1, the arm computes where the cube is in ``world`` (?).
 
-The Play motion is the last second of the arm's own recorded motion, before the gripper ends level with its fingers vertical. At the end, the cube is at (-0.09, -0.06, -0.20) m in the camera frame. The cube stands where the fingertips end. The ``world`` frame sits at (1.6, -0.9, 0) m in the base frame, chosen for this example. The camera's field of view, 60° by 36°, is the one of the ROSbot's camera, chosen for this example.
+The Play motion is the last second of the arm's own recorded motion, before the gripper ends level with its fingers vertical. At the end, the cube is at (-0.09, -0.06, -0.20) m in the camera frame. The cube stands where the fingertips end. The ``world`` frame sits at (1.6, -0.9, 0) m in ``base_link``, chosen for this example. The camera's field of view, 60° by 36°, is the one of the ROSbot's camera, chosen for this example.
 
 A Car Places a Pedestrian on the Road
 """""""""""""""""""""""""""""""""""""
@@ -132,24 +203,6 @@ Frames of a Robot
 ^^^^^^^^^^^^^^^^^
 
 Every part of a robot has its own frame. The world has one too.
-
-.. admonition:: Coordinate frame
-   :class: tip
-
-   A coordinate frame :math:`\{A\}` is an origin :math:`O_A` and three mutually perpendicular unit vectors :math:`\hat{x}_A, \hat{y}_A, \hat{z}_A`. It is rigidly attached to one object, such as the floor, the robot or a sensor, and moves with it.
-
-   - **Point coordinates.** A point :math:`P` has coordinates :math:`{}^{A}p = (x, y, z)` in :math:`\{A\}`: from :math:`O_A`, you reach :math:`P` by moving :math:`x` along :math:`\hat{x}_A`, :math:`y` along :math:`\hat{y}_A` and :math:`z` along :math:`\hat{z}_A`.
-
-     .. math::
-
-        P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A
-
-   - **ROS convention** (REP 103 [4]_). Frames are right-handed (:math:`\hat{x}_A \times \hat{y}_A = \hat{z}_A`), with distances in meters. A body frame has :math:`x` forward, :math:`y` left and :math:`z` up.
-
-A frame and a transform are two different things:
-
-- A **coordinate frame** is the origin and the three axes themselves.
-- A **transform** (or pose) is the position and orientation of one frame, measured in another.
 
 One Point, Two Sets of Numbers
 """"""""""""""""""""""""""""""
@@ -290,58 +343,6 @@ Each sensor measures from where it is mounted, and each decision needs its own f
 
 The same wall has three answers. To go from one to the next, you need where each frame is in the other one. That is what this lecture gives you.
 
-The Frame Names of REP 105
-""""""""""""""""""""""""""
-
-REP 105 [1]_ names four frames and joins them in one chain, so any node can use any robot.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 22 33 45
-
-   * - Frame
-     - Fixed to
-     - Over time
-   * - ``earth``
-     - Earth's center
-     - Joins robots' maps
-   * - ``map``
-     - The world
-     - No drift; may jump
-   * - ``odom``
-     - The world
-     - Drifts; never jumps
-   * - ``base_link``
-     - The robot
-     - Moves with it
-
-.. figure:: /_static/images/l13/rep105_chain.png
-   :width: 45%
-   :alt: Four rounded boxes from top to bottom, earth, map, odom and base_link, joined by vertical lines. The boxes for earth and map have dashed edges. The links are labeled static, localization and odometry (ekf). The two links from map down to base_link are drawn in green, and the map and base_link boxes are filled in light blue.
-
-   The REP 105 chain, each link labeled with who broadcasts it. Here ``map`` and ``base_link`` are picked: the two links between them are lit.
-
-- Each line goes from a parent to its child: "The ``map`` frame is the parent of ``odom``, and ``odom`` is the parent of ``base_link``".
-- Both ``map`` and ``odom`` locate the robot, but only ``odom`` is attached to ``base_link``: "each frame can only have one parent".
-- A dashed box means that nothing publishes that frame in the course simulation.
-
-Who broadcasts each link (REP 105, "Frame Authorities"):
-
-- ``odom`` to ``base_link``: "computed and broadcast by one of the odometry sources". In the course simulation, the ``ekf``.
-- ``map`` to ``odom``: "The transform from ``map`` to ``base_link`` is computed by a localization component. However, the localization component does not broadcast the transform from ``map`` to ``base_link``. Instead, it first receives the transform from ``odom`` to ``base_link``, and uses this information to broadcast the transform from ``map`` to ``odom``".
-- ``earth`` to ``map``: "statically published and configured by the choice of map frame".
-
-Simulators and fixed arms add a fifth frame, ``world``, which REP 105 does not name. ``world`` is the fixed frame of a Gazebo world and of a fixed robot arm. The course simulation's tree has none: its root is ``odom``.
-
-In the interactive slides, you click two frames in the table and the chain between them lights up. The slide says how many links it has and whether the course simulation publishes them: it has no ``map`` and no ``earth``, so a lookup through them fails there.
-
-In the interactive slides, a card opens when you hover over a frame of the chain. The cards quote REP 105's source (``rep-0105.rst``, status Active, created 27 October 2010). Here is what each says:
-
-- ``earth``: "The coordinate frame called ``earth`` is the origin of ECEF". ECEF means Earth-Centered, Earth-Fixed: a frame at the center of the Earth that turns with it. It is "designed to allow the interaction of multiple robots in different map frames". "If the application only needs one map the ``earth`` coordinate frame is not expected to be present". Here: not in the course simulation.
-- ``map``: "a world fixed frame, with its Z-axis pointing upwards". The robot's pose in it "should not significantly drift over time", but it "can change in discrete jumps at any time": a localization node corrects the pose when new sensor data arrives. Here: not used. Nothing publishes it in the course simulation.
-- ``odom``: "a world-fixed frame". The robot's pose in it "can drift over time, without any bounds", but it is "guaranteed to be continuous": it changes "without discrete jumps". It is "computed based on an odometry source, such as wheel odometry, visual odometry or an inertial measurement unit". Here: the ROSbot starts at its origin, and the ``ekf`` publishes ``odom`` to ``base_link``.
-- ``base_link``: "rigidly attached to the mobile robot base". It "can be attached to the base in any arbitrary position or orientation": each robot picks a point. Here: on the floor under the ROSbot's center, :math:`x` forward, :math:`y` left.
-
 The ROSbot's Frames in the Simulation
 """""""""""""""""""""""""""""""""""""
 
@@ -390,25 +391,6 @@ The robot's maker wrote down where each part of the ROSbot sits. Each part has a
    * - **Do they build the robot?**
      - The real ROSbot came first, and the URDF describes it. Gazebo builds the simulated ROSbot from it, and RViz draws the model.
 
-The Frames Between the Camera and ``base_link``
-"""""""""""""""""""""""""""""""""""""""""""""""
-
-The camera's image frame sits four links below ``base_link``. Each link records one measurement, made by the maker of that part.
-
-.. figure:: /_static/images/l13/camera_chain.png
-   :width: 60%
-   :alt: Five rounded boxes from top to bottom, joined by a vertical line: base_link, body_link, camera_mount_link, oak_link and oak_rgb_camera_frame. The links are labeled 0.0425 m up, 0.0141 m back and 0.125 m up, 0.01 m back and 0.02 m up, and no offset. A bracket on the right marks the first three boxes as the ROSbot description (Husarion) and the last two as the camera description (Luxonis).
-
-   The camera's chain in the simulation, with the offset of each frame in its parent.
-
-- ``base_link``: the REP 105 frame, on the floor under the robot's center. Navigation and every other node use it, so it stays the root of the robot.
-- ``body_link``: the body, 0.0425 m up from ``base_link``: the wheel radius, at the axles. The body's 3D model and the parts on it (IMU, range sensors, cover, wheels) are measured from here.
-- ``camera_mount_link``: a mounting point on the body, 0.0141 m back and 0.125 m up from ``body_link``. It has no shape. Husarion defines it so that any camera can be attached at a known place.
-- ``oak_link``: the center of the OAK-D Pro camera, 0.01 m back and 0.02 m up from the mount. Luxonis, the camera's maker, places the camera's own sensors from this frame.
-- ``oak_rgb_camera_frame``: the color sensor, at ``oak_link`` (no offset). The image carries this frame. The left and right sensors sit 0.0375 m to each side of it.
-
-Each maker describes only its own part, so moving the mount or swapping the camera changes one link. tf2 multiplies the four links, so a node gets the camera in ``base_link`` with one lookup.
-
 The Frame Tree
 ^^^^^^^^^^^^^^
 
@@ -420,7 +402,36 @@ Transform
 .. admonition:: Transform
    :class: tip
 
-   Where one frame, the child, is in another frame, the parent: a translation and a rotation. In ROS, every frame except the root of the tree is defined by its transform from its parent.
+   Where one frame, the child :math:`\{B\}`, is in another frame, the parent :math:`\{A\}`: a translation and a rotation, written together as :math:`{}^{A}T_B`. In ROS, every frame except the root of the tree is defined by its transform from its parent.
+
+   - **Translation** :math:`{}^{A}t_B`: the position of :math:`O_B` in :math:`\{A\}`, in meters.
+   - **Rotation** :math:`{}^{A}R_B`: a 3×3 matrix whose columns are :math:`\hat{x}_B, \hat{y}_B, \hat{z}_B` written in :math:`\{A\}`. A turn by :math:`\theta` about :math:`z`:
+
+     .. math::
+
+        {}^{A}R_B = \begin{bmatrix}\cos\theta & -\sin\theta & 0\\ \sin\theta & \cos\theta & 0\\ 0 & 0 & 1\end{bmatrix}
+
+   - **A point** known in :math:`\{B\}` is found in :math:`\{A\}` with
+
+     .. math::
+
+        {}^{A}p = {}^{A}R_B\,{}^{B}p + {}^{A}t_B
+
+.. figure:: /_static/images/l13/transform_3d.png
+   :width: 60%
+   :alt: A 3D view on a grid of one-meter squares with two frames, each drawn as red, green and blue arrows one meter long. Frame A is at the left, at its origin O_A. Frame B, at its origin O_B, is two meters along x-hat A and one meter along y-hat A, turned 90 degrees: its red x-hat B points the way of the green y-hat A, and its green y-hat B points back the way of x-hat A, toward A. A violet dotted arrow labeled A t B goes from O_A to O_B. An orange point P floats above the floor, joined to O_B by dashed lines, along x-hat B and then up.
+
+   Frame :math:`\{B\}` in frame :math:`\{A\}`, with a point :math:`P`. The violet arrow is the translation :math:`{}^{A}t_B`.
+
+The numbers in the figure are chosen for this example: :math:`{}^{A}t_B = (2, 1, 0)` m, :math:`\theta = 90°` and :math:`{}^{B}p = (2, 0, 1)`. The place of :math:`P` in :math:`\{A\}` comes in two steps:
+
+#. Turn :math:`{}^{B}p` by 90° about :math:`z`: :math:`{}^{A}R_B\,{}^{B}p = (0, 2, 1)`.
+#. Add :math:`{}^{A}t_B`: :math:`{}^{A}p = (0, 2, 1) + (2, 1, 0) = (2, 3, 1)`.
+
+A Transform in Numbers
+""""""""""""""""""""""
+
+Move and turn the child frame, and the same transform shows the way a URDF and tf2 store it.
 
 .. figure:: /_static/images/l13/transform_parent_child.png
    :width: 60%
@@ -429,6 +440,12 @@ Transform
    A child frame in a parent frame. The orange arrow goes from the parent's origin to the child's.
 
 The arrow goes from the parent's origin to the child's. The translation is the arrow, and the rotation turns the child's axes. The figure shows the start values of the interactive slide: a translation of (2.00, 0.80, 0) m and a rotation of 40° about :math:`z`. The quaternion of that rotation is (0, 0, 0.342, 0.940). In the interactive slides, three sliders change the translation :math:`x` (1 to 3 m), the translation :math:`y` (-1 to 1 m) and the rotation (-180° to 180°).
+
+.. admonition:: A frame and a transform
+   :class: important
+
+   - A **coordinate frame** is the origin and the three axes themselves.
+   - A **transform** (or pose) is the position and orientation of one frame, measured in another.
 
 tf2
 """
@@ -505,6 +522,25 @@ In the interactive slides, you click a box to see its pose in its parent: the po
    Two frames picked: ``laser`` first, then ``imu_link``. The pose of ``imu_link`` in ``laser`` is the product of the 4 transforms along the lit path.
 
 Exactly one path joins any two frames: tf2 multiplies the transforms along it. For ``laser`` and ``imu_link``, the path has 4 edges, and the pose of ``imu_link`` in ``laser`` is (0.017, 0.050, -0.045) m, with the orientation (0, 0, -1, 0). In the interactive slides, a button shows the whole product, with one factor per lit edge. A step down the tree is the transform as stored, and a step up is its inverse.
+
+The Frames Between the Camera and ``base_link``
+"""""""""""""""""""""""""""""""""""""""""""""""
+
+The camera's image frame sits four transforms below ``base_link``. Each one is a measurement by the maker of that part.
+
+.. figure:: /_static/images/l13/camera_chain.png
+   :width: 60%
+   :alt: Five rounded boxes from top to bottom, joined by a vertical line: base_link, body_link, camera_mount_link, oak_link and oak_rgb_camera_frame. The links are labeled 0.0425 m up, 0.0141 m back and 0.125 m up, 0.01 m back and 0.02 m up, and no offset. A bracket on the right marks the first three boxes as the ROSbot description (Husarion) and the last two as the camera description (Luxonis).
+
+   The camera's chain in the simulation, with the offset of each frame in its parent.
+
+- ``base_link``: the REP 105 frame, on the floor under the robot's center. Navigation and every other node use it, so it stays the root of the robot.
+- ``body_link``: the body, 0.0425 m up from ``base_link``: the wheel radius, at the axles. The body's 3D model and the parts on it (IMU, range sensors, cover, wheels) are measured from here.
+- ``camera_mount_link``: a mounting point on the body, 0.0141 m back and 0.125 m up from ``body_link``. It has no shape. Husarion defines it so that any camera can be attached at a known place.
+- ``oak_link``: the center of the OAK-D Pro camera, 0.01 m back and 0.02 m up from the mount. Luxonis, the camera's maker, places the camera's own sensors from this frame.
+- ``oak_rgb_camera_frame``: the color sensor, at ``oak_link`` (no offset). The image carries this frame. The left and right sensors sit 0.0375 m to each side of it.
+
+Each maker describes only its own part, so moving the mount or swapping the camera changes one transform. tf2 multiplies the four, so a node gets the camera in ``base_link`` with one lookup.
 
 Print One Transform with tf2_echo
 """""""""""""""""""""""""""""""""

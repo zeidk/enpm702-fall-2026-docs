@@ -344,6 +344,17 @@ body.indeck .secblock{background:transparent;border-color:transparent}
 .box.issue{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cpath d=%22M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512m0-384c13.3 0 24 10.7 24 24v112c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24m-32 224a32 32 0 1 1 64 0 32 32 0 1 1-64 0%22/%3E%3C/svg%3E")}
 .box.def .bt::before,.box.concl .bt::before,.box.sum .bt::before,.box.issue .bt::before{content:"";display:inline-block;width:.95em;height:.95em;
   margin-right:.4em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+/* the key box: the PDF decks' MyBoxKey (latex-common import.tex), a gold panel with its starred title tab on the top edge (user,
+   2026-11-30, L13: "place it in the yellow box with a star") */
+.box.keybox{--kf:#F5C400;--ktab:#FFD34D;--ktop:#FFF9E0;--kbot:#FFE89A;position:relative;margin-top:28px;padding:24px 18px 10px;color:#1E2935;
+  border:2.5px solid var(--kf);border-radius:12px;background:linear-gradient(var(--ktop),var(--kbot));box-shadow:0 6px 14px rgba(122,92,0,.28)}
+.box.keybox .bt{position:absolute;top:0;left:18px;transform:translateY(-50%);margin:0;padding:2px 14px;color:#000;border:2px solid var(--kf);
+  border-radius:8px;background:linear-gradient(var(--ktop),var(--ktab));box-shadow:0 2px 6px rgba(122,92,0,.30)}
+.box.keybox .bt::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.4em;vertical-align:-.1em;background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.box.keybox{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 576 512%22%3E%3Cpath d=%22M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z%22/%3E%3C/svg%3E")}
+:root[data-theme="dark"] .box.keybox{--kf:#D4AA1F;--ktab:#6A5512;--ktop:#3E3416;--kbot:#4D3F12;color:#F1EAD2;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .box.keybox .bt{color:#FFE89A}
 .box.quote{font-style:italic}
 .tg{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--tagbg);color:var(--tagfg);font-size:20px;font-weight:600;font-style:normal;vertical-align:2px;margin-right:6px;flex:none}
 .tags{list-style:none;padding-left:0} .tags li{display:flex;gap:10px;align-items:flex-start}
@@ -1001,7 +1012,7 @@ code.wrap{white-space:normal}
 </div></section>
 <section class="secblock" data-scene="sec-1" data-name="Changelog" tabindex="0"><div class="sechead"><span class="num">&#9654;</span><span>Changelog</span><span class="meta">1 slide</span></div><div class="grid" style="grid-template-columns:repeat(1,1280px)"><!-- The deck's Changelog page. -->
 
-<section class="plate frame" data-scene="p3" data-name="Slide 1 · Changelog" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Changelog</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 1 of 93. Go to a slide">Slide 1 / 93</span></div>
+<section class="plate frame" data-scene="p3" data-name="Slide 1 · Changelog" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Changelog</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 1 of 95. Go to a slide">Slide 1 / 95</span></div>
   <div class="opener">
     <h1>Changelog</h1>
     <ul class="pl" style="font-size:30px"><li><b>v1.0:</b> Original version.</li></ul>
@@ -1026,7 +1037,7 @@ code.wrap{white-space:normal}
 @media (prefers-reduced-motion: reduce){ #pq .pq-step,#pq .pq-cmd{transition:none} }
 </style>
 
-<section class="plate frame" data-scene="p4" data-name="Slide 2 · Prerequisites" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Prerequisites</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 2 of 93. Go to a slide">Slide 2 / 93</span></div>
+<section class="plate frame" data-scene="p4" data-name="Slide 2 · Prerequisites" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Prerequisites</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 2 of 95. Go to a slide">Slide 2 / 95</span></div>
   <h2>Before class</h2><div class="fit"><div class="fitin">
   <!-- the simulation install was the last lecture's (user, 2026-11-28: "step 2 should have been completed in the previous lecture") -->
   <p class="goal">Two steps to do before class, each with its commands:</p>
@@ -1044,7 +1055,7 @@ source install/setup.bash</pre></div>
 
 
 </div></section>
-<section class="secblock s1" data-scene="sec-3" data-name="Coordinate Frames" tabindex="0"><div class="sechead"><span class="num">1</span><span>Coordinate Frames</span><span class="meta">23 slides</span></div><div class="grid" style="grid-template-columns:repeat(5,1280px)"><!-- L13 section 1. Facts: REP 105 (quoted, https://www.ros.org/reps/rep-0105.html), REP 103; the ROSbot's tree and transforms measured in
+<section class="secblock s1" data-scene="sec-3" data-name="Coordinate Frames" tabindex="0"><div class="sechead"><span class="num">1</span><span>Coordinate Frames</span><span class="meta">25 slides</span></div><div class="grid" style="grid-template-columns:repeat(5,1280px)"><!-- L13 section 1. Facts: REP 105 (quoted, https://www.ros.org/reps/rep-0105.html), REP 103; the ROSbot's tree and transforms measured in
      the course simulation (figures/data/tf_tree.json, frames_sim.gv, tf_echo_base_laser.txt, tf_info.txt, tf_static_info.txt). -->
 <style>
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
@@ -1109,9 +1120,10 @@ source install/setup.bash</pre></div>
 #ft-pose .posetab td{text-align:right;padding:0 0 0 8px;color:var(--follow);border-top:1px solid var(--plate-edge)}
 #ft-pose .posetab td:first-child{text-align:left;padding-left:0;color:var(--muted);font-style:italic;width:1.2em}
 .fv-name .fk-dyn{color:#B5622A} .fv-name .fk-st{color:#2D6CA2} :root[data-theme="dark"] .fv-name .fk-dyn{color:#E39158} :root[data-theme="dark"] .fv-name .fk-st{color:#4F7FD6}
+#tf-3d .fv-tag{display:none !important}   /* the translation arrow is named by its KaTeX label, not the plain-text tag */
 </style>
 
-<section class="plate frame s1" data-scene="coordinate-frames-1" data-name="Slide 3 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 3 of 93. Go to a slide">Slide 3 / 93</span></div>
+<section class="plate frame s1" data-scene="coordinate-frames-1" data-name="Slide 3 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 3 of 95. Go to a slide">Slide 3 / 95</span></div>
   <div class="opener">
     <div class="num s1">Section 1</div>
     <h1 class="sectitle">Coordinate Frames<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
@@ -1119,7 +1131,47 @@ source install/setup.bash</pre></div>
   </div>
 </section>
 
-<section class="plate frame s1" data-scene="coordinate-frames-2" data-name="Slide 4 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 4 of 93. Go to a slide">Slide 4 / 93</span></div>
+<section class="plate frame s1" id="fr-def" data-notitle data-scene="coordinate-frames-2" data-name="Slide 4 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 4 of 95. Go to a slide">Slide 4 / 95</span></div>
+  <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
+  <div class="box def"><span class="bt">Coordinate frame</span>A coordinate frame \(\{A\}\) is an origin \(O_A\) and three mutually perpendicular unit vectors \(\hat{x}_A, \hat{y}_A, \hat{z}_A\). It is rigidly attached to one object, such as the floor, the robot or a sensor, and moves with it.
+  <!-- the notation drawn on a frame (user, 2026-11-30: "slide 9 (first box): Show a frame (3D) with the math notation applied to it") -->
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:6px;align-items:start">
+  <ul class="pl" style="margin:0">
+    <li><b>Point coordinates.</b> A point \(P\) has coordinates \({}^{A}p = (x, y, z)\) in \(\{A\}\): from \(O_A\), you reach \(P\) by moving \(x\) along \(\hat{x}_A\), \(y\) along \(\hat{y}_A\) and \(z\) along \(\hat{z}_A\).
+      <div style="text-align:center;margin:4px 0">\(P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A\)</div></li>
+    <li><b>ROS convention</b> (REP 103 <span class="cite" data-key="rep103">[4]</span>). Frames are right-handed (\(\hat{x}_A \times \hat{y}_A = \hat{z}_A\)), with distances in meters. A body frame has \(x\) forward, \(y\) left and \(z\) up.</li>
+  </ul>
+  <div>
+    <div class="fv" id="fd-3d" data-hint="drag to turn" data-hint-at="in" style="height:370px" role="img" aria-label="A 3D view of frame A: its origin O_A, the three unit vectors x-hat, y-hat and z-hat as red, green and blue arrows one meter long, and a point P. Dashed lines go from O_A to P: 3 along x-hat, then 2 along y-hat, then 2 along z-hat. The grid squares are one meter."></div>
+    <p style="margin:6px 0 0">Here \({}^{A}p = (3, 2, 2)\) m (chosen for this example), so \(P = O_A + 3\,\hat{x}_A + 2\,\hat{y}_A + 2\,\hat{z}_A\). One grid square is 1 m.</p>
+  </div>
+  </div></div>
+</div></div></section>
+
+<section class="plate frame s1" id="fr-rep" data-scene="coordinate-frames-3" data-name="Slide 5 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 5 of 95. Go to a slide">Slide 5 / 95</span></div>
+  <h2>The frame names of REP 105</h2><div class="fit"><div class="fitin">
+  <!-- moved right after the frame definition (user, 2026-11-30: "slide 13 (The frame names of REP 105) should come after slide 3. I want
+       to describe frames we use in robotics") -->
+  <!-- rebuilt (user, 2026-11-28: "The hovering does not work. Also this slide should be greatly improved. You don't talk about map, world, etc.
+       I think we should have a table and click on multiple cells to show us the chain"). Quotes from REP 105's source (rep-0105.rst): the frame
+       sections and "Frame Authorities"; world from SDFormat, whose fixed frame is named world. -->
+  <p class="goal">REP 105 <span class="cite" data-key="rep105">[1]</span> names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, <code class="fr">world</code>, which REP 105 does not name. <span class="try">try it</span></p>
+  <div class="cols" style="grid-template-columns:1.55fr 1fr">
+    <div>
+      <table class="t reptab" id="rp-tab">
+        <tr><th style="width:23%">Frame</th><th style="width:33%">Fixed to</th><th>Over time</th></tr>
+        <tr data-f="earth"><td><code class="fr">earth</code></td><td>Earth's center</td><td>Joins robots' maps</td></tr>
+        <tr data-f="map"><td><code class="fr">map</code></td><td>The world</td><td>No drift; may jump</td></tr>
+        <tr data-f="odom"><td><code class="fr">odom</code></td><td>The world</td><td>Drifts; never jumps</td></tr>
+        <tr data-f="base_link"><td><code class="fr">base_link</code></td><td>The robot</td><td>Moves with it</td></tr>
+      </table>
+      <div class="box" id="rp-say" aria-live="polite" style="margin-top:8px"></div>
+    </div>
+    <div data-hint="hover a frame"><svg class="treebox" id="rp-svg" viewBox="0 0 470 400" style="width:100%" role="img" aria-label="The REP 105 chain, top to bottom: earth, map, odom, base_link. earth to map is static, set by the choice of map frame; map to odom comes from a localization component; odom to base_link comes from an odometry source, in the course simulation the ekf. earth and map are dashed: nothing publishes them in the course simulation."></svg></div>
+  </div>
+</div></div></section>
+
+<section class="plate frame s1" data-scene="coordinate-frames-4" data-name="Slide 6 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 6 of 95. Go to a slide">Slide 6 / 95</span></div>
   <div class="opener sub">
     <div class="num s1">Section 1 · Part 1</div>
     <h1 class="sectitle">Why Frames<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1129,7 +1181,7 @@ source install/setup.bash</pre></div>
   </div>
 </section>
 
-<section class="plate frame s1" id="why-rosbot" data-scene="coordinate-frames-3" data-name="Slide 5 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 5 of 93. Go to a slide">Slide 5 / 93</span></div>
+<section class="plate frame s1" id="why-rosbot" data-scene="coordinate-frames-5" data-name="Slide 7 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 7 of 95. Go to a slide">Slide 7 / 95</span></div>
   <h2>A robot drives to what it sees</h2><div class="fit"><div class="fitin">
   <p class="goal">The camera sees a ball. To drive to it, the robot needs where the ball is in the world.</p>
   <div class="story">
@@ -1142,11 +1194,11 @@ source install/setup.bash</pre></div>
   </div>
 </div></div></section>
 
-<section class="plate frame s1" id="why-arm" data-scene="coordinate-frames-4" data-name="Slide 6 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 6 of 93. Go to a slide">Slide 6 / 93</span></div>
+<section class="plate frame s1" id="why-arm" data-scene="coordinate-frames-6" data-name="Slide 8 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 8 of 95. Go to a slide">Slide 8 / 95</span></div>
   <h2>A gripper grasps what its camera sees</h2><div class="fit"><div class="fitin">
-  <p class="goal">A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in the base frame.</p>
+  <p class="goal">A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in <code class="fr">base_link</code>.</p>
   <div class="story" style="grid-template-columns:1fr 520px">
-    <div class="fv" id="st2-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view of a robotic arm, black and copper, with a two-finger gripper above an orange cube on a gray stand. The axes of four frames are drawn: the camera in a red box on the side of the gripper, end_effector_link between the fingers, the base, and world on the floor behind the base."></div>
+    <div class="fv" id="st2-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view of a robotic arm, black and copper, with a two-finger gripper above an orange cube on a gray stand. The axes of four frames are drawn: the camera in a red box on the side of the gripper, end_effector_link between the fingers, base_link at the arm's base, and world on the floor behind the base."></div>
     <div>
       <table class="sttab nolive" id="st2-tab"><tr><th>cube in</th><th style="text-align:right">x (m)</th><th style="text-align:right">y (m)</th><th style="text-align:right">z (m)</th></tr></table>
       <div class="row" style="margin-top:10px"><button id="st2-play">Play</button></div>
@@ -1155,7 +1207,7 @@ source install/setup.bash</pre></div>
   </div>
 </div></div></section>
 
-<section class="plate frame s1" id="why-car" data-scene="coordinate-frames-5" data-name="Slide 7 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 7 of 93. Go to a slide">Slide 7 / 93</span></div>
+<section class="plate frame s1" id="why-car" data-scene="coordinate-frames-7" data-name="Slide 9 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 9 of 95. Go to a slide">Slide 9 / 95</span></div>
   <h2>A car places a pedestrian on the road</h2><div class="fit"><div class="fitin">
   <p class="goal">The car's camera sees a pedestrian ahead. To plan its stop, the car needs where the pedestrian stands on the map.</p>
   <div class="story">
@@ -1168,7 +1220,7 @@ source install/setup.bash</pre></div>
   </div>
 </div></div></section>
 
-<section class="plate frame s1" data-scene="coordinate-frames-6" data-name="Slide 8 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 8 of 93. Go to a slide">Slide 8 / 93</span></div>
+<section class="plate frame s1" data-scene="coordinate-frames-8" data-name="Slide 10 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 10 of 95. Go to a slide">Slide 10 / 95</span></div>
   <div class="opener sub">
     <div class="num s1">Section 1 · Part 2</div>
     <h1 class="sectitle">Frames of a Robot<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1178,21 +1230,7 @@ source install/setup.bash</pre></div>
   </div>
 </section>
 
-<section class="plate frame s1" id="fr-def" data-notitle data-scene="coordinate-frames-7" data-name="Slide 9 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 9 of 93. Go to a slide">Slide 9 / 93</span></div>
-  <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
-  <div class="box def"><span class="bt">Coordinate frame</span>A coordinate frame \(\{A\}\) is an origin \(O_A\) and three mutually perpendicular unit vectors \(\hat{x}_A, \hat{y}_A, \hat{z}_A\). It is rigidly attached to one object, such as the floor, the robot or a sensor, and moves with it.
-  <ul class="pl" style="margin:6px 0 0">
-    <li><b>Point coordinates.</b> A point \(P\) has coordinates \({}^{A}p = (x, y, z)\) in \(\{A\}\): from \(O_A\), you reach \(P\) by moving \(x\) along \(\hat{x}_A\), \(y\) along \(\hat{y}_A\) and \(z\) along \(\hat{z}_A\).
-      <div style="text-align:center;margin:4px 0">\(P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A\)</div></li>
-    <li><b>ROS convention</b> (REP 103 <span class="cite" data-key="rep103">[4]</span>). Frames are right-handed (\(\hat{x}_A \times \hat{y}_A = \hat{z}_A\)), with distances in meters. A body frame has \(x\) forward, \(y\) left and \(z\) up.</li>
-  </ul></div>
-  <div class="box" style="margin-top:14px"><span class="bt">A frame and a transform</span><ul class="pl" style="margin:0">
-    <li>A <b>coordinate frame</b> is the origin and the three axes themselves.</li>
-    <li>A <b>transform</b> (or pose) is the position and orientation of one frame, measured in another.</li>
-  </ul></div>
-</div></div></section>
-
-<section class="plate frame s1" id="fr-point" data-scene="coordinate-frames-8" data-name="Slide 10 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 10 of 93. Go to a slide">Slide 10 / 93</span></div>
+<section class="plate frame s1" id="fr-point" data-scene="coordinate-frames-9" data-name="Slide 11 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 11 of 95. Go to a slide">Slide 11 / 95</span></div>
   <h2>One point, two sets of numbers</h2><div class="fit"><div class="fitin">
   <p class="goal">One point, read in two frames: <code class="fr">odom</code>, fixed to the world, and <code class="fr">base_link</code>, fixed to the robot. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1.15fr 1fr">
@@ -1214,7 +1252,7 @@ source install/setup.bash</pre></div>
   </div>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-hdr" data-scene="coordinate-frames-9" data-name="Slide 11 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 11 of 93. Go to a slide">Slide 11 / 93</span></div>
+<section class="plate frame s1" id="fr-hdr" data-scene="coordinate-frames-10" data-name="Slide 12 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 12 of 95. Go to a slide">Slide 12 / 95</span></div>
   <h2>Stamped messages name their frame</h2><div class="fit"><div class="fitin">
   <p class="goal">A position is only useful if you know which frame it was measured from. Stamped messages carry a header, and its <code>frame_id</code> names that frame. A plain <code class="ty">geometry_msgs/msg/Point</code> or <code class="ty">Pose</code> has no header, so it cannot tell you.</p>
   <div class="cols" style="grid-template-columns:1fr 1fr;align-items:stretch">
@@ -1293,7 +1331,7 @@ twist:
 ---</template>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-why" data-scene="coordinate-frames-10" data-name="Slide 12 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 12 of 93. Go to a slide">Slide 12 / 93</span></div>
+<section class="plate frame s1" id="fr-why" data-scene="coordinate-frames-11" data-name="Slide 13 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 13 of 95. Go to a slide">Slide 13 / 95</span></div>
   <h2>Why a robot needs several frames</h2><div class="fit"><div class="fitin">
   <p class="goal">Each sensor measures from where it is mounted, and each decision needs its own frame:</p>
   <table class="t">
@@ -1305,28 +1343,7 @@ twist:
   <div class="box concl" style="margin-top:14px">The same wall has three answers. To go from one to the next, you need where each frame is in the other one. That is what this lecture gives you.</div>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-rep" data-scene="coordinate-frames-11" data-name="Slide 13 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 13 of 93. Go to a slide">Slide 13 / 93</span></div>
-  <h2>The frame names of REP 105</h2><div class="fit"><div class="fitin">
-  <!-- rebuilt (user, 2026-11-28: "The hovering does not work. Also this slide should be greatly improved. You don't talk about map, world, etc.
-       I think we should have a table and click on multiple cells to show us the chain"). Quotes from REP 105's source (rep-0105.rst): the frame
-       sections and "Frame Authorities"; world from SDFormat, whose fixed frame is named world. -->
-  <p class="goal">REP 105 <span class="cite" data-key="rep105">[1]</span> names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, <code class="fr">world</code>, which REP 105 does not name. <span class="try">try it</span></p>
-  <div class="cols" style="grid-template-columns:1.55fr 1fr">
-    <div>
-      <table class="t reptab" id="rp-tab">
-        <tr><th style="width:23%">Frame</th><th style="width:33%">Fixed to</th><th>Over time</th></tr>
-        <tr data-f="earth"><td><code class="fr">earth</code></td><td>Earth's center</td><td>Joins robots' maps</td></tr>
-        <tr data-f="map"><td><code class="fr">map</code></td><td>The world</td><td>No drift; may jump</td></tr>
-        <tr data-f="odom"><td><code class="fr">odom</code></td><td>The world</td><td>Drifts; never jumps</td></tr>
-        <tr data-f="base_link"><td><code class="fr">base_link</code></td><td>The robot</td><td>Moves with it</td></tr>
-      </table>
-      <div class="box" id="rp-say" aria-live="polite" style="margin-top:8px"></div>
-    </div>
-    <div data-hint="hover a frame"><svg class="treebox" id="rp-svg" viewBox="0 0 470 400" style="width:100%" role="img" aria-label="The REP 105 chain, top to bottom: earth, map, odom, base_link. earth to map is static, set by the choice of map frame; map to odom comes from a localization component; odom to base_link comes from an odometry source, in the course simulation the ekf. earth and map are dashed: nothing publishes them in the course simulation."></svg></div>
-  </div>
-</div></div></section>
-
-<section class="plate frame s1" id="fr-robot" data-scene="coordinate-frames-12" data-name="Slide 14 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 14 of 93. Go to a slide">Slide 14 / 93</span></div>
+<section class="plate frame s1" id="fr-robot" data-scene="coordinate-frames-12" data-name="Slide 14 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 14 of 95. Go to a slide">Slide 14 / 95</span></div>
   <h2>The ROSbot's frames in the simulation</h2><div class="fit"><div class="fitin">
   <p class="goal">The ROSbot's model with the axes of its frames: \(x\) is red, \(y\) green, \(z\) blue. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1.25fr .9fr">
@@ -1346,7 +1363,7 @@ twist:
      ... Where do they come from? URDF?"). Facts from Husarion's sources (rosbot_ros: rosbot_description package.xml and urdf/, launch/rosbot.yaml,
      ROS_API.md; rosbot_gazebo launch/spawn_robot.yaml creates the robot from the robot_description topic) and gp2_bringup's gp2_sim.launch.py
      (includes rosbot_gazebo's simulation.yaml; adds the logical camera and its frame node). -->
-<section class="plate frame s1" id="fr-urdf" data-scene="coordinate-frames-13" data-name="Slide 15 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 15 of 93. Go to a slide">Slide 15 / 93</span></div>
+<section class="plate frame s1" id="fr-urdf" data-scene="coordinate-frames-13" data-name="Slide 15 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 15 of 95. Go to a slide">Slide 15 / 95</span></div>
   <h2>Where the ROSbot's frames come from</h2><div class="fit"><div class="fitin">
   <p class="goal">The robot's maker wrote down where each part of the ROSbot sits. Each part has a frame, so software can use what each sensor measures.</p>
   <table class="t">
@@ -1358,21 +1375,7 @@ twist:
   </table>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-cam" data-scene="coordinate-frames-14" data-name="Slide 16 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Frames of a Robot</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 16 of 93. Go to a slide">Slide 16 / 93</span></div>
-  <h2>The frames between camera and base_link</h2><div class="fit"><div class="fitin">
-  <!-- user, 2026-11-29: "slide 15: why doesn't the camera frame connect directly to the base_link. I want you to explain the purpose of the
-       other frames in between". Offsets from figures/data/tf_tree.json (the simulation's tf); makers from the URDF sources:
-       rosbot_description body.urdf.xacro (base_to_body_joint z = wheel radius; camera_mount_link has no shape), Luxonis'
-       depthai_descriptions (oak_link and its sensor frames; baseline 0.075 m), husarion_components_description (the image's frame_id). -->
-  <p class="goal">The camera's image frame sits four links below <code class="fr">base_link</code>. Each link records one measurement, made by the maker of that part.</p>
-  <div class="cols" style="grid-template-columns:1fr 1fr">
-    <div><svg class="treebox" id="cc-svg" viewBox="0 0 560 372" style="width:100%" role="img" aria-label="The camera's chain, top to bottom: base_link; 0.0425 m up to body_link; 0.0141 m back and 0.125 m up to camera_mount_link; 0.01 m back and 0.02 m up to oak_link; no offset to oak_rgb_camera_frame. A bracket marks the first three as the ROSbot's description and the last two as the camera's description."></svg></div>
-    <div class="box" id="cc-say" aria-live="polite"></div>
-  </div>
-  <div class="box concl">Each maker describes only its own part, so moving the mount or swapping the camera changes one link. tf2 multiplies the four links, so a node gets the camera in <code class="fr">base_link</code> with one lookup.</div>
-</div></div></section>
-
-<section class="plate frame s1" data-scene="coordinate-frames-15" data-name="Slide 17 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 17 of 93. Go to a slide">Slide 17 / 93</span></div>
+<section class="plate frame s1" data-scene="coordinate-frames-14" data-name="Slide 16 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 16 of 95. Go to a slide">Slide 16 / 95</span></div>
   <div class="opener sub">
     <div class="num s1">Section 1 · Part 3</div>
     <h1 class="sectitle">The Frame Tree<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1382,11 +1385,31 @@ twist:
   </div>
 </section>
 
-<section class="plate frame s1" id="fr-tf" data-notitle data-scene="coordinate-frames-16" data-name="Slide 18 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 18 of 93. Go to a slide">Slide 18 / 93</span></div>
+<section class="plate frame s1" id="fr-tf" data-notitle data-scene="coordinate-frames-15" data-name="Slide 17 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 17 of 95. Go to a slide">Slide 17 / 95</span></div>
   <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
-  <div class="box def"><span class="bt">Transform</span>Where one frame, the child, is in another frame, the parent: a translation and a rotation. In ROS, every frame except the root of the tree is defined by its transform from its parent.</div>
+  <!-- the math of a transform, drawn on two frames (user, 2026-11-30: "I need a mathematical formulation (like we did on the Frames slide 3)
+       for slide Transform"); the sliders moved to the next slide -->
+  <div class="box def"><span class="bt">Transform</span>Where one frame, the child \(\{B\}\), is in another frame, the parent \(\{A\}\): a translation and a rotation, written together as \({}^{A}T_B\). In ROS, every frame except the root of the tree is defined by its transform from its parent.
+  <div class="cols" style="grid-template-columns:1.15fr 0.85fr;gap:20px;margin-top:6px;align-items:start">
+  <ul class="pl" style="margin:0">
+    <li><b>Translation</b> \({}^{A}t_B\): the position of \(O_B\) in \(\{A\}\), in meters.</li>
+    <li><b>Rotation</b> \({}^{A}R_B\): a 3×3 matrix whose columns are \(\hat{x}_B, \hat{y}_B, \hat{z}_B\) written in \(\{A\}\). A turn by \(\theta\) about \(z\):
+      <div style="text-align:center;margin:4px 0">\({}^{A}R_B = \begin{bmatrix}\cos\theta & -\sin\theta & 0\\ \sin\theta & \cos\theta & 0\\ 0 & 0 & 1\end{bmatrix}\)</div></li>
+    <li><b>A point</b> known in \(\{B\}\) is found in \(\{A\}\) with
+      <div style="text-align:center;margin:4px 0">\({}^{A}p = {}^{A}R_B\,{}^{B}p + {}^{A}t_B\)</div></li>
+    <li><b>In the view</b> (chosen for this example): <span style="white-space:nowrap">\({}^{A}t_B = (2, 1, 0)\) m</span>, \(\theta = 90°\) and \({}^{B}p = (2, 0, 1)\). Turning \({}^{B}p\) by 90° about \(z\) gives \((0, 2, 1)\). Adding \({}^{A}t_B\) gives \({}^{A}p = (2, 3, 1)\).</li>
+  </ul>
+  <div>
+    <div class="fv" id="tf-3d" data-hint="drag to turn" data-hint-at="in" style="height:440px" role="img" aria-label="A 3D view of two frames, A at the origin and B two meters along x-hat A and one along y-hat A, turned 90 degrees about z, so x-hat B points along y-hat A. A violet dotted arrow, the translation A t B, goes from O_A to O_B. A point P sits two meters along x-hat B and one meter up. The grid squares are one meter."></div>
+  </div>
+  </div></div>
+</div></div></section>
+
+<section class="plate frame s1" id="fr-tfnum" data-scene="coordinate-frames-16" data-name="Slide 18 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 18 of 95. Go to a slide">Slide 18 / 95</span></div>
+  <h2>A transform in numbers</h2><div class="fit"><div class="fitin">
+  <p class="goal">Move and turn the child frame. The box shows the same transform the way a URDF and tf2 store it.</p>
   <div class="cols" style="grid-template-columns:1.1fr 1fr;margin-top:10px">
-    <svg class="tv" id="tr-svg" style="width:100%" role="img" aria-label="A top view with a fixed parent frame and a child frame that the sliders move and turn. A purple arrow joins their origins."></svg>
+    <svg class="tv" id="tr-svg" style="width:100%" role="img" aria-label="A top view with a fixed parent frame and a child frame that the sliders move and turn. An orange arrow joins their origins."></svg>
     <div>
       <div class="row"><span class="lbl">translation \(x\)</span><input type="range" id="tr-x" min="1" max="3" step="0.1" value="2" aria-label="translation x in meters"></div>
       <div class="row"><span class="lbl">translation \(y\)</span><input type="range" id="tr-y" min="-1" max="1" step="0.1" value="0.8" aria-label="translation y in meters"></div>
@@ -1397,9 +1420,19 @@ twist:
   </div>
 </div></div></section>
 
+<section class="plate frame s1" id="fr-key" data-notitle data-scene="coordinate-frames-17" data-name="Slide 19 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 19 of 95. Go to a slide">Slide 19 / 95</span></div>
+  <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
+  <!-- moved from the frame definition, once both terms are defined, to a slide of its own in the starred key box (user, 2026-11-30: "add it later after we
+       cover transforms. You would place it in the yellow box with a star"; latex-common's MyBoxKey; "move the KeyBox to a new slide") -->
+  <div class="box keybox"><span class="bt">A frame and a transform</span><ul class="pl" style="margin:0">
+    <li>A <b>coordinate frame</b> is the origin and the three axes themselves.</li>
+    <li>A <b>transform</b> (or pose) is the position and orientation of one frame, measured in another.</li>
+  </ul></div>
+</div></div></section>
+
 <!-- tf2 (user, 2026-11-28: "slide 18: tf2 is mentioned here. I need one slide on tf2"). Quotes from the ROS 2 Jazzy docs' source,
      ros2_documentation (branch jazzy) source/Concepts/Intermediate/About-Tf2.rst, "Overview" and "Properties of tf2". -->
-<section class="plate frame s1" id="fr-tf2" data-notitle data-scene="coordinate-frames-17" data-name="Slide 19 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 19 of 93. Go to a slide">Slide 19 / 93</span></div>
+<section class="plate frame s1" id="fr-tf2" data-notitle data-scene="coordinate-frames-18" data-name="Slide 20 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 20 of 95. Go to a slide">Slide 20 / 95</span></div>
   <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
   <div class="box def"><span class="bt">tf2</span>The ROS 2 library that keeps track of many coordinate frames and how they change over <span style="white-space:nowrap">time <span class="cite" data-key="ros2tf2concept">[3]</span>.</span></div>
   <!-- cards instead of five bullets (user, 2026-11-29: "slide 19: multiple bullets are difficult to read (wall of text). Rewrite this slide
@@ -1413,12 +1446,12 @@ twist:
       <p>A library, not a node. Your node uses it to read <code class="tp">/tf</code> and <code class="tp">/tf_static</code>.</p></div>
   </div>
   <div class="tf2rules">
-    <div><b>One parent</b>The root, at the top of the tree, has none. No frame ever has two (<span class="go" data-go="debugging-frames-8">slide 88</span>).</div>
-    <div><b>One tree</b>Every frame reaches the root. tf2 cannot connect two trees (<span class="go" data-go="listening-for-transforms-30">slide 79</span>).</div>
+    <div><b>One parent</b>The root, at the top of the tree, has none. No frame ever has two (<span class="go" data-go="debugging-frames-8">slide 90</span>).</div>
+    <div><b>One tree</b>Every frame reaches the root. tf2 cannot connect two trees (<span class="go" data-go="listening-for-transforms-30">slide 81</span>).</div>
   </div>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-tree" data-autoplay data-scene="coordinate-frames-18" data-name="Slide 20 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 20 of 93. Go to a slide">Slide 20 / 93</span></div>
+<section class="plate frame s1" id="fr-tree" data-autoplay data-scene="coordinate-frames-19" data-name="Slide 21 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 21 of 95. Go to a slide">Slide 21 / 95</span></div>
   <h2>One parent per frame</h2><div class="fit"><div class="fitin">
   <!-- slides 18 and 19 merged (user, 2026-11-28: "when I click on a box, I want you to show its pose in the parent frame ... position (x,y,z)
        and the orientation (x,y,z,w) ... an animation of the robot moving and it should update the values ... merge slides 18 and 19").
@@ -1436,8 +1469,23 @@ twist:
   </div>
 </div></div></section>
 
+<section class="plate frame s1" id="fr-cam" data-scene="coordinate-frames-20" data-name="Slide 22 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 22 of 95. Go to a slide">Slide 22 / 95</span></div>
+  <h2>The frames between camera and base_link</h2><div class="fit"><div class="fitin">
+  <!-- user, 2026-11-29: "slide 15: why doesn't the camera frame connect directly to the base_link. I want you to explain the purpose of the
+       other frames in between". Offsets from figures/data/tf_tree.json (the simulation's tf); makers from the URDF sources:
+       rosbot_description body.urdf.xacro (base_to_body_joint z = wheel radius; camera_mount_link has no shape), Luxonis'
+       depthai_descriptions (oak_link and its sensor frames; baseline 0.075 m), husarion_components_description (the image's frame_id).
+       Moved after "One parent per frame", once transform and tf2 are defined (user, 2026-11-30, picked "Move slide 16"). -->
+  <p class="goal">The camera's image frame sits four transforms below <code class="fr">base_link</code>. Each one is a measurement by the maker of that part.</p>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div><svg class="treebox" id="cc-svg" viewBox="0 0 560 372" style="width:100%" role="img" aria-label="The camera's chain, top to bottom: base_link; 0.0425 m up to body_link; 0.0141 m back and 0.125 m up to camera_mount_link; 0.01 m back and 0.02 m up to oak_link; no offset to oak_rgb_camera_frame. A bracket marks the first three as the ROSbot's description and the last two as the camera's description."></svg></div>
+    <div class="box" id="cc-say" aria-live="polite"></div>
+  </div>
+  <div class="box concl">Each maker describes only its own part, so moving the mount or swapping the camera changes one transform. tf2 multiplies the four, so a node gets the camera in <code class="fr">base_link</code> with one lookup.</div>
+</div></div></section>
+
 <!-- moved after the tools (user, 2026-11-29: "move slide 25 after slide 21") -->
-<section class="plate frame s1" id="fr-echo" data-scene="coordinate-frames-19" data-name="Slide 21 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 21 of 93. Go to a slide">Slide 21 / 93</span></div>
+<section class="plate frame s1" id="fr-echo" data-scene="coordinate-frames-21" data-name="Slide 23 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 23 of 95. Go to a slide">Slide 23 / 95</span></div>
   <h2>Print one transform with tf2_echo</h2><div class="fit"><div class="fitin">
   <!-- the code on top, the four notes as boxes below (user, 2026-11-29: "improve the layout of slide 22. Move the right column text to the
        bottom: simplify and add boxes") -->
@@ -1463,7 +1511,7 @@ twist:
   </div>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-static" data-scene="coordinate-frames-20" data-name="Slide 22 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 22 of 93. Go to a slide">Slide 22 / 93</span></div>
+<section class="plate frame s1" id="fr-static" data-scene="coordinate-frames-22" data-name="Slide 24 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 24 of 95. Go to a slide">Slide 24 / 95</span></div>
   <h2>Static and dynamic transforms</h2><div class="fit"><div class="fitin">
   <p class="goal">Some transforms never change; others change while the robot moves:</p>
   <!-- two cards in the tree's colors (user, 2026-11-28: "Make this a fancy table (beautiful). Remove the row "On the ROSbot"", then "find another
@@ -1477,7 +1525,7 @@ twist:
   </div>
   <div class="box concl" style="margin-top:12px">Ask one question: can the child move in its parent? Use a static transform if it never can, and a dynamic one if it can.</div>
 </div></div></section>
-<section class="plate frame s1" id="fr-topics" data-scene="coordinate-frames-21" data-name="Slide 23 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 23 of 93. Go to a slide">Slide 23 / 93</span></div>
+<section class="plate frame s1" id="fr-topics" data-scene="coordinate-frames-23" data-name="Slide 25 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 25 of 95. Go to a slide">Slide 25 / 95</span></div>
   <h2>Two topics carry the tree</h2><div class="fit"><div class="fitin">
   <p class="goal">There is no tree stored in one place. Nodes publish transforms, and every listener builds its own copy of the tree from two topics:</p>
   <table class="t">
@@ -1488,7 +1536,7 @@ twist:
   <div class="box" style="margin-top:12px">A third publisher of <code class="tp">/tf</code>, <code class="nd">differential_drive_controller</code>, sends no transform here: its <code class="pm">enable_odom_tf</code> is false, so only <code class="nd">ekf</code> gives <code class="fr">base_link</code> a parent.</div>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-cmds" data-scene="coordinate-frames-22" data-name="Slide 24 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 24 of 93. Go to a slide">Slide 24 / 93</span></div>
+<section class="plate frame s1" id="fr-cmds" data-scene="coordinate-frames-24" data-name="Slide 26 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 26 of 95. Go to a slide">Slide 26 / 95</span></div>
   <h2>Check the tree's topics yourself</h2><div class="fit"><div class="fitin">
   <!-- user, 2026-11-29: "after slide 24: Provide commands to start the simulation, commands to check tf_static and tf, check the rate, check
        who publishes to these topics". Run on 2026-11-29 in a private headless simulation (domain 78): ros2 topic hz /tf averaged 36.0 over
@@ -1506,7 +1554,7 @@ ros2 topic hz /tf_static</pre></div>
   </div>
 </div></div></section>
 
-<section class="plate frame s1" id="fr-odom" data-scene="coordinate-frames-23" data-name="Slide 25 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 25 of 93. Go to a slide">Slide 25 / 93</span></div>
+<section class="plate frame s1" id="fr-odom" data-scene="coordinate-frames-25" data-name="Slide 27 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 27 of 95. Go to a slide">Slide 27 / 95</span></div>
   <h2>The odom frame and /odometry/filtered</h2><div class="fit"><div class="fitin">
   <p class="goal"><code class="fr">odom</code> is a frame; <code class="tp">/odometry/filtered</code> is a topic. One node, <code class="nd">ekf</code>, gives both their meaning:</p>
   <!-- the diagram left to right, the three notes as boxes (user, 2026-11-29: "slide 25: too much text. simplify and store in boxes (layout)") -->
@@ -1537,7 +1585,7 @@ ros2 topic hz /tf_static</pre></div>
 <section class="secblock s2" data-scene="sec-4" data-name="Static Broadcasters" tabindex="0"><div class="sechead"><span class="num">2</span><span>Static Broadcasters</span><span class="meta">13 slides</span></div><div class="grid" style="grid-template-columns:repeat(4,1280px)"><!-- L13 section 2. Code: L13/l13_rosbot (the listings are filled from its files). Runs: figures/data/dock_*.txt, tf_echo_odom_dock.txt,
      tf_echo_base_dock.txt, static_cli.txt, static_cli_echo.txt, interface_transform_stamped.txt. -->
 
-<section class="plate frame s2" data-scene="static-broadcasters-1" data-name="Slide 26 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 26 of 93. Go to a slide">Slide 26 / 93</span></div>
+<section class="plate frame s2" data-scene="static-broadcasters-1" data-name="Slide 28 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 28 of 95. Go to a slide">Slide 28 / 95</span></div>
   <div class="opener">
     <div class="num s2">Section 2</div>
     <h1 class="sectitle">Static Broadcasters<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
@@ -1551,7 +1599,7 @@ ros2 topic hz /tf_static</pre></div>
   </div>
 </section>
 
-<section class="plate frame s2" data-scene="static-broadcasters-2" data-name="Slide 27 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 27 of 93. Go to a slide">Slide 27 / 93</span></div>
+<section class="plate frame s2" data-scene="static-broadcasters-2" data-name="Slide 29 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 29 of 95. Go to a slide">Slide 29 / 95</span></div>
   <div class="opener sub">
     <div class="num s2">Section 2 · Part 1</div>
     <h1 class="sectitle">The Message<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1559,7 +1607,7 @@ ros2 topic hz /tf_static</pre></div>
   </div>
 </section>
 
-<section class="plate frame s2" id="st-msg" data-scene="static-broadcasters-3" data-name="Slide 28 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>The Message</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 28 of 93. Go to a slide">Slide 28 / 93</span></div>
+<section class="plate frame s2" id="st-msg" data-scene="static-broadcasters-3" data-name="Slide 30 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>The Message</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 30 of 95. Go to a slide">Slide 30 / 95</span></div>
   <h2>The TransformStamped message</h2><div class="fit"><div class="fitin">
   <!-- the full type and its structure on hover (user, 2026-11-28: "give a brief overview to the TransformStamped message. At least gives its full
        message type (package) and mousehover shows the structure"): the card is the output of the command it names, measured on Jazzy -->
@@ -1595,7 +1643,7 @@ Transform transform
   </div>
 </div></div></section>
 
-<section class="plate frame s2" data-scene="static-broadcasters-4" data-name="Slide 29 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 29 of 93. Go to a slide">Slide 29 / 93</span></div>
+<section class="plate frame s2" data-scene="static-broadcasters-4" data-name="Slide 31 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 31 of 95. Go to a slide">Slide 31 / 95</span></div>
   <div class="opener sub">
     <div class="num s2">Section 2 · Part 2</div>
     <h1 class="sectitle">Write a Static Broadcaster<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1608,7 +1656,7 @@ Transform transform
   </div>
 </section>
 
-<section class="plate frame s2" id="st-task" data-scene="static-broadcasters-5" data-name="Slide 30 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 30 of 93. Go to a slide">Slide 30 / 93</span></div>
+<section class="plate frame s2" id="st-task" data-scene="static-broadcasters-5" data-name="Slide 32 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 32 of 95. Go to a slide">Slide 32 / 95</span></div>
   <h2>Coding the dock frame together</h2><div class="fit"><div class="fitin">
   <p class="goal">Publish one frame, <code class="fr">dock</code>, under <code class="fr">odom</code>: a charging dock 2 m ahead of the robot's start and 2 m to its right, facing north.</p>
   <table class="taskt">
@@ -1623,7 +1671,7 @@ Transform transform
   </ul>
 </div></div></section>
 
-<section class="plate frame s2" id="st-deps" data-scene="static-broadcasters-6" data-name="Slide 31 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 31 of 93. Go to a slide">Slide 31 / 93</span></div>
+<section class="plate frame s2" id="st-deps" data-scene="static-broadcasters-6" data-name="Slide 33 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 33 of 95. Go to a slide">Slide 33 / 95</span></div>
   <h2>The dependencies, in both files</h2><div class="fit"><div class="fitin">
   <p class="goal">A package is used only if both files name it: <span class="file">package.xml</span> for <code>rosdep</code> and the build order, <span class="file">CMakeLists.txt</span> for the compiler.</p>
   <div class="cstack">
@@ -1646,7 +1694,7 @@ ament_target_dependencies(dock_frame_exe
   </div>
 </div></div></section>
 
-<section class="plate frame s2" id="st-hpp" data-scene="static-broadcasters-7" data-name="Slide 32 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 32 of 93. Go to a slide">Slide 32 / 93</span></div>
+<section class="plate frame s2" id="st-hpp" data-scene="static-broadcasters-7" data-name="Slide 34 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 34 of 95. Go to a slide">Slide 34 / 95</span></div>
   <h2>The broadcaster is a member</h2><div class="fit"><div class="fitin">
   <p class="goal">The node owns a <code>StaticTransformBroadcaster</code>, which publishes on <code class="tp">/tf_static</code>:</p>
   <!-- short step buttons and one box, as on the next slide; one line per description, so the 15-line class still fits (user, 2026-11-29: "make
@@ -1676,7 +1724,7 @@ ament_target_dependencies(dock_frame_exe
   </div>
 </div></div></section>
 
-<section class="plate frame s2" id="st-cpp" data-scene="static-broadcasters-8" data-name="Slide 33 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 33 of 93. Go to a slide">Slide 33 / 93</span></div>
+<section class="plate frame s2" id="st-cpp" data-scene="static-broadcasters-8" data-name="Slide 35 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 35 of 95. Go to a slide">Slide 35 / 95</span></div>
   <h2>Fill the message, then send it</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">dock_frame_node.cpp</span>, step by step:</p>
   <!-- short step buttons in a row, and one box under them with the picked step's full description (user, 2026-11-29: "slide 34: improve
@@ -1704,7 +1752,7 @@ ament_target_dependencies(dock_frame_exe
   </div>
 </div></div></section>
 
-<section class="plate frame s2" id="st-tomsg" data-scene="static-broadcasters-9" data-name="Slide 34 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 34 of 93. Go to a slide">Slide 34 / 93</span></div>
+<section class="plate frame s2" id="st-tomsg" data-scene="static-broadcasters-9" data-name="Slide 36 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 36 of 95. Go to a slide">Slide 36 / 95</span></div>
   <h2>toMsg turns a tf2 type into a message</h2><div class="fit"><div class="fitin">
   <!-- user, 2026-11-29: "i need one slide explaining tf2::toMsg". The library code is copied from Jazzy's
        /opt/ros/jazzy/include/tf2_geometry_msgs/tf2_geometry_msgs/tf2_geometry_msgs.hpp (toMsg(const tf2::Quaternion &)), unchanged but for
@@ -1737,7 +1785,7 @@ toMsg(const tf2::Quaternion &amp; in)
   </div>
 </div></div></section>
 
-<section class="plate frame s2" id="st-run" data-scene="static-broadcasters-10" data-name="Slide 35 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 35 of 93. Go to a slide">Slide 35 / 93</span></div>
+<section class="plate frame s2" id="st-run" data-scene="static-broadcasters-10" data-name="Slide 37 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 37 of 95. Go to a slide">Slide 37 / 95</span></div>
   <h2>Run it, and check the frame</h2><div class="fit"><div class="fitin">
   <p class="goal">Start the simulation with RViz, then the node, then ask tf2 for the new frame:</p>
   <!-- commands and outputs at full width, the notes as three short boxes (user, 2026-11-29: "improve slide 35: It's difficult to read as there
@@ -1757,12 +1805,12 @@ toMsg(const tf2::Quaternion &amp; in)
   </div>
 </div></div></section>
 
-<section class="plate frame s2" id="st-late" data-scene="static-broadcasters-11" data-name="Slide 36 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 36 of 93. Go to a slide">Slide 36 / 93</span></div>
+<section class="plate frame s2" id="st-late" data-scene="static-broadcasters-11" data-name="Slide 38 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Static Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 38 of 95. Go to a slide">Slide 38 / 95</span></div>
   <h2>Static frames wait for late readers</h2><div class="fit"><div class="fitin">
   <!-- tf2_echo instead of a listener node, which Section 3 teaches (user, 2026-11-29: "slide 36: we have not covered listener yet ... keep this
        slide but rewrite it"). Measured 2026-11-29 in a private simulation: tf2_echo base_link dock, three runs (scratchpad late1 to late3). RViz (2026-11-29, from its source, ros2/rviz jazzy frame_info.cpp and tf2 static_cache.cpp): a chain of
        static transforms has latest time zero, and the TF display refreshes a frame whose time is zero, so it never reaches Frame Timeout. -->
-  <p class="goal"><code>tf2_echo</code>, started after the dock node, still gets the dock while the node runs; so does a listener node (<span class="go" data-go="listening-for-transforms-3">slide 52</span>). RViz keeps showing <code class="fr">dock</code> after the node stops: static frames never time out. <span class="try">try it</span></p>
+  <p class="goal"><code>tf2_echo</code>, started after the dock node, still gets the dock while the node runs; so does a listener node (<span class="go" data-go="listening-for-transforms-3">slide 54</span>). RViz keeps showing <code class="fr">dock</code> after the node stops: static frames never time out. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns: 1fr 1.2fr">
     <ol class="csteps" id="la-list">
       <li><b><code>tf2_echo</code> starts first</b>, then the dock node.</li>
@@ -1777,7 +1825,7 @@ toMsg(const tf2::Quaternion &amp; in)
   </div>
 </div></div></section>
 
-<section class="plate frame s2" data-scene="static-broadcasters-12" data-name="Slide 37 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 37 of 93. Go to a slide">Slide 37 / 93</span></div>
+<section class="plate frame s2" data-scene="static-broadcasters-12" data-name="Slide 39 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 39 of 95. Go to a slide">Slide 39 / 95</span></div>
   <div class="opener sub">
     <div class="num s2">Section 2 · Part 3</div>
     <h1 class="sectitle">From the Command Line<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1787,7 +1835,7 @@ toMsg(const tf2::Quaternion &amp; in)
   </div>
 </section>
 
-<section class="plate frame s2" id="st-cli" data-scene="static-broadcasters-13" data-name="Slide 38 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>From the Command Line</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 38 of 93. Go to a slide">Slide 38 / 93</span></div>
+<section class="plate frame s2" id="st-cli" data-scene="static-broadcasters-13" data-name="Slide 40 · Static Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Static Broadcasters<span class="fsep" aria-hidden="true"></span>From the Command Line</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 40 of 95. Go to a slide">Slide 40 / 95</span></div>
   <h2>The same dock from a terminal</h2><div class="fit"><div class="fitin">
   <p class="goal">One command publishes the dock frame. It keeps running: the frame lasts as long as the command does.</p>
   <pre class="code" data-lang="bash">ros2 run tf2_ros static_transform_publisher \
@@ -1809,7 +1857,7 @@ from 'odom' to 'dock'</pre>
 <section class="secblock s3" data-scene="sec-5" data-name="Dynamic Broadcasters" tabindex="0"><div class="sechead"><span class="num">3</span><span>Dynamic Broadcasters</span><span class="meta">11 slides</span></div><div class="grid" style="grid-template-columns:repeat(4,1280px)"><!-- L13 section 3. Code: L13/l13_rosbot pan_frame_node. Runs: figures/data/tf_hz_pan.txt, tf_echo_base_pan.txt, tf_echo_pan_stopped.txt,
      tf_echo_pan_new_after.txt; rates from frames_sim.gv and frames_l13.gv (20.4 and 20.2; 17.7 and 16.7). The mount does not exist on the robot: chosen for this example. -->
 
-<section class="plate frame s3" data-scene="dynamic-broadcasters-1" data-name="Slide 39 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 39 of 93. Go to a slide">Slide 39 / 93</span></div>
+<section class="plate frame s3" data-scene="dynamic-broadcasters-1" data-name="Slide 41 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 41 of 95. Go to a slide">Slide 41 / 95</span></div>
   <div class="opener">
     <div class="num s3">Section 3</div>
     <h1 class="sectitle">Dynamic Broadcasters<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
@@ -1822,7 +1870,7 @@ from 'odom' to 'dock'</pre>
   </div>
 </section>
 
-<section class="plate frame s3" data-scene="dynamic-broadcasters-2" data-name="Slide 40 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 40 of 93. Go to a slide">Slide 40 / 93</span></div>
+<section class="plate frame s3" data-scene="dynamic-broadcasters-2" data-name="Slide 42 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 42 of 95. Go to a slide">Slide 42 / 95</span></div>
   <div class="opener sub">
     <div class="num s3">Section 3 · Part 1</div>
     <h1 class="sectitle">A Frame That Moves<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1832,7 +1880,7 @@ from 'odom' to 'dock'</pre>
   </div>
 </section>
 
-<section class="plate frame s3" id="dy-have" data-scene="dynamic-broadcasters-3" data-name="Slide 41 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>A Frame That Moves</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 41 of 93. Go to a slide">Slide 41 / 93</span></div>
+<section class="plate frame s3" id="dy-have" data-scene="dynamic-broadcasters-3" data-name="Slide 43 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>A Frame That Moves</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 43 of 95. Go to a slide">Slide 43 / 95</span></div>
   <h2>The ROSbot already broadcasts what moves</h2><div class="fit"><div class="fitin">
   <p class="goal">Nothing to write for these: the simulation's nodes send them on <code class="tp">/tf</code>.</p>
   <table class="t">
@@ -1843,7 +1891,7 @@ from 'odom' to 'dock'</pre>
   <div class="box" style="margin-top:14px">A second node that sends <code class="fr">base_link</code> under another parent would break the tree, so our new frame goes <b>under</b> <code class="fr">base_link</code>.</div>
 </div></div></section>
 
-<section class="plate frame s3" id="dy-pan" data-scene="dynamic-broadcasters-4" data-name="Slide 42 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>A Frame That Moves</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 42 of 93. Go to a slide">Slide 42 / 93</span></div>
+<section class="plate frame s3" id="dy-pan" data-scene="dynamic-broadcasters-4" data-name="Slide 44 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>A Frame That Moves</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 44 of 95. Go to a slide">Slide 44 / 95</span></div>
   <h2>A mount that turns left and right</h2><div class="fit"><div class="fitin">
   <!-- what pan_link is, and the robot driving while it turns (user, 2026-11-29: "you should give a better explanation about the pan_link frame.
        What is it about? In slide 42, I want you to drive the robot while showing the pan_link frame moving"; "use A, and T next to the sliders") -->
@@ -1861,7 +1909,7 @@ from 'odom' to 'dock'</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s3" data-scene="dynamic-broadcasters-5" data-name="Slide 43 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 43 of 93. Go to a slide">Slide 43 / 93</span></div>
+<section class="plate frame s3" data-scene="dynamic-broadcasters-5" data-name="Slide 45 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 45 of 95. Go to a slide">Slide 45 / 95</span></div>
   <div class="opener sub">
     <div class="num s3">Section 3 · Part 2</div>
     <h1 class="sectitle">Write a Dynamic Broadcaster<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -1873,7 +1921,7 @@ from 'odom' to 'dock'</pre>
   </div>
 </section>
 
-<section class="plate frame s3" id="dy-task" data-scene="dynamic-broadcasters-6" data-name="Slide 44 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 44 of 93. Go to a slide">Slide 44 / 93</span></div>
+<section class="plate frame s3" id="dy-task" data-scene="dynamic-broadcasters-6" data-name="Slide 46 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 46 of 95. Go to a slide">Slide 46 / 95</span></div>
   <h2>Coding the turning mount together</h2><div class="fit"><div class="fitin">
   <p class="goal">Publish <code class="fr">pan_link</code> under <code class="fr">base_link</code>, 20 times a second.</p>
   <table class="taskt">
@@ -1888,7 +1936,7 @@ from 'odom' to 'dock'</pre>
   </ul>
 </div></div></section>
 
-<section class="plate frame s3" id="dy-hpp" data-scene="dynamic-broadcasters-7" data-name="Slide 45 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 45 of 93. Go to a slide">Slide 45 / 93</span></div>
+<section class="plate frame s3" id="dy-hpp" data-scene="dynamic-broadcasters-7" data-name="Slide 47 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 47 of 95. Go to a slide">Slide 47 / 95</span></div>
   <h2>The header of the turning mount</h2><div class="fit"><div class="fitin">
   <p class="goal">Two differences from the dock's header: another broadcaster type, and a timer.</p>
   <!-- buttons and one box, as on the dock's header slide; the motion became members (user, 2026-11-29: "make them class members", for the pan
@@ -1918,7 +1966,7 @@ private:
   </div>
 </div></div></section>
 
-<section class="plate frame s3" id="dy-cpp" data-scene="dynamic-broadcasters-8" data-name="Slide 46 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 46 of 93. Go to a slide">Slide 46 / 93</span></div>
+<section class="plate frame s3" id="dy-cpp" data-scene="dynamic-broadcasters-8" data-name="Slide 48 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 48 of 95. Go to a slide">Slide 48 / 95</span></div>
   <h2>One clock reading per transform</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">pan_frame_node.cpp</span>, step by step:</p>
   <!-- the layout of slide 34: short step buttons, and one box with the picked step's description (user, 2026-11-29: "slide 46: be consistent.
@@ -1949,7 +1997,7 @@ private:
   </div>
 </div></div></section>
 
-<section class="plate frame s3" id="dy-diff" data-scene="dynamic-broadcasters-9" data-name="Slide 47 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 47 of 93. Go to a slide">Slide 47 / 93</span></div>
+<section class="plate frame s3" id="dy-diff" data-scene="dynamic-broadcasters-9" data-name="Slide 49 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 49 of 95. Go to a slide">Slide 49 / 95</span></div>
   <h2>Static against dynamic, in code</h2><div class="fit"><div class="fitin">
   <p class="goal">The two nodes differ in four ways:</p>
   <table class="t">
@@ -1961,7 +2009,7 @@ private:
   </table>
 </div></div></section>
 
-<section class="plate frame s3" id="dy-run" data-scene="dynamic-broadcasters-10" data-name="Slide 48 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 48 of 93. Go to a slide">Slide 48 / 93</span></div>
+<section class="plate frame s3" id="dy-run" data-scene="dynamic-broadcasters-10" data-name="Slide 50 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 50 of 95. Go to a slide">Slide 50 / 95</span></div>
   <h2>Run it, and watch pan_link turn</h2><div class="fit"><div class="fitin">
   <!-- the layout of the dock's run slide (user, 2026-11-29: "slide 48: rewrite, improve layout"); outputs from figures/data/tf_echo_base_pan.txt
        and tf_hz_pan.txt, unchanged -->
@@ -1978,7 +2026,7 @@ private:
   </div>
 </div></div></section>
 
-<section class="plate frame s3" id="dy-stop" data-scene="dynamic-broadcasters-11" data-name="Slide 49 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 49 of 93. Go to a slide">Slide 49 / 93</span></div>
+<section class="plate frame s3" id="dy-stop" data-scene="dynamic-broadcasters-11" data-name="Slide 51 · Dynamic Broadcasters" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Dynamic Broadcasters<span class="fsep" aria-hidden="true"></span>Write a Dynamic Broadcaster</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 51 of 95. Go to a slide">Slide 51 / 95</span></div>
   <h2>When the broadcaster stops</h2><div class="fit"><div class="fitin">
   <!-- the layout of the static late-reader slide, with tf2_echo (user, 2026-11-29: "slide 49: rewrite in a similar way like slide 36"); outputs
        from figures/data/tf_echo_pan_stopped.txt (tf2_echo odom pan_link) and tf_echo_pan_new_after.txt, unchanged but for the line breaks. RViz (ros2/rviz jazzy tf_display.cpp, frame_info.cpp): a frame whose
@@ -2008,7 +2056,7 @@ private:
 .tl text{font:400 21px var(--sans);fill:var(--ink)} .tl .lab{font-weight:600;fill:var(--slate)}
 </style>
 
-<section class="plate frame s4" data-scene="listening-for-transforms-1" data-name="Slide 50 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 50 of 93. Go to a slide">Slide 50 / 93</span></div>
+<section class="plate frame s4" data-scene="listening-for-transforms-1" data-name="Slide 52 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 52 of 95. Go to a slide">Slide 52 / 95</span></div>
   <div class="opener">
     <div class="num s4">Section 4</div>
     <h1 class="sectitle">Listening for Transforms<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
@@ -2016,7 +2064,7 @@ private:
   </div>
 </section>
 
-<section class="plate frame s4" data-scene="listening-for-transforms-2" data-name="Slide 51 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 51 of 93. Go to a slide">Slide 51 / 93</span></div>
+<section class="plate frame s4" data-scene="listening-for-transforms-2" data-name="Slide 53 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 53 of 95. Go to a slide">Slide 53 / 95</span></div>
   <div class="opener sub">
     <div class="num s4">Section 4 · Part 1</div>
     <h1 class="sectitle">Look Up a Transform<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -2029,7 +2077,7 @@ private:
 
 <!-- Part 1 rewritten (user, 2026-11-29: "rewrite slides 51 until the end. Improve the text, improve the layout, use 3D views instead of 2D.
      Make everything intuitive and write in simple words"). Numbers unchanged: L13T, the run logs in figures/data, the package's line numbers. -->
-<section class="plate frame s4" id="ls-dir" data-scene="listening-for-transforms-3" data-name="Slide 52 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 52 of 93. Go to a slide">Slide 52 / 93</span></div>
+<section class="plate frame s4" id="ls-dir" data-scene="listening-for-transforms-3" data-name="Slide 54 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 54 of 95. Go to a slide">Slide 54 / 95</span></div>
   <h2>Target frame and source frame</h2><div class="fit"><div class="fitin">
   <p class="goal"><code>lookupTransform(target, source, time)</code> gives the source's pose in the target. Swap the two, and you get the inverse. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns: 1.2fr 1fr">
@@ -2042,7 +2090,7 @@ private:
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-task" data-scene="listening-for-transforms-4" data-name="Slide 53 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 53 of 93. Go to a slide">Slide 53 / 93</span></div>
+<section class="plate frame s4" id="ls-task" data-scene="listening-for-transforms-4" data-name="Slide 55 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 55 of 95. Go to a slide">Slide 55 / 95</span></div>
   <h2>Coding the dock listener together</h2><div class="fit"><div class="fitin">
   <p class="goal">Every second, ask tf2 where <code class="fr">dock</code> is, as the robot sees it.</p>
   <table class="taskt">
@@ -2057,7 +2105,7 @@ private:
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-hpp" data-scene="listening-for-transforms-5" data-name="Slide 54 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 54 of 93. Go to a slide">Slide 54 / 93</span></div>
+<section class="plate frame s4" id="ls-hpp" data-scene="listening-for-transforms-5" data-name="Slide 56 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 56 of 95. Go to a slide">Slide 56 / 95</span></div>
   <h2>A buffer first, then a listener</h2><div class="fit"><div class="fitin">
   <p class="goal">Two data members, in this order: the listener is built from the buffer.</p>
   <div class="cstack">
@@ -2083,7 +2131,7 @@ private:
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-cpp" data-scene="listening-for-transforms-6" data-name="Slide 55 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 55 of 93. Go to a slide">Slide 55 / 93</span></div>
+<section class="plate frame s4" id="ls-cpp" data-scene="listening-for-transforms-6" data-name="Slide 57 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 57 of 95. Go to a slide">Slide 57 / 95</span></div>
   <h2>The lookup, and when it fails</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">dock_listener_node.cpp</span>, step by step:</p>
   <div class="cols" style="grid-template-columns:auto 1fr;gap:14px;align-items:start">
@@ -2115,7 +2163,7 @@ RCLCPP_INFO_STREAM(
 </div></div></section>
 
 <!-- the definition and the buffer time line follow the code (user, 2026-11-29: "slides 52 and 53 should come after slide 57") -->
-<section class="plate frame s4" id="ls-def" data-notitle data-scene="listening-for-transforms-7" data-name="Slide 56 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 56 of 93. Go to a slide">Slide 56 / 93</span></div>
+<section class="plate frame s4" id="ls-def" data-notitle data-scene="listening-for-transforms-7" data-name="Slide 58 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 58 of 95. Go to a slide">Slide 58 / 95</span></div>
   <h2 class="notitle" aria-hidden="true"></h2><div class="fit"><div class="fitin">
   <div class="box def"><span class="bt">Buffer and listener</span>The <b>buffer</b> stores the transforms that arrive; by default it keeps the last 10 s of them. The <b>transform listener</b> subscribes to <code class="tp">/tf</code> and <code class="tp">/tf_static</code> and fills the buffer.</div>
   <!-- the lookup as a flowchart (user, 2026-11-29: "slide 52: I want a flowchart to explain this"); the three checks and their exceptions are
@@ -2123,7 +2171,7 @@ RCLCPP_INFO_STREAM(
   <svg class="tv" viewBox="0 0 1120 440" style="width:100%;margin-top:12px" role="img" aria-label="A flowchart. Your node calls lookupTransform with target, source and time. Three checks follow. Do both frames exist? If not, LookupException. Are they joined in one tree? If not, ConnectivityException. Is the time inside the last 10 seconds? If not, ExtrapolationException. If all three pass, tf2 multiplies the transforms on the path, interpolating between two stored times, and your node gets the source's pose in the target."><defs><marker id="fc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs><rect x="20" y="2" width="620" height="70" rx="12" style="fill:var(--chip);stroke:var(--slate);stroke-width:2.5"/><text x="330" y="30" text-anchor="middle" style="font:600 24px var(--sans);fill:var(--slate)">Your node calls</text><text x="330" y="60" text-anchor="middle" style="font:500 22px var(--mono);fill:var(--ink)">lookupTransform(target, source, time)</text><line x1="330" y1="72" x2="330" y2="102" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><path d="M48 104 L612 104 L640 129.0 L612 154 L48 154 L20 129.0 Z" style="fill:color-mix(in srgb,var(--slate) 9%,var(--card));stroke:var(--slate);stroke-width:2.5"/><text x="330" y="137.0" text-anchor="middle" style="font:500 24px var(--sans);fill:var(--ink)">Do both frames exist?</text><line x1="640" y1="129.0" x2="788" y2="129.0" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><text x="715.0" y="119.0" text-anchor="middle" style="font:600 21px var(--sans);fill:var(--bad)">no</text><rect x="790" y="106" width="310" height="46" rx="10" style="fill:var(--card);stroke:var(--bad);stroke-width:2.5"/><text x="945" y="136.0" text-anchor="middle" style="font:600 21px var(--mono);fill:var(--bad)">LookupException</text><line x1="330" y1="154" x2="330" y2="184" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><text x="342" y="176" text-anchor="start" style="font:600 21px var(--sans);fill:var(--ok)">yes</text><path d="M48 186 L612 186 L640 211.0 L612 236 L48 236 L20 211.0 Z" style="fill:color-mix(in srgb,var(--slate) 9%,var(--card));stroke:var(--slate);stroke-width:2.5"/><text x="330" y="219.0" text-anchor="middle" style="font:500 24px var(--sans);fill:var(--ink)">Are they joined in one tree?</text><line x1="640" y1="211.0" x2="788" y2="211.0" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><text x="715.0" y="201.0" text-anchor="middle" style="font:600 21px var(--sans);fill:var(--bad)">no</text><rect x="790" y="188" width="310" height="46" rx="10" style="fill:var(--card);stroke:var(--bad);stroke-width:2.5"/><text x="945" y="218.0" text-anchor="middle" style="font:600 21px var(--mono);fill:var(--bad)">ConnectivityException</text><line x1="330" y1="236" x2="330" y2="266" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><text x="342" y="258" text-anchor="start" style="font:600 21px var(--sans);fill:var(--ok)">yes</text><path d="M48 268 L612 268 L640 293.0 L612 318 L48 318 L20 293.0 Z" style="fill:color-mix(in srgb,var(--slate) 9%,var(--card));stroke:var(--slate);stroke-width:2.5"/><text x="330" y="301.0" text-anchor="middle" style="font:500 24px var(--sans);fill:var(--ink)">Is the time inside the last 10 s?</text><line x1="640" y1="293.0" x2="788" y2="293.0" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><text x="715.0" y="283.0" text-anchor="middle" style="font:600 21px var(--sans);fill:var(--bad)">no</text><rect x="790" y="270" width="310" height="46" rx="10" style="fill:var(--card);stroke:var(--bad);stroke-width:2.5"/><text x="945" y="300.0" text-anchor="middle" style="font:600 21px var(--mono);fill:var(--bad)">ExtrapolationException</text><line x1="330" y1="318" x2="330" y2="348" style="stroke:var(--muted);stroke-width:2.5" marker-end="url(#fc-ar)"/><text x="342" y="340" text-anchor="start" style="font:600 21px var(--sans);fill:var(--ok)">yes</text><rect x="20" y="350" width="620" height="88" rx="12" style="fill:color-mix(in srgb,var(--ok) 10%,var(--card));stroke:var(--ok);stroke-width:2.5"/><text x="330" y="385" text-anchor="middle" style="font:500 24px var(--sans);fill:var(--ink)">tf2 multiplies the transforms on the path.</text><text x="330" y="419" text-anchor="middle" style="font:500 24px var(--sans);fill:var(--ink)">Your node gets the source's pose in the target.</text><text x="945" y="385" text-anchor="middle" style="font:400 21px var(--sans);fill:var(--muted)">Between two stored times,</text><text x="945" y="414" text-anchor="middle" style="font:400 21px var(--sans);fill:var(--muted)">tf2 interpolates.</text></svg>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-time" data-scene="listening-for-transforms-8" data-name="Slide 57 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 57 of 93. Go to a slide">Slide 57 / 93</span></div>
+<section class="plate frame s4" id="ls-time" data-scene="listening-for-transforms-8" data-name="Slide 59 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 59 of 95. Go to a slide">Slide 59 / 95</span></div>
   <h2>Which times the buffer can answer</h2><div class="fit"><div class="fitin">
   <!-- one moment passing through the buffer, played (user, 2026-11-29: "rewrite slide 53: Simplify it with an animation and the text");
        the moment asked is 2.25 s after the start, between two dots, so the interpolation has a transform on each side; Play runs the clock from 0 to 14 s at 1.5 times real time -->
@@ -2140,7 +2188,7 @@ RCLCPP_INFO_STREAM(
 <!-- each case of the time line in code (user, 2026-11-29, slide 57: "I'm trying to understand what each case looks like in the code. Is it the third
      argument of lookupTransform()? Can you maybe split this slide into 2 slides?"). The calls are tf2_ros::Buffer's (Jazzy buffer.hpp: the rclcpp::Time
      overload with a timeout, and BufferCore's TimePointZero one); this code compiled against /opt/ros/jazzy with g++ -std=c++20 on 2026-11-29 -->
-<section class="plate frame s4" id="ls-time-code" data-scene="listening-for-transforms-9" data-name="Slide 58 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 58 of 93. Go to a slide">Slide 58 / 93</span></div>
+<section class="plate frame s4" id="ls-time-code" data-scene="listening-for-transforms-9" data-name="Slide 60 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 60 of 95. Go to a slide">Slide 60 / 95</span></div>
   <h2>The time you ask for picks the case</h2><div class="fit"><div class="fitin">
   <!-- the calls compiled against /opt/ros/jazzy with g++ -std=c++20 (2026-11-29); "up to about 50 ms": odom to base_link arrives 20 times a
        second (view_frames 20.1 to 20.4), one every 0.05 s, and base_link to laser is static (user, 2026-11-30: "explain calls 1, 2 and 3 better";
@@ -2167,7 +2215,7 @@ buffer_.lookupTransform("odom", "laser", stamp,
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-interp" data-scene="listening-for-transforms-10" data-name="Slide 59 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 59 of 93. Go to a slide">Slide 59 / 93</span></div>
+<section class="plate frame s4" id="ls-interp" data-scene="listening-for-transforms-10" data-name="Slide 61 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 61 of 95. Go to a slide">Slide 61 / 95</span></div>
   <h2>How tf2 interpolates</h2><div class="fit"><div class="fitin">
   <!-- tf2/src/cache.cpp, TimeCache::interpolate (geometry2, jazzy): ratio = (t - t1) / (t2 - t1); translation setInterpolate3, a straight line;
        rotation slerp, a turn at a steady rate. The times and poses are chosen: 0.05 s is the gap between two of the 20 transforms a second;
@@ -2185,7 +2233,7 @@ buffer_.lookupTransform("odom", "laser", stamp,
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-run" data-scene="listening-for-transforms-11" data-name="Slide 60 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 60 of 93. Go to a slide">Slide 60 / 93</span></div>
+<section class="plate frame s4" id="ls-run" data-scene="listening-for-transforms-11" data-name="Slide 62 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 62 of 95. Go to a slide">Slide 62 / 95</span></div>
   <h2>A missing frame, then the dock</h2><div class="fit"><div class="fitin">
   <p class="goal">Start the listener. The dock node starts 5 s later:</p>
   <pre class="code" data-lang="bash">ros2 run l13_rosbot dock_listener_exe --ros-args -p use_sim_time:=true</pre>
@@ -2199,7 +2247,7 @@ dock in base_link: x 2.00 m, y -2.00 m</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-when" data-scene="listening-for-transforms-12" data-name="Slide 61 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 61 of 93. Go to a slide">Slide 61 / 93</span></div>
+<section class="plate frame s4" id="ls-when" data-scene="listening-for-transforms-12" data-name="Slide 63 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 63 of 95. Go to a slide">Slide 63 / 95</span></div>
   <h2>Which time to ask for</h2><div class="fit"><div class="fitin">
   <p class="goal">Two choices cover most nodes:</p>
   <div class="echo4" style="grid-template-columns:1fr 1fr;margin-top:6px">
@@ -2209,7 +2257,7 @@ dock in base_link: x 2.00 m, y -2.00 m</pre>
   <div class="box concl" style="margin-top:14px">For a moving robot, a sensor's data belongs to its own time: use its stamp.</div>
 </div></div></section>
 
-<section class="plate frame s4" id="ls-clock" data-scene="listening-for-transforms-13" data-name="Slide 62 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 62 of 93. Go to a slide">Slide 62 / 93</span></div>
+<section class="plate frame s4" id="ls-clock" data-scene="listening-for-transforms-13" data-name="Slide 64 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Look Up a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 64 of 95. Go to a slide">Slide 64 / 95</span></div>
   <h2>One clock for all nodes</h2><div class="fit"><div class="fitin">
   <p class="goal">A node without <code class="pm">use_sim_time</code> stamps its transforms with the computer's clock, while the rest of the tree uses Gazebo's. A lookup then fails:</p>
   <pre class="code" data-lang="text" style="font-size:20px">Lookup would require extrapolation into the past.
@@ -2222,7 +2270,7 @@ when looking up transform from frame [pan_link]</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" data-scene="listening-for-transforms-14" data-name="Slide 63 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 63 of 93. Go to a slide">Slide 63 / 93</span></div>
+<section class="plate frame s4" data-scene="listening-for-transforms-14" data-name="Slide 65 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 65 of 95. Go to a slide">Slide 65 / 95</span></div>
   <div class="opener sub">
     <div class="num s4">Section 4 · Part 2</div>
     <h1 class="sectitle">Use a Transform<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -2230,7 +2278,7 @@ when looking up transform from frame [pan_link]</pre>
   </div>
 </section>
 
-<section class="plate frame s4" id="us-chain" data-scene="listening-for-transforms-15" data-name="Slide 64 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 64 of 93. Go to a slide">Slide 64 / 93</span></div>
+<section class="plate frame s4" id="us-chain" data-scene="listening-for-transforms-15" data-name="Slide 66 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 66 of 95. Go to a slide">Slide 66 / 95</span></div>
   <h2>Moving a point by hand</h2><div class="fit"><div class="fitin">
   <p class="goal">The lidar sees a point at \((-1.82, -0.58)\) m in <code class="fr">laser</code>. Click each step to carry it up the tree to <code class="fr">odom</code>. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns: 1fr 1.2fr">
@@ -2246,7 +2294,7 @@ when looking up transform from frame [pan_link]</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="us-task" data-scene="listening-for-transforms-16" data-name="Slide 65 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 65 of 93. Go to a slide">Slide 65 / 93</span></div>
+<section class="plate frame s4" id="us-task" data-scene="listening-for-transforms-16" data-name="Slide 67 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 67 of 95. Go to a slide">Slide 67 / 95</span></div>
   <h2>Coding the nearest point together</h2><div class="fit"><div class="fitin">
   <p class="goal">Take the nearest return of each scan, and move it from <code class="fr">laser</code> to <code class="fr">odom</code>.</p>
   <table class="taskt">
@@ -2261,7 +2309,7 @@ when looking up transform from frame [pan_link]</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="us-cpp1" data-scene="listening-for-transforms-17" data-name="Slide 66 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 66 of 93. Go to a slide">Slide 66 / 93</span></div>
+<section class="plate frame s4" id="us-cpp1" data-scene="listening-for-transforms-17" data-name="Slide 68 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 68 of 95. Go to a slide">Slide 68 / 95</span></div>
   <h2>Step 1: find the nearest return</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">nearest_point_node.cpp</span>, step by step:</p>
   <div class="cstack">
@@ -2288,7 +2336,7 @@ if (!std::isfinite(nearest_m)) {
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="us-cpp2" data-scene="listening-for-transforms-18" data-name="Slide 67 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 67 of 93. Go to a slide">Slide 67 / 93</span></div>
+<section class="plate frame s4" id="us-cpp2" data-scene="listening-for-transforms-18" data-name="Slide 69 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 69 of 95. Go to a slide">Slide 69 / 95</span></div>
   <h2>Step 2: move the point to odom</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">nearest_point_node.cpp</span>, step by step:</p>
   <div class="cstack">
@@ -2309,7 +2357,7 @@ try {
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="us-wrong" data-scene="listening-for-transforms-19" data-name="Slide 68 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 68 of 93. Go to a slide">Slide 68 / 93</span></div>
+<section class="plate frame s4" id="us-wrong" data-scene="listening-for-transforms-19" data-name="Slide 70 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 70 of 95. Go to a slide">Slide 70 / 95</span></div>
   <h2>Right frame, wrong frame</h2><div class="fit"><div class="fitin">
   <p class="goal">The same scan point, moved to <code class="fr">odom</code> twice: once with the right frame in its header, once with a wrong one. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns: 1.25fr .9fr">
@@ -2324,7 +2372,7 @@ try {
 <!-- KDL frames (user, 2026-11-28: "Include KDL frames in this deck", from ENPM605 L11's "KDL Frames" part, in C++; placed after the
      listener; scope "Full part, run in sim"). KDL API checked in /usr/include/kdl/frames.hpp (Frame: p, M; Frame * Frame; Frame * Vector)
      and kdl_parser.hpp (treeFromString). -->
-<section class="plate frame s4" data-scene="listening-for-transforms-20" data-name="Slide 69 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 69 of 93. Go to a slide">Slide 69 / 93</span></div>
+<section class="plate frame s4" data-scene="listening-for-transforms-20" data-name="Slide 71 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 71 of 95. Go to a slide">Slide 71 / 95</span></div>
   <div class="opener sub">
     <div class="num s4">Section 4 · Part 3</div>
     <h1 class="sectitle">KDL Frames<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -2332,7 +2380,7 @@ try {
   </div>
 </section>
 
-<section class="plate frame s4" id="kd-def" data-scene="listening-for-transforms-21" data-name="Slide 70 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 70 of 93. Go to a slide">Slide 70 / 93</span></div>
+<section class="plate frame s4" id="kd-def" data-scene="listening-for-transforms-21" data-name="Slide 72 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 72 of 95. Go to a slide">Slide 72 / 95</span></div>
   <h2>A KDL frame is a transform</h2><div class="fit"><div class="fitin">
   <p class="goal">KDL, the Kinematics and Dynamics Library, stores a transform as a <code>KDL::Frame</code>. A node turns poses into frames, multiplies them, and turns the result back into a pose. <span class="try">try it</span></p>
   <ol class="csteps" id="kd-list" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 10px">
@@ -2350,7 +2398,7 @@ try {
 <!-- the KDL node, measured in the simulation on 2026-11-28 (gp2_sim, gui off): its base_link to laser line against tf2_echo base_link laser,
      and both nodes' lines with the robot at its start; while turning at 0.5 rad/s the spread of both nodes' odom points was the same
      (sd about 0.1 m in x, under 0.01 m in y, 12 lines each) -->
-<section class="plate frame s4" id="kd-task" data-scene="listening-for-transforms-22" data-name="Slide 71 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 71 of 93. Go to a slide">Slide 71 / 93</span></div>
+<section class="plate frame s4" id="kd-task" data-scene="listening-for-transforms-22" data-name="Slide 73 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 73 of 95. Go to a slide">Slide 73 / 95</span></div>
   <h2>Coding the KDL point together</h2><div class="fit"><div class="fitin">
   <p class="goal">Do the job of <code class="nd">nearest_point_node</code> with no tf2 at all: KDL frames, multiplied in the node.</p>
   <table class="taskt">
@@ -2366,7 +2414,7 @@ try {
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="kd-cpp1" data-scene="listening-for-transforms-23" data-name="Slide 72 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 72 of 93. Go to a slide">Slide 72 / 93</span></div>
+<section class="plate frame s4" id="kd-cpp1" data-scene="listening-for-transforms-23" data-name="Slide 74 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 74 of 95. Go to a slide">Slide 74 / 95</span></div>
   <h2>Step 1: the URDF becomes a chain</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">kdl_point_node.cpp</span>, step by step:</p>
   <div class="cstack">
@@ -2390,7 +2438,7 @@ if (!tree.getChain(&quot;base_link&quot;, &quot;laser&quot;, chain)) {
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="kd-cpp2" data-scene="listening-for-transforms-24" data-name="Slide 73 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 73 of 93. Go to a slide">Slide 73 / 93</span></div>
+<section class="plate frame s4" id="kd-cpp2" data-scene="listening-for-transforms-24" data-name="Slide 75 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 75 of 95. Go to a slide">Slide 75 / 95</span></div>
   <h2>Step 2: the chain becomes a frame</h2><div class="fit"><div class="fitin">
   <p class="goal"><span class="file">kdl_point_node.cpp</span>, step by step:</p>
   <div class="cstack">
@@ -2414,7 +2462,7 @@ base_t_laser_ = base_t_laser;</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="kd-cpp3" data-scene="listening-for-transforms-25" data-name="Slide 74 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 74 of 93. Go to a slide">Slide 74 / 93</span></div>
+<section class="plate frame s4" id="kd-cpp3" data-scene="listening-for-transforms-25" data-name="Slide 76 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 76 of 95. Go to a slide">Slide 76 / 95</span></div>
   <h2>Step 3: two frames move the point</h2><div class="fit"><div class="fitin">
   <p class="goal">The odometry pose becomes a frame (top). Then two products move the point (bottom):</p>
   <div class="cstack">
@@ -2439,7 +2487,7 @@ const KDL::Vector in_odom{odom_t_laser * in_laser};</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="kd-deps" data-scene="listening-for-transforms-26" data-name="Slide 75 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 75 of 93. Go to a slide">Slide 75 / 93</span></div>
+<section class="plate frame s4" id="kd-deps" data-scene="listening-for-transforms-26" data-name="Slide 77 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 77 of 95. Go to a slide">Slide 77 / 95</span></div>
   <h2>Step 4: the new dependencies</h2><div class="fit"><div class="fitin">
   <p class="goal">Two message packages and KDL, named in both files:</p>
   <div class="cstack">
@@ -2458,7 +2506,7 @@ find_package(orocos_kdl REQUIRED)</pre></div>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="kd-run" data-scene="listening-for-transforms-27" data-name="Slide 76 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 76 of 93. Go to a slide">Slide 76 / 93</span></div>
+<section class="plate frame s4" id="kd-run" data-scene="listening-for-transforms-27" data-name="Slide 78 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 78 of 95. Go to a slide">Slide 78 / 95</span></div>
   <h2>Step 5: the same wall, two ways</h2><div class="fit"><div class="fitin">
   <p class="goal">Run the KDL node with the robot at its start. It first prints the frame it built from the URDF:</p>
   <pre class="code" data-lang="bash">ros2 run l13_rosbot kdl_point_exe --ros-args -p use_sim_time:=true</pre>
@@ -2472,7 +2520,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="kd-vs" data-scene="listening-for-transforms-28" data-name="Slide 77 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 77 of 93. Go to a slide">Slide 77 / 93</span></div>
+<section class="plate frame s4" id="kd-vs" data-scene="listening-for-transforms-28" data-name="Slide 79 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>KDL Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 79 of 95. Go to a slide">Slide 79 / 95</span></div>
   <h2>KDL frames or a tf2 listener</h2><div class="fit"><div class="fitin">
   <p class="goal">Both multiply the same transforms. They differ in where the transforms come from, and which time they use:</p>
   <table class="t">
@@ -2484,7 +2532,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   <div class="box concl" style="margin-top:12px">A pose 50 ms old, while turning at 0.5 rad/s, is 0.025 rad off: about 0.05 m at 1.9 m (0.025 × 1.9). The lidar's noise, about 0.1 m, hides it here.</div>
 </div></div></section>
 
-<section class="plate frame s4" data-scene="listening-for-transforms-29" data-name="Slide 78 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 78 of 93. Go to a slide">Slide 78 / 93</span></div>
+<section class="plate frame s4" data-scene="listening-for-transforms-29" data-name="Slide 80 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 80 of 95. Go to a slide">Slide 80 / 95</span></div>
   <div class="opener sub">
     <div class="num s4">Section 4 · Part 4</div>
     <h1 class="sectitle">When a Lookup Fails<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -2492,7 +2540,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </section>
 
-<section class="plate frame s4" id="fa-exc" data-scene="listening-for-transforms-30" data-name="Slide 79 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>When a Lookup Fails</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 79 of 93. Go to a slide">Slide 79 / 93</span></div>
+<section class="plate frame s4" id="fa-exc" data-scene="listening-for-transforms-30" data-name="Slide 81 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>When a Lookup Fails</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 81 of 95. Go to a slide">Slide 81 / 95</span></div>
   <h2>Three exceptions, three causes</h2><div class="fit"><div class="fitin">
   <p class="goal">All of them are a <code>tf2::TransformException</code>, so one <code>catch</code> gets them all. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1fr 1.2fr">
@@ -2508,7 +2556,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s4" id="fa-wait" data-scene="listening-for-transforms-31" data-name="Slide 80 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>When a Lookup Fails</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 80 of 93. Go to a slide">Slide 80 / 93</span></div>
+<section class="plate frame s4" id="fa-wait" data-scene="listening-for-transforms-31" data-name="Slide 82 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>When a Lookup Fails</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 82 of 95. Go to a slide">Slide 82 / 95</span></div>
   <h2>Waiting for a late transform</h2><div class="fit"><div class="fitin">
   <p class="goal">The pose arrives 20 times a second, so a question about "right now" often comes a little too early:</p>
   <table class="t">
@@ -2532,7 +2580,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
 .rvz{border:2px solid var(--plate-edge);border-radius:8px;display:block;width:100%;height:380px;object-fit:contain;background:#303030}
 </style>
 
-<section class="plate frame s5" data-scene="debugging-frames-1" data-name="Slide 81 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 81 of 93. Go to a slide">Slide 81 / 93</span></div>
+<section class="plate frame s5" data-scene="debugging-frames-1" data-name="Slide 83 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 83 of 95. Go to a slide">Slide 83 / 95</span></div>
   <div class="opener">
     <div class="num s5">Section 5</div>
     <h1 class="sectitle">Debugging Frames<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
@@ -2540,7 +2588,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </section>
 
-<section class="plate frame s5" data-scene="debugging-frames-2" data-name="Slide 82 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 82 of 93. Go to a slide">Slide 82 / 93</span></div>
+<section class="plate frame s5" data-scene="debugging-frames-2" data-name="Slide 84 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 84 of 95. Go to a slide">Slide 84 / 95</span></div>
   <div class="opener sub">
     <div class="num s5">Section 5 · Part 1</div>
     <h1 class="sectitle">Three Tools<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -2548,7 +2596,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </section>
 
-<section class="plate frame s5" id="db-view" data-scene="debugging-frames-3" data-name="Slide 83 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Three Tools</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 83 of 93. Go to a slide">Slide 83 / 93</span></div>
+<section class="plate frame s5" id="db-view" data-scene="debugging-frames-3" data-name="Slide 85 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Three Tools</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 85 of 95. Go to a slide">Slide 85 / 95</span></div>
   <h2>Tool #1: view_frames</h2><div class="fit"><div class="fitin">
   <p class="goal"><code>view_frames</code> draws the running tree: it listens for 5 s, then writes a PDF of the tree in the current folder. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1fr 1.15fr">
@@ -2571,7 +2619,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
 <!-- rqt_tf_tree (user, 2026-11-29: picked "cut slide 22, rqt_tf_tree to Debugging" in the deck audit). The picture is rqt_tf_tree's own
      graph on the course simulation alone (headless, private domain), rendered by figures/data/rqt_tf_tree_render.py; the refresh button
      from its source (rqt_tf_tree/tf_tree.py: refresh_graph_push_button calls _update_tf_graph). -->
-<section class="plate frame s5" id="db-rqt" data-scene="debugging-frames-4" data-name="Slide 84 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Three Tools</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 84 of 93. Go to a slide">Slide 84 / 93</span></div>
+<section class="plate frame s5" id="db-rqt" data-scene="debugging-frames-4" data-name="Slide 86 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Three Tools</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 86 of 95. Go to a slide">Slide 86 / 95</span></div>
   <h2>Tool #2: rqt_tf_tree</h2><div class="fit"><div class="fitin">
   <!-- the window: a capture of rqt_tf_tree 1.1.1 on the course simulation alone (gp2_sim, gui off, Xvfb, 2026-11-30), resized to 1500 x 640 and
        refreshed so Fit fills it; no window manager ran, so the title bar (rqt's own title, read with xwininfo) and the border are drawn on
@@ -2582,7 +2630,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   <ul class="pl" style="margin:8px 0 0"><li>Each arrow lists what <code>view_frames</code> prints too. This run had the simulation alone: no <code class="fr">dock</code> or <code class="fr">pan_link</code>.</li></ul>
 </div></div></section>
 
-<section class="plate frame s5" id="db-rviz" data-scene="debugging-frames-5" data-name="Slide 85 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Three Tools</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 85 of 93. Go to a slide">Slide 85 / 93</span></div>
+<section class="plate frame s5" id="db-rviz" data-scene="debugging-frames-5" data-name="Slide 87 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Three Tools</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 87 of 95. Go to a slide">Slide 87 / 95</span></div>
   <h2>Tool #3: RViz</h2><div class="fit"><div class="fitin">
   <p class="goal">RViz shows the frames in 3D, here on the running simulation with our four nodes. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:.85fr 1.3fr">
@@ -2599,7 +2647,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s5" data-scene="debugging-frames-6" data-name="Slide 86 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 86 of 93. Go to a slide">Slide 86 / 93</span></div>
+<section class="plate frame s5" data-scene="debugging-frames-6" data-name="Slide 88 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 88 of 95. Go to a slide">Slide 88 / 95</span></div>
   <div class="opener sub">
     <div class="num s5">Section 5 · Part 2</div>
     <h1 class="sectitle">Broken Trees<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
@@ -2607,7 +2655,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </section>
 
-<section class="plate frame s5" id="db-cases" data-scene="debugging-frames-7" data-name="Slide 87 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Broken Trees</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 87 of 93. Go to a slide">Slide 87 / 93</span></div>
+<section class="plate frame s5" id="db-cases" data-scene="debugging-frames-7" data-name="Slide 89 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Broken Trees</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 89 of 95. Go to a slide">Slide 89 / 95</span></div>
   <h2>Five mistakes and their symptoms</h2><div class="fit"><div class="fitin">
   <p class="goal">Each mistake, with its symptom and its fix. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1fr 1.35fr">
@@ -2626,7 +2674,7 @@ nearest point: laser (0.03, -1.91), odom (-0.01, 1.91)</pre>
   </div>
 </div></div></section>
 
-<section class="plate frame s5" id="db-two" data-scene="debugging-frames-8" data-name="Slide 88 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Broken Trees</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 88 of 93. Go to a slide">Slide 88 / 93</span></div>
+<section class="plate frame s5" id="db-two" data-scene="debugging-frames-8" data-name="Slide 90 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Broken Trees</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 90 of 95. Go to a slide">Slide 90 / 95</span></div>
   <h2>Two parents for one frame</h2><div class="fit"><div class="fitin">
   <!-- commands and output at full width, then three cards (user, 2026-11-29: "rewrite slides 51 until the end ... improve the layout");
        output from figures/data/two_parents_map.txt, its long exception line folded once -->
@@ -2646,7 +2694,7 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
   </div>
 </div></div></section>
 
-<section class="plate frame s5" id="db-order" data-scene="debugging-frames-9" data-name="Slide 89 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Broken Trees</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 89 of 93. Go to a slide">Slide 89 / 93</span></div>
+<section class="plate frame s5" id="db-order" data-scene="debugging-frames-9" data-name="Slide 91 · Debugging Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Debugging Frames<span class="fsep" aria-hidden="true"></span>Broken Trees</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 91 of 95. Go to a slide">Slide 91 / 95</span></div>
   <h2>Find why a lookup fails</h2><div class="fit"><div class="fitin">
   <p class="goal">Check four questions in this order, from the cheapest to the slowest:</p>
   <table class="t">
@@ -2662,7 +2710,7 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
 </div></section>
 <section class="secblock" data-scene="sec-8" data-name="Next Class" tabindex="0"><div class="sechead"><span class="num">&#9654;</span><span>Next Class</span><span class="meta">2 slides</span></div><div class="grid" style="grid-template-columns:repeat(2,1280px)"><!-- The deck's Next Class slide and References slide (PDF pages), ../L13.bib. -->
 
-<section class="plate frame nextc" data-scene="p14" data-name="Slide 90 · Next Class" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Next Class</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 90 of 93. Go to a slide">Slide 90 / 93</span></div>
+<section class="plate frame nextc" data-scene="p14" data-name="Slide 92 · Next Class" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Next Class</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 92 of 95. Go to a slide">Slide 92 / 95</span></div>
   <div class="opener sub nx">
     <div class="nx-top">
       <svg class="nx-cal" viewBox="0 0 64 64" role="img" aria-label="Calendar" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2710,7 +2758,7 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
 </style>
 
 <!-- the image credits, one slide after Next Class (ENPM818Z L11's design; the rule of 2026-11-26) -->
-<section class="plate frame extra nextc crd" id="credits" data-scene="credits" data-name="Slide 91 · Image credits" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Image credits</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 91 of 93. Go to a slide">Slide 91 / 93</span></div>
+<section class="plate frame extra nextc crd" id="credits" data-scene="credits" data-name="Slide 93 · Image credits" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Image credits</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 93 of 95. Go to a slide">Slide 93 / 95</span></div>
   <div class="crd-top">
     <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="52" height="40" rx="6"/><circle cx="22" cy="27" r="5"/><path d="M6 46l16-14 12 10 8-6 16 12"/></svg>
     <div><div class="num">The pictures in this deck</div><h1>Image credits</h1></div>
@@ -2720,7 +2768,7 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
 
 
 
-<section class="plate frame" data-scene="p15" data-name="Slide 92 · References" tabindex="0"><span class="bolt"></span><div class="fhead"><span>References</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 92 of 93. Go to a slide">Slide 92 / 93</span></div>
+<section class="plate frame" data-scene="p15" data-name="Slide 94 · References" tabindex="0"><span class="bolt"></span><div class="fhead"><span>References</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 94 of 95. Go to a slide">Slide 94 / 95</span></div>
   <h2>References</h2><div class="fit"><div class="fitin">
   <ol class="refs" style="font-size:25px">
     <li value="1">Wim Meeussen. REP 105: Coordinate Frames for Mobile Platforms. <a href="https://www.ros.org/reps/rep-0105.html" target="_blank" rel="noopener">https://www.ros.org/reps/rep-0105.html</a>.</li>
@@ -2732,7 +2780,7 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
 
 <!-- every further-reading link of the deck, grouped by section (user, 2026-11-23: "remove the resources at the bottom. Dedicate a
      slide at the end for all resources"); the slides keep only their "Sources:" lines -->
-<section class="plate frame extra" id="resources" data-scene="resources" data-name="Slide 93 · Resources" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Resources</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 93 of 93. Go to a slide">Slide 93 / 93</span></div>
+<section class="plate frame extra" id="resources" data-scene="resources" data-name="Slide 95 · Resources" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Resources</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 95 of 95. Go to a slide">Slide 95 / 95</span></div>
   <h2>Resources</h2><div class="fit"><div class="fitin">
   <p class="goal">Further reading after class, grouped by topic:</p>
   <ul class="pl" style="font-size:24px">
@@ -4318,6 +4366,16 @@ function wireOf(host, g, lines, shells, faint){   /* shells: a list to collect t
   var fl = faint && faint.line || 0.16, fa = faint && faint.angle || 30;
   var lm = new THREE.LineBasicMaterial({transparent:true, opacity:faint ? fl : 0.7, depthWrite:!faint}); lines.push(lm); host.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, faint ? fa : 24), lm)); }
 
+/* texLabels(V, box, list): math labels typeset by KaTeX, each [tex, [x, y, z], dx, dy] at a point of the view's world and a fixed pixel
+   offset from it (the definition slides' O_A, x̂_A, P ...; user, 2026-11-30: "Show a frame (3D) with the math notation applied to it") */
+function texLabels(V, box, list){
+  var L = list.map(function(a){ var s = document.createElement("span"); s.className = "fv-name"; if (window.katex) katex.render(a[0], s, {throwOnError:false}); else s.textContent = a[0];
+    box.appendChild(s); return {s:s, p:a[1], dx:a[2], dy:a[3]}; });
+  V.onDraw(function(){ V.cam.updateMatrixWorld(); var W = box.clientWidth, H = box.clientHeight;
+    L.forEach(function(q){ var v = new THREE.Vector3(q.p[0], q.p[1], q.p[2]).project(V.cam);
+      if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1){ q.s.style.display = "none"; return; } q.s.style.display = "";
+      q.s.style.left = Math.round((v.x + 1) / 2 * W + q.dx) + "px"; q.s.style.top = Math.round((1 - v.y) / 2 * H + q.dy) + "px"; }); }); }
+
 /* arrowSet(V, box, o): the arrows of a story (user, 2026-11-29: "slides 5, 6, 7 ... I want some arrows to be drawn on the 3D view. For
    instance: we know where the ball is ... (arrow)"). set([{a, b, tag, want}]) draws one arrow per item from point a to point b (meters,
    the view's world): a known transform as a dotted violet arrow, the one the robot computes (want) as a dotted green arrow, the green of
@@ -4448,6 +4506,22 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
   onReset(box, function(){ ids.forEach(function(i){ S[i].value = def[i]; }); draw(); V.home(); }); draw();
 })();
 
+/* --- fr-def: frame {A} with its notation (user, 2026-11-30: "slide 9 (first box): Show a frame (3D) with the math notation applied
+   to it"): O_A, the unit vectors x̂_A, ŷ_A, ẑ_A (1 m arrows), and P = O_A + 3x̂_A + 2ŷ_A + 2ẑ_A as three dashed legs in the axis colors --- */
+(function(){
+  var box = document.getElementById("fd-3d"); if (!box) return;
+  var V = framesView(box, {model:function(){ return {}; }, len:1, floor:8, cell:1, cam:[-1.6, -5.2, 4.4], aim:[1.5, 1.0, 0.8], maxDist:20, labelIf:function(){ return false; }}); if (!V) return;
+  var P = [3, 2, 2], C = [[0, 0, 0], [3, 0, 0], [3, 2, 0], P], ax = ["x", "y", "z"];
+  var pm = new THREE.MeshStandardMaterial({roughness:0.6}), pt = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 16), pm); pt.position.set(P[0], P[1], P[2]); V.scene.add(pt);
+  var legs = ax.map(function(k, i){ var m = new THREE.LineDashedMaterial({dashSize:0.14, gapSize:0.09}), g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3().fromArray(C[i]), new THREE.Vector3().fromArray(C[i + 1])]), l = new THREE.Line(g, m);
+    l.computeLineDistances(); V.scene.add(l); return {k:k, m:m}; });
+  texLabels(V, box, [["O_A", [0, 0, 0], -34, 6], ["\\hat{x}_A", [1.15, 0, 0], -6, 4], ["\\hat{y}_A", [0, 1.15, 0], -30, -8], ["\\hat{z}_A", [0, 0, 1.15], -14, -34],
+    ["3\\,\\hat{x}_A", [2.2, 0, 0], -10, 8], ["2\\,\\hat{y}_A", [3, 1, 0], 8, 0], ["2\\,\\hat{z}_A", [3, 2, 1], 8, -12], ["P", [3, 2, 2], 10, -32]]);
+  V.onDraw(function(d){ pm.color.set(d ? "#E39158" : "#B5622A"); legs.forEach(function(g){ g.m.color.set(AXC[g.k][d ? 1 : 0]); }); });
+  V.show({A:TF.planar(0, 0, 0)}, 1);
+  onReset(box, function(){ V.home(); });
+})();
+
 /* --- fr-robot: the ROSbot's real frames on its model --- */
 (function(){
   var box = document.getElementById("fr3d"); if (!box) return;
@@ -4547,6 +4621,24 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
   var box = document.getElementById("echo-3d"); if (!box) return;
   var V = framesView(box, {len:0.05, opacity:0.05, wire:0.16, cam:[0.40, -0.40, 0.30], aim:[0, 0, 0.07]}); if (!V) return;
   V.show({base_link:TF.lookup(TFTREE, "base_link", "base_link"), laser:TF.lookup(TFTREE, "base_link", "laser")}, 0.13);
+  onReset(box, function(){ V.home(); });
+})();
+
+/* --- fr-tf: {B} in {A}, with the notation of a transform: the translation as a violet arrow from O_A to O_B, {B} turned 90° about z,
+   and P at Bp = (2, 0, 1), which is Ap = (2, 3, 1) (user, 2026-11-30: "I need a mathematical formulation ... for slide Transform") --- */
+(function(){
+  var box = document.getElementById("tf-3d"); if (!box) return;
+  var V = framesView(box, {model:function(){ return {}; }, len:1, floor:8, cell:1, cam:[5.3, -4.4, 4.3], aim:[1.15, 1.45, 0.45], maxDist:20, labelIf:function(){ return false; }}); if (!V) return;
+  var B = TF.planar(2, 1, Math.PI / 2), P = [2, 3, 1];
+  var pm = new THREE.MeshStandardMaterial({roughness:0.6}), pt = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 16), pm); pt.position.set(P[0], P[1], P[2]); V.scene.add(pt);
+  /* P's legs in {B}: 2 along x̂_B (which points along ŷ_A), then 1 up */
+  var dm = new THREE.LineDashedMaterial({dashSize:0.12, gapSize:0.08}), g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(2, 1, 0), new THREE.Vector3(2, 3, 0), new THREE.Vector3(2, 3, 1)]); var legs = new THREE.Line(g, dm); legs.computeLineDistances(); V.scene.add(legs);
+  var arrows = arrowSet(V, box, {r:0.02, head:0.22});
+  V.onDraw(function(d){ pm.color.set(d ? "#E39158" : "#B5622A"); dm.color.set(d ? "#E39158" : "#B5622A"); });
+  texLabels(V, box, [["O_A", [0, 0, 0], -36, 4], ["\\hat{x}_A", [1.15, 0, 0], -4, 2], ["\\hat{y}_A", [0, 1.15, 0], 4, -36], ["\\hat{z}_A", [0, 0, 1.15], -14, -34],
+    ["O_B", [2, 1, 0], 6, 8], ["\\hat{x}_B", [2, 2.15, 0], 6, -6], ["\\hat{y}_B", [0.85, 1, 0], -34, -14], ["\\hat{z}_B", [2, 1, 1.15], -14, -34],
+    ["{}^{A}t_B", [1, 0.5, 0], 2, 6], ["P", [2, 3, 1], 10, -32]]);
+  V.show({A:TF.planar(0, 0, 0), B:B}, 1); arrows.set([{a:[0, 0, 0], b:[2, 1, 0], tag:""}]);
   onReset(box, function(){ V.home(); });
 })();
 
@@ -4865,22 +4957,22 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   V.onDraw(function(d){ cbm.color.set(d ? "#FF6B6B" : "#C62828"); mat.color.set(d ? "#E39158" : "#B5622A"); smat.color.set(d ? "#5E6A77" : "#A9B3BE"); arm.lines.forEach(function(m){ m.color.set(d ? "#C9D4DF" : "#34506E"); }); arm.shells.forEach(function(m){ m.color.set(d ? "#8A96A3" : "#C9D1D9"); });   /* every link's shell one gray; the lines slate */ });
   /* the room's frame (user, 2026-11-28: "slide 6: we need a world frame"): on the floor 1.6 m along the base's x and 0.9 m along
      its -y, right of the stand in the opening view; its axes parallel to the base's; chosen for this example. The base is at the scene's
-     origin, so world sits at (1.6, -0.9, 0) in base. */
+     origin, so world sits at (1.6, -0.9, 0) in base_link (the arm's base frame, renamed from base: user, 2026-11-30). */
   var WORLD = TF.planar(1.6, -0.9, 0);
   /* its field of view (user, 2026-11-28: "slides 6 and 7: show the 3d fov of the cameras"): 60 by 36 degrees, the OAK camera's of slide 5,
      chosen for this example; 0.6 m long, past the cube */
   var fov2 = fovFrustum(V, Math.PI / 3, 2 * Math.atan(Math.tan(Math.PI / 6) * 720 / 1280), 0.6);
   var SAY = ["<span class='tg'>1</span> The camera is mounted on the gripper and measures the cube from there, so its numbers change at every step of the motion.",
              "<span class='tg'>2</span> From where the camera is fixed on the gripper <span class='tg'>2</span> and where the cube is in the camera <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is from <code class='fr'>end_effector_link</code>.",
-             "<span class='tg'>3</span> The joint angles say where the gripper is in <code class='fr'>base</code>. With that, where the camera is on it <span class='tg'>2</span> and where the cube is in the camera <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is in <code class='fr'>base</code>.",
+             "<span class='tg'>3</span> The joint angles say where the gripper is in <code class='fr'>base_link</code>. With that, where the camera is on it <span class='tg'>2</span> and where the cube is in the camera <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is in <code class='fr'>base_link</code>.",
              "<span class='tg'>4</span> The base is bolted at a known place in the room. From that <span class='tg'>4</span> and the chain <span class='tg'>3</span>, <span class='tg'>2</span>, <span class='tg'>1</span>, the arm computes <span class='nw'><span class='tg want'>?</span>,</span> where the cube is in <code class='fr'>world</code>."];
   var arrows = arrowSet(V, box, {r:0.0035, head:0.045});
-  var tab = storyTable(document.getElementById("st2-tab"), [{n:1, name:"camera"}, {n:2, name:"end_effector_link"}, {n:3, name:"base"}, {n:4, name:"world"}], function(i){ cur = i; show();
+  var tab = storyTable(document.getElementById("st2-tab"), [{n:1, name:"camera"}, {n:2, name:"end_effector_link"}, {n:3, name:"base_link"}, {n:4, name:"world"}], function(i){ cur = i; show();
     /* world: the same fixed-direction zoom as the other rows (user, 2026-11-29), which replaced its own view of 2026-11-28 */
     /* zoom on the picked frame, always from the opening view's direction (user, 2026-11-29) */
     var T = [frameAt(camP, f, LOCC), frameAt(tip, f), TF.planar(0, 0, 0), WORLD][i]; V.zoomFixed(T.t, [0.45, 0.45, 1.1, 2.5][i]); });
   function show(){ arm.pose(f); var C = frameAt(camP, f, LOCC), G = frameAt(tip, f), B = TF.planar(0, 0, 0), map = {};
-    var names = ["camera", "end_effector_link", "base", "world"], Ts = [C, G, B, WORLD]; Ts.forEach(function(T, i){ map[names[i]] = T; });
+    var names = ["camera", "end_effector_link", "base_link", "world"], Ts = [C, G, B, WORLD]; Ts.forEach(function(T, i){ map[names[i]] = T; });
     fov2.set(C); V.show(map, 0.12); Ts.forEach(function(T, i){ tab.set(i, TF.apply(TF.inverse(T), CUBE)); }); tab.pick(cur);
     var A1 = {a:C.t, b:CUBE, tag:"1"}, A2 = {a:G.t, b:C.t, tag:"2"}, A3 = {a:B.t, b:G.t, tag:"3"}, A4 = {a:WORLD.t, b:B.t, tag:"4"};
     arrows.set([[A1], [A1, A2, {a:G.t, b:CUBE, tag:"?", want:true}], [A1, A2, A3, {a:B.t, b:CUBE, tag:"?", want:true}],
