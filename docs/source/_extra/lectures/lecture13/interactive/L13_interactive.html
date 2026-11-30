@@ -711,7 +711,7 @@ pre.code[data-lang="bash"] .cl::before{color:#62C48F;font-weight:700}
 pre.code[data-lang="bash"] .cl.hl{background:#4A1B45;box-shadow:inset 5px 0 0 #E070C8}
 pre.code[data-lang="bash"] .no{color:#9CABBB}
 pre.code[data-lang="bash"] .k{color:#C08BDB} pre.code[data-lang="bash"] .s{color:#62C48F} pre.code[data-lang="bash"] .c{color:#9CABBB}
-pre.code[data-lang="bash"] .n,pre.code[data-lang="bash"] .op{color:#E0A84A} pre.code[data-lang="bash"] .ty{color:#6FA3D8} pre.code[data-lang="bash"] .pp{color:#A8C0DA}
+pre.code[data-lang="bash"] .n,pre.code[data-lang="bash"] .op{color:#E0A84A} pre.code[data-lang="bash"] .ty{color:#7EE787}   /* name:= arguments, green: the blue was hard to see on the dark box (user, 2026-11-29) */ pre.code[data-lang="bash"] .pp{color:#A8C0DA}
 pre.code[data-lang="bash"] code,pre.code[data-lang="bash"] .cmdtext{color:inherit}
 .codewrap:has(> pre.code[data-lang="bash"]) .copybtn{background:#2A3541;color:#C9D1D9;border-color:#3A4757}
 .codewrap:has(> pre.code[data-lang="bash"]) .copybtn:hover,.codewrap:has(> pre.code[data-lang="bash"]) .copybtn:focus-visible{color:#fff;border-color:#43BACB}
@@ -1550,7 +1550,13 @@ ros2 topic hz /tf_static</pre></div>
   <div class="opener">
     <div class="num s2">Section 2</div>
     <h1 class="sectitle">Static Broadcasters<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
-    <div class="box"><p style="margin:0">A <b>static broadcaster</b> is a node that sends a transform once, on <code class="tp">/tf_static</code>, for a frame that never moves in its parent. Use one for anything fixed: a sensor bolted to the robot, or a place in the room. Here, the place is a charging dock, so any node can ask where the dock is.</p></div>
+    <!-- slide 30's definition merged here (user, 2026-11-29: "the text from slide 30 can be merged with slide 27"); it replaced "a static
+         broadcaster is a node", which slide 30 contradicted: the broadcaster is an object the node holds -->
+    <div class="box"><ul class="pl">
+      <li>A <b>broadcaster</b> is an object from <code class="pk">tf2_ros</code> that your node holds. It publishes each <code class="ty">TransformStamped</code> you give it, so your node creates no publisher of its own.</li>
+      <li>A <b>static broadcaster</b> sends a frame that never moves in its parent once, on <code class="tp">/tf_static</code>, and keeps it for listeners that start later.</li>
+      <li>Use one for anything fixed: a sensor bolted to the robot, or a place in the room. Here, a charging dock.</li>
+    </ul></div>
   </div>
 </section>
 
@@ -1603,8 +1609,10 @@ Transform transform
     <div class="num s2">Section 2 · Part 2</div>
     <h1 class="sectitle">Write a Static Broadcaster<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
     <div class="box"><ul class="pl">
-      <li>A <b>broadcaster</b> is an object from <code class="pk">tf2_ros</code> that your node holds. It publishes each <code class="ty">TransformStamped</code> you give it.</li>
-      <li>Your node creates no publisher for <code class="tp">/tf_static</code>, as it would for other topics. The static broadcaster creates it, and keeps the dock's transform for listeners that start later.</li>
+      <!-- user, 2026-11-29: "for slide 30 we can write: that we need an object of type ... we publish it once, etc" -->
+      <li>The node holds one object of type <code>tf2_ros::StaticTransformBroadcaster</code>.</li>
+      <li>It fills one <code class="ty">TransformStamped</code> for <code class="fr">dock</code>, under <code class="fr">odom</code>, and publishes it once with <code>sendTransform</code>.</li>
+      <li>The node keeps running, so the broadcaster can hand the frame to listeners that start later.</li>
     </ul></div>
   </div>
 </section>
@@ -1814,7 +1822,12 @@ from 'odom' to 'dock'</pre>
   <div class="opener">
     <div class="num s3">Section 3</div>
     <h1 class="sectitle">Dynamic Broadcasters<img class="tocband secband" src="L13_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
-    <div class="box"><p style="margin:0">The dock of the last section never moves, so one message was enough. The same message type, <code class="ty">geometry_msgs/msg/<wbr>TransformStamped</code>, describes a frame that moves. This section writes a node that sends the transform again and again, for a camera mount that turns left and right.</p></div>
+    <!-- as slide 27 (user, 2026-11-29: "do the same thing for slide 40") -->
+    <div class="box"><ul class="pl">
+      <li>The dock never moves, so one message was enough. A frame that moves needs a new <code class="ty">TransformStamped</code> each time, with its own time.</li>
+      <li>A <b>dynamic broadcaster</b> sends them on <code class="tp">/tf</code>, again and again. Nothing is kept for listeners that start later.</li>
+      <li>Here, a camera mount that turns left and right on the robot.</li>
+    </ul></div>
   </div>
 </section>
 
@@ -1862,7 +1875,9 @@ from 'odom' to 'dock'</pre>
     <div class="num s3">Section 3 · Part 2</div>
     <h1 class="sectitle">Write a Dynamic Broadcaster<img class="tocband partband" src="L13_interactive_assets/part_banner_dark.svg" alt=""></h1>
     <div class="box"><ul class="pl">
-      <li>The node sends a new transform 20 times a second, each with its own time.</li>
+      <!-- as slide 30 (user, 2026-11-29): the code's steps; pan_frame_node.hpp: a 50 ms timer; pan_frame_node.cpp: stamp now(), base_link to pan_link -->
+      <li>The node holds one object of type <code>tf2_ros::TransformBroadcaster</code>.</li>
+      <li>A timer fires 20 times a second. Each time, the node fills a <code class="ty">TransformStamped</code> for <code class="fr">pan_link</code>, under <code class="fr">base_link</code>, stamped with the current time, and sends it with <code>sendTransform</code>.</li>
     </ul></div>
   </div>
 </section>
@@ -3381,7 +3396,9 @@ document.addEventListener("keydown", function(e){
   if (searchBox.classList.contains("on")){ if (e.key === "Escape"){ e.preventDefault(); searchShow(false); } else searchIn.focus({preventScroll:true}); return; }   /* the open window takes every key */
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (document.getElementById("help").classList.contains("on")){ if (e.key === "Escape" || e.key === "?" || e.key === "h" || e.key === "H"){ e.preventDefault(); helpShow(false); } return; }
-  if (tg === "INPUT" && e.target.type !== "range") return;   /* a text box (the slide number, a frame's own box) keeps its keys */
+  /* only a box you type in keeps its keys (the slide number, a frame's own text box); a checkbox or radio button clicked a moment ago lets the
+     arrows change the slide (user, 2026-11-29: "when I click on a box and then I want to go to the previous or next slide, I'm stuck on the box") */
+  if (tg === "INPUT" && /^(text|search|number|email|password|url|tel)$/.test(e.target.type)) return;
   /* a slide number typed on the keyboard opens the jump box with that digit; G opens it empty */
   if (!e.shiftKey && /^[0-9]$/.test(e.key) && tg !== "TEXTAREA"){ e.preventDefault(); jumpOpen(e.key); return; }
   if (e.key === "g" || e.key === "G"){ e.preventDefault(); jumpOpen(""); return; }
@@ -4414,9 +4431,26 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
   SAY.none = "<span class='doit'>Tick a frame to draw its axes, or tick all of them.</span>";
   ca.addEventListener("change", function(){ names.forEach(function(n){ boxes[n].checked = false; }); say.innerHTML = ca.checked ? SAY.all : SAY.none; upd(); });
   names.forEach(function(n){ var l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = false; l.appendChild(c); var s = document.createElement("span"); s.innerHTML = "<code class='fr'>" + n + "</code>"; l.appendChild(s); pick.appendChild(l); boxes[n] = c;
-    c.addEventListener("change", function(){ if (c.checked){ ca.checked = false; say.innerHTML = SAY[n]; } upd(); }); });
-  function upd(){ var m = {}; if (ca.checked) ALL.forEach(function(n){ m[n] = TF.lookup(TFTREE, "base_link", n); });
-    else names.forEach(function(n){ if (boxes[n].checked) m[n] = TF.lookup(TFTREE, "base_link", n); });
+    c.addEventListener("change", function(){ if (c.checked){ ca.checked = false; say.innerHTML = SAY[n]; } upd(); }); });   /* upd() replaces the text when two or more are ticked */
+  /* the chain between ticked frames (user, 2026-11-29: "slide 14: When I click two boxes, I want you to show all the connections between these
+     2 frames. these connections (intermediate frames) are shown in the 3D view only"): with two or more ticked, every frame on the tree
+     path between them gets its axes and name, and a green line (slide 19's chain) joins the origins in order; the text names the path */
+  var lm = new THREE.MeshLambertMaterial({depthTest:false, depthWrite:false}), chain = new THREE.Group(), tube = new THREE.CylinderGeometry(1, 1, 1, 10), up = new THREE.Vector3(0, 1, 0); V.scene.add(chain);
+  /* a thin tube from origin to origin, drawn over the model: a WebGL line is 1 px wide whatever the zoom */
+  function seg(a, b){ var d = b.clone().sub(a), L = d.length(); if (L < 1e-5) return; var m = new THREE.Mesh(tube, lm); m.renderOrder = 10;
+    m.scale.set(0.0025, L, 0.0025); m.quaternion.setFromUnitVectors(up, d.normalize()); m.position.copy(a).add(b).multiplyScalar(0.5); chain.add(m); }
+  V.onDraw(function(d){ lm.color.set(d ? "#B794F6" : "#6D28D9"); });   /* violet, not an axis color (user, 2026-11-29: "another color than r,g,b. Use yellow or purple"); the known arrows' violet of slides 5 to 7 */
+  function c(n){ return "<code class='fr'>" + n + "</code>"; }
+  function upd(){ var m = {}; chain.clear(); if (ca.checked) ALL.forEach(function(n){ m[n] = TF.lookup(TFTREE, "base_link", n); });
+    else { var on = names.filter(function(n){ return boxes[n].checked; });
+      on.forEach(function(n){ m[n] = TF.lookup(TFTREE, "base_link", n); });
+      if (on.length >= 2){ var paths = [];
+        for (var i = 0; i < on.length; i++) for (var j = i + 1; j < on.length; j++){ var P = TF.path(TFTREE, on[j], on[i]); paths.push(P);
+          var pts = P.map(function(n){ m[n] = TF.lookup(TFTREE, "base_link", n); var t = m[n].t; return new THREE.Vector3(t[0], t[1], t[2]); });
+          for (var q = 0; q + 1 < pts.length; q++) seg(pts[q], pts[q + 1]); }
+        if (on.length === 2) say.innerHTML = "From " + c(on[0]) + " to " + c(on[1]) + ", the purple line passes through " + paths[0].map(c).join(", ") + ".";
+        else say.innerHTML = "The purple lines join the ticked frames through every frame in between.";
+      } }
     V.show(m, ca.checked ? 0.06 : 0.13); }
   ALL.forEach(function(n){ V.add(n); });   /* every name label exists from the start */
   onReset(box, function(){ ca.checked = false; names.forEach(function(n){ boxes[n].checked = false; }); say.innerHTML = SAY.none; upd(); V.home(); });
@@ -4435,8 +4469,11 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
     return w.length ? w.join(", ") : "no offset"; }
   function c(n){ return "<code class='fr'>" + n + "</code>"; }
   var WHY = {
-    base_link: c("base_link") + ": the REP 105 frame, on the floor under the robot's center. Navigation and every other node use it, so it stays the root of the robot.",
-    body_link: c("body_link") + ": the body, " + off("body_link") + " from " + c("base_link") + ": the wheel radius, at the axles. The body's 3D model and the parts on it (IMU, range sensors, cover, wheels) are measured from here.",
+    /* the purpose of base_link and why parts hang from body_link (user, 2026-11-29: "the explanation for body_link still doesn't tell me why the
+       sensors are not connected directly to base_link. You don't explain the purpose of base_link"); rosbot_description urdf/rosbot/body.urdf.xacro:
+       base_to_body_joint, parent base_link, child body_link, origin z = ${wheel_radius}; body_link is base_link's only child */
+    base_link: c("base_link") + ": the point that stands for the whole robot. It is on the floor under the robot's center, so its \\(x\\) is the robot's heading and \\(z = 0\\) is the ground. Odometry and navigation say where the robot is by saying where " + c("base_link") + " is.",
+    body_link: c("body_link") + ": the body, " + off("body_link") + " from " + c("base_link") + ", one wheel radius. Each part is placed on the part it is bolted to, as in the robot's drawings: sensors and cover on the body, the camera on its mount. New wheels change only this one offset; every sensor keeps its numbers.",
     camera_mount_link: c("camera_mount_link") + ": a mounting point on the body, " + off("camera_mount_link") + " from " + c("body_link") + ". It has no shape. Husarion defines it so that any camera can be attached at a known place.",
     oak_link: c("oak_link") + ": the center of the OAK-D Pro camera, " + off("oak_link") + " from the mount. Luxonis, the camera's maker, places the camera's own sensors from this frame.",
     oak_rgb_camera_frame: c("oak_rgb_camera_frame") + ": the color sensor, at " + c("oak_link") + " (no offset). The image carries this frame. The left and right sensors sit 0.0375 m to each side of it."};
@@ -4454,7 +4491,7 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
     mk("text", {x:x - 22, y:(y0 + y1) / 2 - 4, "text-anchor":"end", "class":"bt"}, sv, l1); mk("text", {x:x - 22, y:(y0 + y1) / 2 + 20, "text-anchor":"end", "class":"bt"}, sv, l2); }
   bracket(Y[0] - BH / 2, Y[2] + BH / 2, "ROSbot description", "(Husarion)"); bracket(Y[3] - BH / 2, Y[4] + BH / 2, "camera description", "(Luxonis)");
   function draw(){ F.forEach(function(n){ gr[n].classList.toggle("sel", n === cur); });
-    say.innerHTML = cur ? WHY[cur] : "<span class='doit'>Click a frame to see why it is in the chain.</span>"; }
+    say.innerHTML = cur ? WHY[cur] : "<span class='doit'>Click a frame to see why it is in the chain.</span>"; mathIn(say); }
   onReset(sv, function(){ cur = null; draw(); }); draw();
 })();
 
@@ -4839,7 +4876,7 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   for (var j = -3; j <= 3; j += 1) plane(3, 0.45, 26.5, j, 0.005, paint);   /* the crosswalk's stripes, 25 m to 28 m */
   var ped = new THREE.Group(), legs = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 1.35, 20), body), headM = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), body);
   legs.rotation.x = Math.PI / 2; legs.position.z = 0.68; headM.position.z = 1.52; ped.add(legs); ped.add(headM); ped.position.set(PED[0], PED[1], 0); V.scene.add(ped);
-  V.onDraw(function(d){ asphalt.color.set(d ? "#4A525C" : "#9AA1AA"); paint.color.set(d ? "#C9D1D9" : "#FFFFFF"); body.color.set(d ? "#E39158" : "#B5622A"); car.lines.forEach(function(m){ m.color.set(d ? "#FFFFFF" : "#000000"); });   /* black in light mode, white in dark (user, 2026-11-29) */ car.rims.forEach(function(m){ m.color.set(d ? "#C2CAD3" : "#A9B3BE"); }); });
+  V.onDraw(function(d){ asphalt.color.set(d ? "#000000" : "#9AA1AA");   /* black in dark mode (user, 2026-11-29) */ paint.color.set(d ? "#C9D1D9" : "#FFFFFF"); body.color.set(d ? "#E39158" : "#B5622A"); car.lines.forEach(function(m){ m.color.set(d ? "#FFFFFF" : "#000000"); });   /* black in light mode, white in dark (user, 2026-11-29) */ car.rims.forEach(function(m){ m.color.set(d ? "#C2CAD3" : "#A9B3BE"); }); });
   /* its field of view (user, 2026-11-28): 60 by 36 degrees as on slides 5 and 6, chosen for this example; 30 m long, past the crosswalk */
   var fov3 = fovFrustum(V, Math.PI / 3, 2 * Math.atan(Math.tan(Math.PI / 6) * 720 / 1280), 30);
   var SAY = ["<span class='tg'>1</span> The camera behind the windshield, 1.32 m above the road, measures the pedestrian. Play: the numbers shrink as the car drives up.",
