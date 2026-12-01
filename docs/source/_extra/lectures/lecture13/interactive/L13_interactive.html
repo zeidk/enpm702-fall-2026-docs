@@ -1166,8 +1166,19 @@ source install/setup.bash</pre></div>
 #tn-note{margin-top:6px;padding-top:4px;padding-bottom:4px;line-height:1.3;color:var(--ink)} #tn-note.off{visibility:hidden}
 .rqtbox{border:2px solid var(--plate-edge);border-radius:8px;background:var(--card);padding:3px 6px;margin-top:4px}
 .rqtsvg{display:block;width:100%;height:auto;color:var(--ink)} .rqtsvg text{font-family:var(--sans);fill:currentColor}   /* Graphviz gives text no fill: black, unreadable on the dark card */
+/* the tree large (user, 2026-12-01: "show the tree from top to bottom. It's fine if it's too small on the slide. Clicking on it opens it in a
+   popup to better see"): the same SVG moves into #ftpop and back, so its arrows keep their clicks */
+#ftpop{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;background:rgba(15,25,40,.55)}
+#ftpop.on{display:flex}
+#ftpop .ft-card{width:96vw;max-height:94vh;overflow:auto;box-sizing:border-box;padding:16px 22px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#ftpop .ft-head{display:flex;align-items:center;gap:16px;margin:0 0 8px} #ftpop .ft-head h3{margin:0;font-size:28px;color:var(--slate);flex:1}
+#ftpop .ft-head button{font-size:22px;padding:4px 16px}
+#ftpop .ft-hold .rqtsvg{width:100%} #ftpop .ft-hold .rqtsvg text{font-size:14px}
+#ftpop .ft-foot{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-top:8px}
+#ftpop .ft-say{font-size:22px;line-height:1.35;min-height:96px} #ftpop .ft-say .rqtl{display:grid;grid-template-columns:auto auto auto;column-gap:26px}
+#ftpop .ft-rec{margin:0;color:var(--muted);font-size:20px}
 .rqtsvg g.edge{cursor:pointer} .rqtsvg path.hit{stroke:transparent;stroke-width:14;pointer-events:stroke} .rqtsvg g.edge:hover path:not(.hit){stroke:var(--path)}
-.rqtbox{position:relative} .rqtrec{position:absolute;left:14px;bottom:4px;margin:0;max-width:9.5em;color:var(--muted)}   /* in the empty corner under odom, on two lines: the corner above odom holds fl_range since the tree runs left to right */
+.rqtbox{position:relative;cursor:zoom-in} .rqtbox > .rqtsvg{width:84%;margin-left:auto}   /* small on the slide; the popup shows it large */ .rqtrec{position:absolute;left:14px;top:6px;margin:0;max-width:9.5em;color:var(--muted)}   /* in the top-left corner, empty in the top-to-bottom tree, on two lines */
 #vf-say .rqtl{display:grid;grid-template-columns:auto auto;column-gap:22px;margin-top:2px} #vf-say .rqtl .w{grid-column:1/3}
 .rqtsvg g.edge.lit path:not(.hit){stroke:var(--path);stroke-width:3} .rqtsvg g.edge.lit polygon{fill:var(--path);stroke:var(--path)} .rqtsvg g.edge.lit text{fill:var(--path);font-weight:700}
 .rvstack{display:grid} .rvstack .rvz{grid-area:1/1}   /* slide 25's three RViz captures share one grid cell; the picked one shows */
@@ -1572,12 +1583,13 @@ twist:
   <h2>Print one transform with tf2_echo</h2><div class="fit"><div class="fitin">
   <!-- the code on top, the four notes as boxes below (user, 2026-11-29: "improve the layout of slide 22. Move the right column text to the
        bottom: simplify and add boxes") -->
-  <p class="goal">In a terminal, ask tf2 for the transform of <code class="fr">laser</code> in <code class="fr">base_link</code>:</p>
+  <p class="goal">Start the simulation. In a second terminal, ask tf2 for the transform of <code class="fr">laser</code> in <code class="fr">base_link</code>:</p>
   <!-- the two frames in 3D beside the command and its output (user, 2026-11-29: "slide 22: provide a 3d view of the robot with only these two
        frames (laser and base_link)") -->
   <div class="cols" style="grid-template-columns:auto 1fr;align-items:stretch">
     <div>
-      <pre class="code" data-lang="bash">ros2 run tf2_ros tf2_echo base_link laser</pre>
+      <pre class="code" data-lang="bash">ros2 launch gp2_bringup gp2_sim.launch.py</pre>
+      <pre class="code" data-lang="bash" style="margin-top:6px">ros2 run tf2_ros tf2_echo base_link laser</pre>
       <pre class="code" data-lang="text" style="font-size:20px;margin:8px 0 0">At time 0.0
 - Translation: [0.020, 0.000, 0.131]
 - Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, 0.000]
@@ -1601,254 +1613,255 @@ twist:
      cap_sim.sh, 2026-12-01, the simulation alone on a private domain, the robot driven 0.66 m forward first so base_link leaves odom. -->
 <section class="plate frame s1" id="fr-tools" data-scene="coordinate-frames-22" data-name="Slide 24 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 24 of 94. Go to a slide">Slide 24 / 94</span></div>
   <h2>Draw the whole tree</h2><div class="fit"><div class="fitin">
-  <p class="goal"><code>tf2_echo</code> prints one transform; <code>rqt_tf_tree</code> draws the whole tree, here of the simulation alone, and <code>view_frames</code> writes it to a PDF. Click an arrow. <span class="try">try it</span></p>
+  <p class="goal"><code>tf2_echo</code> prints one transform; <code>rqt_tf_tree</code> draws the whole tree, here of the simulation alone, and <code>view_frames</code> writes it to a PDF. Click the tree to open it, then click an arrow. <span class="try">try it</span></p>
   <!-- the tree drawn from figures/data/frames_sim.gv by figures/svg/make_tf_tree_svg.py (no screenshot, no GUI window): rerun it, do not edit -->
   <div class="rqtbox"><!-- tf-tree-svg start -->
 <svg id="ft-rqt" class="rqtsvg" role="img" aria-label="The frame tree of the simulation, as rqt_tf_tree draws it: odom at the top, base_link under it, then logical_camera_link and body_link, and body_link's children, the wheels, range sensors, IMU, cover and camera mount, with the camera and lidar frames below them. Each arrow carries five lines: broadcaster, average rate, buffer length, most recent transform and oldest transform. A box at the top gives the time the tree was recorded."
- viewBox="0.00 0.00 1210.47 285.48" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(0.72 284.76)">
+ viewBox="0.00 0.00 1484.38 301.73" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(0.72 301.01)">
 <g id="node1" class="node">
-<ellipse fill="none" stroke="currentColor" cx="111.7" cy="-155.02" rx="44.6" ry="12.04"/>
-<text text-anchor="middle" x="111.7" y="-151.32" font-size="14.00">base_link</text>
+<ellipse fill="none" stroke="currentColor" cx="778.42" cy="-242.23" rx="44.6" ry="12.04"/>
+<text text-anchor="middle" x="778.42" y="-238.53" font-size="14.00">base_link</text>
 </g>
 <g id="node2" class="node">
-<ellipse fill="none" stroke="currentColor" cx="258.76" cy="-168.02" rx="90.52" ry="12.04"/>
-<text text-anchor="middle" x="258.76" y="-164.32" font-size="14.00">logical_camera_link</text>
+<ellipse fill="none" stroke="currentColor" cx="708.42" cy="-196.19" rx="90.52" ry="12.04"/>
+<text text-anchor="middle" x="708.42" y="-192.49" font-size="14.00">logical_camera_link</text>
 </g>
 <g id="edge1" class="edge" data-e="base_link logical_camera_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from base_link to logical_camera_link">
-<path class="hit" fill="none" d="M154.27,-158.75C161.68,-159.41 169.63,-160.12 177.7,-160.85"/>
-<path fill="none" stroke="currentColor" d="M154.27,-158.75C161.68,-159.41 169.63,-160.12 177.7,-160.85"/>
-<polygon fill="currentColor" stroke="currentColor" points="177.65,-162.77 183.3,-161.35 178,-158.94 177.65,-162.77"/>
+<path class="hit" fill="none" d="M762.18,-231.01C752.88,-225.16 741.07,-217.73 730.89,-211.32"/>
+<path fill="none" stroke="currentColor" d="M762.18,-231.01C752.88,-225.16 741.07,-217.73 730.89,-211.32"/>
+<polygon fill="currentColor" stroke="currentColor" points="731.72,-209.57 726.04,-208.27 729.67,-212.83 731.72,-209.57"/>
 </g>
 <g id="node4" class="node">
-<ellipse fill="none" stroke="currentColor" cx="258.76" cy="-142.02" rx="45.92" ry="12.04"/>
-<text text-anchor="middle" x="258.76" y="-138.32" font-size="14.00">body_link</text>
+<ellipse fill="none" stroke="currentColor" cx="848.42" cy="-196.19" rx="45.92" ry="12.04"/>
+<text text-anchor="middle" x="848.42" y="-192.49" font-size="14.00">body_link</text>
 </g>
 <g id="edge3" class="edge" data-e="base_link body_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from base_link to body_link">
-<path class="hit" fill="none" d="M154.27,-151.3C171.34,-149.77 191.24,-147.98 208.99,-146.39"/>
-<path fill="none" stroke="currentColor" d="M154.27,-151.3C171.34,-149.77 191.24,-147.98 208.99,-146.39"/>
-<polygon fill="currentColor" stroke="currentColor" points="209.62,-148.27 214.92,-145.86 209.28,-144.43 209.62,-148.27"/>
+<path class="hit" fill="none" d="M794.65,-231.01C804.23,-224.99 816.47,-217.28 826.86,-210.75"/>
+<path fill="none" stroke="currentColor" d="M794.65,-231.01C804.23,-224.99 816.47,-217.28 826.86,-210.75"/>
+<polygon fill="currentColor" stroke="currentColor" points="828.15,-212.21 831.78,-207.65 826.1,-208.95 828.15,-212.21"/>
 </g>
 <g id="node3" class="node">
-<ellipse fill="none" stroke="currentColor" cx="27.58" cy="-155.02" rx="27.65" ry="12.04"/>
-<text text-anchor="middle" x="27.58" y="-151.32" font-size="14.00">odom</text>
+<ellipse fill="none" stroke="currentColor" cx="778.42" cy="-288.27" rx="27.65" ry="12.04"/>
+<text text-anchor="middle" x="778.42" y="-284.57" font-size="14.00">odom</text>
 </g>
 <g id="edge2" class="edge" data-e="odom base_link" data-l="Broadcaster: default_authority|Average rate: 20.36|Buffer length: 2.996|Most recent transform: 25.292|Oldest transform: 22.296" tabindex="0" role="button" aria-label="the transform from odom to base_link">
-<path class="hit" fill="none" d="M55.47,-155.02C57.46,-155.02 59.49,-155.02 61.56,-155.02"/>
-<path fill="none" stroke="currentColor" d="M55.47,-155.02C57.46,-155.02 59.49,-155.02 61.56,-155.02"/>
-<polygon fill="currentColor" stroke="currentColor" points="61.58,-156.95 67.08,-155.02 61.58,-153.1 61.58,-156.95"/>
+<path class="hit" fill="none" d="M778.42,-276.16C778.42,-271.29 778.42,-265.48 778.42,-260.09"/>
+<path fill="none" stroke="currentColor" d="M778.42,-276.16C778.42,-271.29 778.42,-265.48 778.42,-260.09"/>
+<polygon fill="currentColor" stroke="currentColor" points="780.34,-259.99 778.42,-254.49 776.49,-259.99 780.34,-259.99"/>
 </g>
 <g id="node5" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-272.02" rx="38.37" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-268.32" font-size="14.00">fl_range</text>
+<ellipse fill="none" stroke="currentColor" cx="325.42" cy="-150.15" rx="38.37" ry="12.04"/>
+<text text-anchor="middle" x="325.42" y="-146.45" font-size="14.00">fl_range</text>
 </g>
 <g id="edge4" class="edge" data-e="body_link fl_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to fl_range">
-<path class="hit" fill="none" d="M304.09,-139.55C320.44,-141.04 337.77,-145.87 349.27,-158.02 379.43,-189.89 331.08,-224.17 361.27,-256.02 373.56,-268.99 392.43,-273.66 409.74,-274.81"/>
-<path fill="none" stroke="currentColor" d="M304.09,-139.55C320.44,-141.04 337.77,-145.87 349.27,-158.02 379.43,-189.89 331.08,-224.17 361.27,-256.02 373.56,-268.99 392.43,-273.66 409.74,-274.81"/>
-<polygon fill="currentColor" stroke="currentColor" points="409.95,-276.75 415.54,-275.08 410.13,-272.9 409.95,-276.75"/>
+<path class="hit" fill="none" d="M816.82,-187.39C810.74,-186.13 804.41,-184.97 798.42,-184.17 608.33,-158.55 556.96,-191.55 367.42,-162.17 364.25,-161.68 360.98,-161.04 357.72,-160.33"/>
+<path fill="none" stroke="currentColor" d="M816.82,-187.39C810.74,-186.13 804.41,-184.97 798.42,-184.17 608.33,-158.55 556.96,-191.55 367.42,-162.17 364.25,-161.68 360.98,-161.04 357.72,-160.33"/>
+<polygon fill="currentColor" stroke="currentColor" points="357.7,-158.35 351.91,-158.98 356.83,-162.1 357.7,-158.35"/>
 </g>
 <g id="node6" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-246.02" rx="38.78" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-242.32" font-size="14.00">fr_range</text>
+<ellipse fill="none" stroke="currentColor" cx="406.42" cy="-150.15" rx="38.78" ry="12.04"/>
+<text text-anchor="middle" x="406.42" y="-146.45" font-size="14.00">fr_range</text>
 </g>
 <g id="edge5" class="edge" data-e="body_link fr_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to fr_range">
-<path class="hit" fill="none" d="M304.29,-139.85C320.47,-141.42 337.62,-146.23 349.27,-158.02 372.07,-181.09 338.45,-206.96 361.27,-230.02 373.53,-242.41 391.83,-247.13 408.75,-248.47"/>
-<path fill="none" stroke="currentColor" d="M304.29,-139.85C320.47,-141.42 337.62,-146.23 349.27,-158.02 372.07,-181.09 338.45,-206.96 361.27,-230.02 373.53,-242.41 391.83,-247.13 408.75,-248.47"/>
-<polygon fill="currentColor" stroke="currentColor" points="408.83,-250.4 414.43,-248.8 409.05,-246.55 408.83,-250.4"/>
+<path class="hit" fill="none" d="M816.81,-187.45C810.74,-186.18 804.4,-185.01 798.42,-184.17 644.52,-162.49 602.93,-186.46 449.42,-162.17 446.02,-161.63 442.5,-160.94 439.01,-160.18"/>
+<path fill="none" stroke="currentColor" d="M816.81,-187.45C810.74,-186.18 804.4,-185.01 798.42,-184.17 644.52,-162.49 602.93,-186.46 449.42,-162.17 446.02,-161.63 442.5,-160.94 439.01,-160.18"/>
+<polygon fill="currentColor" stroke="currentColor" points="439.35,-158.28 433.55,-158.92 438.48,-162.03 439.35,-158.28"/>
 </g>
 <g id="node7" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-220.02" rx="38.78" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-216.32" font-size="14.00">rl_range</text>
+<ellipse fill="none" stroke="currentColor" cx="488.42" cy="-150.15" rx="38.78" ry="12.04"/>
+<text text-anchor="middle" x="488.42" y="-146.45" font-size="14.00">rl_range</text>
 </g>
 <g id="edge6" class="edge" data-e="body_link rl_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to rl_range">
-<path class="hit" fill="none" d="M304.67,-140.51C320.51,-142.24 337.33,-146.98 349.27,-158.02 364.78,-172.36 345.75,-189.69 361.27,-204.02 373.87,-215.66 391.86,-220.33 408.46,-221.84"/>
-<path fill="none" stroke="currentColor" d="M304.67,-140.51C320.51,-142.24 337.33,-146.98 349.27,-158.02 364.78,-172.36 345.75,-189.69 361.27,-204.02 373.87,-215.66 391.86,-220.33 408.46,-221.84"/>
-<polygon fill="currentColor" stroke="currentColor" points="408.41,-223.76 414.03,-222.24 408.68,-219.92 408.41,-223.76"/>
+<path class="hit" fill="none" d="M816.53,-187.49C810.54,-186.23 804.31,-185.05 798.42,-184.17 680.68,-166.42 648.84,-181.91 531.42,-162.17 528.03,-161.6 524.51,-160.89 521.02,-160.11"/>
+<path fill="none" stroke="currentColor" d="M816.53,-187.49C810.54,-186.23 804.31,-185.05 798.42,-184.17 680.68,-166.42 648.84,-181.91 531.42,-162.17 528.03,-161.6 524.51,-160.89 521.02,-160.11"/>
+<polygon fill="currentColor" stroke="currentColor" points="521.36,-158.22 515.57,-158.84 520.49,-161.97 521.36,-158.22"/>
 </g>
 <g id="node8" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-194.02" rx="39.7" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-190.32" font-size="14.00">rr_range</text>
+<ellipse fill="none" stroke="currentColor" cx="570.42" cy="-150.15" rx="39.7" ry="12.04"/>
+<text text-anchor="middle" x="570.42" y="-146.45" font-size="14.00">rr_range</text>
 </g>
 <g id="edge7" class="edge" data-e="body_link rr_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to rr_range">
-<path class="hit" fill="none" d="M304.95,-142.68C320.1,-144.75 336.4,-149.15 349.27,-158.02 357.8,-163.9 352.73,-172.14 361.27,-178.02 374.57,-187.18 391.51,-191.59 407.12,-193.58"/>
-<path fill="none" stroke="currentColor" d="M304.95,-142.68C320.1,-144.75 336.4,-149.15 349.27,-158.02 357.8,-163.9 352.73,-172.14 361.27,-178.02 374.57,-187.18 391.51,-191.59 407.12,-193.58"/>
-<polygon fill="currentColor" stroke="currentColor" points="407.12,-195.51 412.79,-194.21 407.54,-191.69 407.12,-195.51"/>
+<path class="hit" fill="none" d="M815.96,-187.55C810.14,-186.32 804.11,-185.13 798.42,-184.17 717.22,-170.4 695.41,-177.09 614.42,-162.17 611.06,-161.55 607.58,-160.82 604.12,-160.05"/>
+<path fill="none" stroke="currentColor" d="M815.96,-187.55C810.14,-186.32 804.11,-185.13 798.42,-184.17 717.22,-170.4 695.41,-177.09 614.42,-162.17 611.06,-161.55 607.58,-160.82 604.12,-160.05"/>
+<polygon fill="currentColor" stroke="currentColor" points="604.5,-158.16 598.71,-158.79 603.63,-161.91 604.5,-158.16"/>
 </g>
 <g id="node9" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-168.02" rx="91.43" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-164.32" font-size="14.00">camera_mount_link</text>
+<ellipse fill="none" stroke="currentColor" cx="705.42" cy="-150.15" rx="91.43" ry="12.04"/>
+<text text-anchor="middle" x="705.42" y="-146.45" font-size="14.00">camera_mount_link</text>
 </g>
 <g id="edge8" class="edge" data-e="body_link camera_mount_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to camera_mount_link">
-<path class="hit" fill="none" d="M299.95,-147.47C323.94,-150.72 355.04,-154.94 382.82,-158.71"/>
-<path fill="none" stroke="currentColor" d="M299.95,-147.47C323.94,-150.72 355.04,-154.94 382.82,-158.71"/>
-<polygon fill="currentColor" stroke="currentColor" points="382.62,-160.62 388.33,-159.46 383.14,-156.81 382.62,-160.62"/>
+<path class="hit" fill="none" d="M820.51,-186.59C798.74,-179.89 768.27,-170.5 744.14,-163.07"/>
+<path fill="none" stroke="currentColor" d="M820.51,-186.59C798.74,-179.89 768.27,-170.5 744.14,-163.07"/>
+<polygon fill="currentColor" stroke="currentColor" points="744.61,-161.2 738.79,-161.42 743.48,-164.88 744.61,-161.2"/>
 </g>
 <g id="node10" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-142.02" rx="47.25" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-138.32" font-size="14.00">cover_link</text>
+<ellipse fill="none" stroke="currentColor" cx="848.42" cy="-150.15" rx="47.25" ry="12.04"/>
+<text text-anchor="middle" x="848.42" y="-146.45" font-size="14.00">cover_link</text>
 </g>
 <g id="edge9" class="edge" data-e="body_link cover_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to cover_link">
-<path class="hit" fill="none" d="M305.2,-142.02C333.43,-142.02 369.83,-142.02 399.26,-142.02"/>
-<path fill="none" stroke="currentColor" d="M305.2,-142.02C333.43,-142.02 369.83,-142.02 399.26,-142.02"/>
-<polygon fill="currentColor" stroke="currentColor" points="399.54,-143.95 405.04,-142.02 399.54,-140.1 399.54,-143.95"/>
+<path class="hit" fill="none" d="M848.42,-184.07C848.42,-179.21 848.42,-173.39 848.42,-168.01"/>
+<path fill="none" stroke="currentColor" d="M848.42,-184.07C848.42,-179.21 848.42,-173.39 848.42,-168.01"/>
+<polygon fill="currentColor" stroke="currentColor" points="850.34,-167.91 848.42,-162.41 846.49,-167.91 850.34,-167.91"/>
 </g>
 <g id="node11" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-116.02" rx="40.11" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-112.32" font-size="14.00">imu_link</text>
+<ellipse fill="none" stroke="currentColor" cx="940.42" cy="-150.15" rx="40.11" ry="12.04"/>
+<text text-anchor="middle" x="940.42" y="-146.45" font-size="14.00">imu_link</text>
 </g>
 <g id="edge10" class="edge" data-e="body_link imu_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to imu_link">
-<path class="hit" fill="none" d="M299.95,-136.57C332.23,-132.19 377.4,-126.07 410.02,-121.64"/>
-<path fill="none" stroke="currentColor" d="M299.95,-136.57C332.23,-132.19 377.4,-126.07 410.02,-121.64"/>
-<polygon fill="currentColor" stroke="currentColor" points="410.36,-123.54 415.55,-120.89 409.84,-119.73 410.36,-123.54"/>
+<path class="hit" fill="none" d="M868.84,-185.41C882.51,-178.87 900.6,-170.21 915.18,-163.23"/>
+<path fill="none" stroke="currentColor" d="M868.84,-185.41C882.51,-178.87 900.6,-170.21 915.18,-163.23"/>
+<polygon fill="currentColor" stroke="currentColor" points="916.24,-164.85 920.37,-160.74 914.58,-161.38 916.24,-164.85"/>
 </g>
 <g id="node23" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-90.02" rx="60.21" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-86.32" font-size="14.00">fl_wheel_link</text>
+<ellipse fill="none" stroke="currentColor" cx="1044.42" cy="-150.15" rx="60.21" ry="12.04"/>
+<text text-anchor="middle" x="1044.42" y="-146.45" font-size="14.00">fl_wheel_link</text>
 </g>
 <g id="edge22" class="edge" data-e="body_link fl_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to fl_wheel_link">
-<path class="hit" fill="none" d="M284.43,-131.98C304.77,-124.01 334.51,-113.09 361.27,-106.02 373.01,-102.92 385.76,-100.25 397.89,-98.02"/>
-<path fill="none" stroke="currentColor" d="M284.43,-131.98C304.77,-124.01 334.51,-113.09 361.27,-106.02 373.01,-102.92 385.76,-100.25 397.89,-98.02"/>
-<polygon fill="currentColor" stroke="currentColor" points="398.33,-99.9 403.41,-97.03 397.65,-96.11 398.33,-99.9"/>
+<path class="hit" fill="none" d="M881.67,-187.72C914.63,-180.31 965.3,-168.92 1001.33,-160.83"/>
+<path fill="none" stroke="currentColor" d="M881.67,-187.72C914.63,-180.31 965.3,-168.92 1001.33,-160.83"/>
+<polygon fill="currentColor" stroke="currentColor" points="1002.04,-162.64 1006.99,-159.56 1001.2,-158.88 1002.04,-162.64"/>
 </g>
 <g id="node24" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-64.02" rx="60.62" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-60.32" font-size="14.00">fr_wheel_link</text>
+<ellipse fill="none" stroke="currentColor" cx="1169.42" cy="-150.15" rx="60.62" ry="12.04"/>
+<text text-anchor="middle" x="1169.42" y="-146.45" font-size="14.00">fr_wheel_link</text>
 </g>
 <g id="edge23" class="edge" data-e="body_link fr_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to fr_wheel_link">
-<path class="hit" fill="none" d="M274.32,-130.68C293.25,-116.54 327.86,-92.67 361.27,-80.02 371.4,-76.18 382.53,-73.26 393.41,-71.03"/>
-<path fill="none" stroke="currentColor" d="M274.32,-130.68C293.25,-116.54 327.86,-92.67 361.27,-80.02 371.4,-76.18 382.53,-73.26 393.41,-71.03"/>
-<polygon fill="currentColor" stroke="currentColor" points="394.04,-72.86 399.07,-69.92 393.3,-69.09 394.04,-72.86"/>
+<path class="hit" fill="none" d="M889.28,-190.42C939.87,-184.41 1028.63,-173.48 1104.42,-162.17 1109.77,-161.37 1115.36,-160.49 1120.91,-159.59"/>
+<path fill="none" stroke="currentColor" d="M889.28,-190.42C939.87,-184.41 1028.63,-173.48 1104.42,-162.17 1109.77,-161.37 1115.36,-160.49 1120.91,-159.59"/>
+<polygon fill="currentColor" stroke="currentColor" points="1121.33,-161.47 1126.45,-158.68 1120.71,-157.67 1121.33,-161.47"/>
 </g>
 <g id="node25" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-38.02" rx="60.62" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-34.32" font-size="14.00">rl_wheel_link</text>
+<ellipse fill="none" stroke="currentColor" cx="1295.42" cy="-150.15" rx="60.62" ry="12.04"/>
+<text text-anchor="middle" x="1295.42" y="-146.45" font-size="14.00">rl_wheel_link</text>
 </g>
 <g id="edge24" class="edge" data-e="body_link rl_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to rl_wheel_link">
-<path class="hit" fill="none" d="M269.59,-130.07C286.27,-110.69 322.11,-72.69 361.27,-54.02 370.48,-49.63 380.73,-46.44 390.93,-44.11"/>
-<path fill="none" stroke="currentColor" d="M269.59,-130.07C286.27,-110.69 322.11,-72.69 361.27,-54.02 370.48,-49.63 380.73,-46.44 390.93,-44.11"/>
-<polygon fill="currentColor" stroke="currentColor" points="391.61,-45.94 396.59,-42.91 390.81,-42.17 391.61,-45.94"/>
+<path class="hit" fill="none" d="M892.37,-192.56C963.56,-188.04 1108.43,-177.75 1230.42,-162.17 1235.95,-161.46 1241.74,-160.62 1247.47,-159.73"/>
+<path fill="none" stroke="currentColor" d="M892.37,-192.56C963.56,-188.04 1108.43,-177.75 1230.42,-162.17 1235.95,-161.46 1241.74,-160.62 1247.47,-159.73"/>
+<polygon fill="currentColor" stroke="currentColor" points="1248.06,-161.59 1253.19,-158.82 1247.45,-157.78 1248.06,-161.59"/>
 </g>
 <g id="node26" class="node">
-<ellipse fill="none" stroke="currentColor" cx="452.49" cy="-12.02" rx="61.54" ry="12.04"/>
-<text text-anchor="middle" x="452.49" y="-8.32" font-size="14.00">rr_wheel_link</text>
+<ellipse fill="none" stroke="currentColor" cx="1421.42" cy="-150.15" rx="61.54" ry="12.04"/>
+<text text-anchor="middle" x="1421.42" y="-146.45" font-size="14.00">rr_wheel_link</text>
 </g>
 <g id="edge25" class="edge" data-e="body_link rr_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to rr_wheel_link">
-<path class="hit" fill="none" d="M266.62,-129.98C280.87,-106.18 316.15,-53.22 361.27,-28.02 369.82,-23.24 379.48,-19.84 389.22,-17.42"/>
-<path fill="none" stroke="currentColor" d="M266.62,-129.98C280.87,-106.18 316.15,-53.22 361.27,-28.02 369.82,-23.24 379.48,-19.84 389.22,-17.42"/>
-<polygon fill="currentColor" stroke="currentColor" points="389.7,-19.29 394.63,-16.18 388.84,-15.53 389.7,-19.29"/>
+<path class="hit" fill="none" d="M893.66,-193.77C982.44,-190.64 1185.65,-181.82 1355.42,-162.17 1361.25,-161.49 1367.35,-160.65 1373.39,-159.74"/>
+<path fill="none" stroke="currentColor" d="M893.66,-193.77C982.44,-190.64 1185.65,-181.82 1355.42,-162.17 1361.25,-161.49 1367.35,-160.65 1373.39,-159.74"/>
+<polygon fill="currentColor" stroke="currentColor" points="1373.76,-161.63 1378.9,-158.89 1373.17,-157.83 1373.76,-161.63"/>
 </g>
 <g id="node13" class="node">
-<ellipse fill="none" stroke="currentColor" cx="608.74" cy="-174.02" rx="40.11" ry="12.04"/>
-<text text-anchor="middle" x="608.74" y="-170.32" font-size="14.00">oak_link</text>
+<ellipse fill="none" stroke="currentColor" cx="544.42" cy="-104.1" rx="40.11" ry="12.04"/>
+<text text-anchor="middle" x="544.42" y="-100.4" font-size="14.00">oak_link</text>
 </g>
 <g id="edge12" class="edge" data-e="camera_mount_link oak_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from camera_mount_link to oak_link">
-<path class="hit" fill="none" d="M540.08,-171.39C547.81,-171.69 555.4,-171.99 562.55,-172.26"/>
-<path fill="none" stroke="currentColor" d="M540.08,-171.39C547.81,-171.69 555.4,-171.99 562.55,-172.26"/>
-<polygon fill="currentColor" stroke="currentColor" points="562.88,-174.2 568.45,-172.49 563.03,-170.36 562.88,-174.2"/>
+<path class="hit" fill="none" d="M668.48,-139.04C641.18,-131.57 604.31,-121.49 577.87,-114.26"/>
+<path fill="none" stroke="currentColor" d="M668.48,-139.04C641.18,-131.57 604.31,-121.49 577.87,-114.26"/>
+<polygon fill="currentColor" stroke="currentColor" points="578.21,-112.35 572.4,-112.76 577.19,-116.07 578.21,-112.35"/>
 </g>
 <g id="node12" class="node">
-<ellipse fill="none" stroke="currentColor" cx="608.74" cy="-135.02" rx="53.07" ry="12.04"/>
-<text text-anchor="middle" x="608.74" y="-131.32" font-size="14.00">rplidar_link</text>
+<ellipse fill="none" stroke="currentColor" cx="928.42" cy="-104.1" rx="53.07" ry="12.04"/>
+<text text-anchor="middle" x="928.42" y="-100.4" font-size="14.00">rplidar_link</text>
 </g>
 <g id="edge11" class="edge" data-e="cover_link rplidar_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from cover_link to rplidar_link">
-<path class="hit" fill="none" d="M499.35,-139.94C515.54,-139.2 533.96,-138.37 550.95,-137.6"/>
-<path fill="none" stroke="currentColor" d="M499.35,-139.94C515.54,-139.2 533.96,-138.37 550.95,-137.6"/>
-<polygon fill="currentColor" stroke="currentColor" points="551.24,-139.51 556.65,-137.34 551.07,-135.67 551.24,-139.51"/>
+<path class="hit" fill="none" d="M866.97,-138.93C878.2,-132.75 892.63,-124.81 904.68,-118.17"/>
+<path fill="none" stroke="currentColor" d="M866.97,-138.93C878.2,-132.75 892.63,-124.81 904.68,-118.17"/>
+<polygon fill="currentColor" stroke="currentColor" points="905.8,-119.75 909.69,-115.42 903.94,-116.38 905.8,-119.75"/>
 </g>
 <g id="node22" class="node">
-<ellipse fill="none" stroke="currentColor" cx="786.91" cy="-109.02" rx="27" ry="12.04"/>
-<text text-anchor="middle" x="786.91" y="-105.32" font-size="14.00">laser</text>
+<ellipse fill="none" stroke="currentColor" cx="1009.42" cy="-58.06" rx="27" ry="12.04"/>
+<text text-anchor="middle" x="1009.42" y="-54.36" font-size="14.00">laser</text>
 </g>
 <g id="edge21" class="edge" data-e="rplidar_link laser" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from rplidar_link to laser">
-<path class="hit" fill="none" d="M652.78,-128.22C659.79,-127.13 666.98,-126.04 673.77,-125.02 701.38,-120.9 732.85,-116.42 755.41,-113.26"/>
-<path fill="none" stroke="currentColor" d="M652.78,-128.22C659.79,-127.13 666.98,-126.04 673.77,-125.02 701.38,-120.9 732.85,-116.42 755.41,-113.26"/>
-<polygon fill="currentColor" stroke="currentColor" points="755.77,-115.15 760.95,-112.49 755.24,-111.34 755.77,-115.15"/>
+<path class="hit" fill="none" d="M947.61,-92.67C959.92,-85.97 975.9,-77.29 988.52,-70.42"/>
+<path fill="none" stroke="currentColor" d="M947.61,-92.67C959.92,-85.97 975.9,-77.29 988.52,-70.42"/>
+<polygon fill="currentColor" stroke="currentColor" points="989.45,-72.11 993.36,-67.79 987.61,-68.73 989.45,-72.11"/>
 </g>
 <g id="node14" class="node">
-<ellipse fill="none" stroke="currentColor" cx="786.91" cy="-239.02" rx="71.34" ry="12.04"/>
-<text text-anchor="middle" x="786.91" y="-235.32" font-size="14.00">oak_imu_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="71.42" cy="-58.06" rx="71.34" ry="12.04"/>
+<text text-anchor="middle" x="71.42" y="-54.36" font-size="14.00">oak_imu_frame</text>
 </g>
 <g id="edge13" class="edge" data-e="oak_link oak_imu_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_imu_frame">
-<path class="hit" fill="none" d="M621.28,-185.87C633.27,-197.38 653.12,-214.35 673.77,-223.02 686.14,-228.22 699.89,-231.78 713.4,-234.21"/>
-<path fill="none" stroke="currentColor" d="M621.28,-185.87C633.27,-197.38 653.12,-214.35 673.77,-223.02 686.14,-228.22 699.89,-231.78 713.4,-234.21"/>
-<polygon fill="currentColor" stroke="currentColor" points="713.43,-236.17 719.17,-235.18 714.07,-232.37 713.43,-236.17"/>
+<path class="hit" fill="none" d="M505.64,-100.7C434.37,-96.11 277.81,-85.17 146.42,-70.08 139.98,-69.34 133.25,-68.48 126.57,-67.57"/>
+<path fill="none" stroke="currentColor" d="M505.64,-100.7C434.37,-96.11 277.81,-85.17 146.42,-70.08 139.98,-69.34 133.25,-68.48 126.57,-67.57"/>
+<polygon fill="currentColor" stroke="currentColor" points="126.69,-65.64 120.98,-66.8 126.17,-69.46 126.69,-65.64"/>
 </g>
 <g id="node15" class="node">
-<ellipse fill="none" stroke="currentColor" cx="786.91" cy="-213.02" rx="106.55" ry="12.04"/>
-<text text-anchor="middle" x="786.91" y="-209.32" font-size="14.00">oak_left_camera_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="253.42" cy="-58.06" rx="106.55" ry="12.04"/>
+<text text-anchor="middle" x="253.42" y="-54.36" font-size="14.00">oak_left_camera_frame</text>
 </g>
 <g id="edge14" class="edge" data-e="oak_link oak_left_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_left_camera_frame">
-<path class="hit" fill="none" d="M633.1,-183.71C645.08,-188.34 660.01,-193.61 673.77,-197.02 683.93,-199.54 694.71,-201.71 705.41,-203.55"/>
-<path fill="none" stroke="currentColor" d="M633.1,-183.71C645.08,-188.34 660.01,-193.61 673.77,-197.02 683.93,-199.54 694.71,-201.71 705.41,-203.55"/>
-<polygon fill="currentColor" stroke="currentColor" points="705.26,-205.48 711,-204.49 705.9,-201.68 705.26,-205.48"/>
+<path class="hit" fill="none" d="M509.89,-97.88C462.86,-90.76 377.73,-77.88 318.51,-68.91"/>
+<path fill="none" stroke="currentColor" d="M509.89,-97.88C462.86,-90.76 377.73,-77.88 318.51,-68.91"/>
+<polygon fill="currentColor" stroke="currentColor" points="318.58,-66.98 312.86,-68.06 318.01,-70.78 318.58,-66.98"/>
 </g>
 <g id="node17" class="node">
-<ellipse fill="none" stroke="currentColor" cx="786.91" cy="-187.02" rx="82.96" ry="12.04"/>
-<text text-anchor="middle" x="786.91" y="-183.32" font-size="14.00">oak_model_origin</text>
+<ellipse fill="none" stroke="currentColor" cx="447.42" cy="-58.06" rx="82.96" ry="12.04"/>
+<text text-anchor="middle" x="447.42" y="-54.36" font-size="14.00">oak_model_origin</text>
 </g>
 <g id="edge16" class="edge" data-e="oak_link oak_model_origin" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_model_origin">
-<path class="hit" fill="none" d="M647.96,-176.84C665.33,-178.12 686.56,-179.69 707.11,-181.21"/>
-<path fill="none" stroke="currentColor" d="M647.96,-176.84C665.33,-178.12 686.56,-179.69 707.11,-181.21"/>
-<polygon fill="currentColor" stroke="currentColor" points="706.97,-183.13 712.6,-181.61 707.26,-179.29 706.97,-183.13"/>
+<path class="hit" fill="none" d="M523.85,-93.76C509.86,-87.41 491.16,-78.92 475.77,-71.93"/>
+<path fill="none" stroke="currentColor" d="M523.85,-93.76C509.86,-87.41 491.16,-78.92 475.77,-71.93"/>
+<polygon fill="currentColor" stroke="currentColor" points="476.49,-70.15 470.68,-69.63 474.89,-73.65 476.49,-70.15"/>
 </g>
 <g id="node18" class="node">
-<ellipse fill="none" stroke="currentColor" cx="786.91" cy="-161.02" rx="106.55" ry="12.04"/>
-<text text-anchor="middle" x="786.91" y="-157.32" font-size="14.00">oak_rgb_camera_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="641.42" cy="-58.06" rx="106.55" ry="12.04"/>
+<text text-anchor="middle" x="641.42" y="-54.36" font-size="14.00">oak_rgb_camera_frame</text>
 </g>
 <g id="edge17" class="edge" data-e="oak_link oak_rgb_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_rgb_camera_frame">
-<path class="hit" fill="none" d="M647.96,-171.2C660.94,-170.24 676.07,-169.13 691.46,-167.99"/>
-<path fill="none" stroke="currentColor" d="M647.96,-171.2C660.94,-170.24 676.07,-169.13 691.46,-167.99"/>
-<polygon fill="currentColor" stroke="currentColor" points="691.8,-169.9 697.14,-167.57 691.52,-166.06 691.8,-169.9"/>
+<path class="hit" fill="none" d="M564.99,-93.76C578.78,-87.5 597.14,-79.17 612.41,-72.23"/>
+<path fill="none" stroke="currentColor" d="M564.99,-93.76C578.78,-87.5 597.14,-79.17 612.41,-72.23"/>
+<polygon fill="currentColor" stroke="currentColor" points="613.24,-73.97 617.46,-69.94 611.65,-70.46 613.24,-73.97"/>
 </g>
 <g id="node20" class="node">
-<ellipse fill="none" stroke="currentColor" cx="786.91" cy="-135.02" rx="113.27" ry="12.04"/>
-<text text-anchor="middle" x="786.91" y="-131.32" font-size="14.00">oak_right_camera_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="865.42" cy="-58.06" rx="113.27" ry="12.04"/>
+<text text-anchor="middle" x="865.42" y="-54.36" font-size="14.00">oak_right_camera_frame</text>
 </g>
 <g id="edge19" class="edge" data-e="oak_link oak_right_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_right_camera_frame">
-<path class="hit" fill="none" d="M633.1,-164.34C645.08,-159.7 660.01,-154.44 673.77,-151.02 683.43,-148.62 693.66,-146.55 703.85,-144.76"/>
-<path fill="none" stroke="currentColor" d="M633.1,-164.34C645.08,-159.7 660.01,-154.44 673.77,-151.02 683.43,-148.62 693.66,-146.55 703.85,-144.76"/>
-<polygon fill="currentColor" stroke="currentColor" points="704.4,-146.62 709.5,-143.8 703.75,-142.82 704.4,-146.62"/>
+<path class="hit" fill="none" d="M579.69,-98.26C631.33,-91.18 728.6,-77.83 795.17,-68.7"/>
+<path fill="none" stroke="currentColor" d="M579.69,-98.26C631.33,-91.18 728.6,-77.83 795.17,-68.7"/>
+<polygon fill="currentColor" stroke="currentColor" points="795.52,-70.6 800.71,-67.94 795,-66.78 795.52,-70.6"/>
 </g>
 <g id="node16" class="node">
-<ellipse fill="none" stroke="currentColor" cx="1060.54" cy="-213.02" rx="142.26" ry="12.04"/>
-<text text-anchor="middle" x="1060.54" y="-209.32" font-size="14.00">oak_left_camera_optical_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="253.42" cy="-12.02" rx="142.26" ry="12.04"/>
+<text text-anchor="middle" x="253.42" y="-8.32" font-size="14.00">oak_left_camera_optical_frame</text>
 </g>
 <g id="edge15" class="edge" data-e="oak_left_camera_frame oak_left_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_left_camera_frame to oak_left_camera_optical_frame">
-<path class="hit" fill="none" d="M893.7,-213.02C899.86,-213.02 906.11,-213.02 912.38,-213.02"/>
-<path fill="none" stroke="currentColor" d="M893.7,-213.02C899.86,-213.02 906.11,-213.02 912.38,-213.02"/>
-<polygon fill="currentColor" stroke="currentColor" points="912.66,-214.95 918.16,-213.02 912.66,-211.1 912.66,-214.95"/>
+<path class="hit" fill="none" d="M253.42,-45.95C253.42,-41.08 253.42,-35.27 253.42,-29.89"/>
+<path fill="none" stroke="currentColor" d="M253.42,-45.95C253.42,-41.08 253.42,-35.27 253.42,-29.89"/>
+<polygon fill="currentColor" stroke="currentColor" points="255.34,-29.78 253.42,-24.28 251.49,-29.78 255.34,-29.78"/>
 </g>
 <g id="node19" class="node">
-<ellipse fill="none" stroke="currentColor" cx="1060.54" cy="-161.02" rx="142.26" ry="12.04"/>
-<text text-anchor="middle" x="1060.54" y="-157.32" font-size="14.00">oak_rgb_camera_optical_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="605.42" cy="-12.02" rx="142.26" ry="12.04"/>
+<text text-anchor="middle" x="605.42" y="-8.32" font-size="14.00">oak_rgb_camera_optical_frame</text>
 </g>
 <g id="edge18" class="edge" data-e="oak_rgb_camera_frame oak_rgb_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_rgb_camera_frame to oak_rgb_camera_optical_frame">
-<path class="hit" fill="none" d="M893.7,-161.02C899.86,-161.02 906.11,-161.02 912.38,-161.02"/>
-<path fill="none" stroke="currentColor" d="M893.7,-161.02C899.86,-161.02 906.11,-161.02 912.38,-161.02"/>
-<polygon fill="currentColor" stroke="currentColor" points="912.66,-162.95 918.16,-161.02 912.66,-159.1 912.66,-162.95"/>
+<path class="hit" fill="none" d="M632.33,-45.95C628.1,-40.77 622.99,-34.52 618.37,-28.86"/>
+<path fill="none" stroke="currentColor" d="M632.33,-45.95C628.1,-40.77 622.99,-34.52 618.37,-28.86"/>
+<polygon fill="currentColor" stroke="currentColor" points="619.6,-27.32 614.62,-24.28 616.61,-29.76 619.6,-27.32"/>
 </g>
 <g id="node21" class="node">
-<ellipse fill="none" stroke="currentColor" cx="1060.54" cy="-135.02" rx="148.48" ry="12.04"/>
-<text text-anchor="middle" x="1060.54" y="-131.32" font-size="14.00">oak_right_camera_optical_frame</text>
+<ellipse fill="none" stroke="currentColor" cx="900.42" cy="-12.02" rx="148.48" ry="12.04"/>
+<text text-anchor="middle" x="900.42" y="-8.32" font-size="14.00">oak_right_camera_optical_frame</text>
 </g>
 <g id="edge20" class="edge" data-e="oak_right_camera_frame oak_right_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_right_camera_frame to oak_right_camera_optical_frame">
-<path class="hit" fill="none" d="M900.35,-135.02C902.25,-135.02 904.15,-135.02 906.06,-135.02"/>
-<path fill="none" stroke="currentColor" d="M900.35,-135.02C902.25,-135.02 904.15,-135.02 906.06,-135.02"/>
-<polygon fill="currentColor" stroke="currentColor" points="906.3,-136.95 911.8,-135.02 906.3,-133.1 906.3,-136.95"/>
+<path class="hit" fill="none" d="M874.25,-45.95C878.36,-40.77 883.33,-34.52 887.83,-28.86"/>
+<path fill="none" stroke="currentColor" d="M874.25,-45.95C878.36,-40.77 883.33,-34.52 887.83,-28.86"/>
+<polygon fill="currentColor" stroke="currentColor" points="889.55,-29.79 891.47,-24.28 886.54,-27.39 889.55,-29.79"/>
 </g>
 </g>
 </svg>
 <p class="rqtrec">Recorded at time: 1795584025.31282 s</p>
 <!-- tf-tree-svg end --></div>
-  <div class="cols" style="grid-template-columns:1fr 1.25fr;margin-top:6px;align-items:start">
-    <div><pre class="code" data-lang="bash">ros2 run rqt_tf_tree rqt_tf_tree</pre><pre class="code" data-lang="bash" style="margin-top:6px">ros2 run tf2_tools view_frames</pre></div>
+  <div class="cols" style="grid-template-columns:max-content minmax(0,1fr);margin-top:6px;align-items:start">
+    <div><pre class="code" data-lang="bash">ros2 launch gp2_bringup gp2_sim.launch.py</pre><pre class="code" data-lang="bash" style="margin-top:6px">ros2 run rqt_tf_tree rqt_tf_tree</pre><pre class="code" data-lang="bash" style="margin-top:6px">ros2 run tf2_tools view_frames</pre></div>
     <div class="box numbox" id="vf-say" style="margin:0"></div>
   </div>
 </div></div></section>
 
 <section class="plate frame s1" id="fr-rviz" data-scene="coordinate-frames-23" data-name="Slide 25 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>The Frame Tree</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 25 of 94. Go to a slide">Slide 25 / 94</span></div>
   <h2>See the frames in RViz</h2><div class="fit"><div class="fitin">
-  <p class="goal">RViz draws the frames in 3D, on the running simulation. <span class="try">try it</span></p>
+  <p class="goal">RViz draws the frames in 3D, on the running simulation. Start the simulation with RViz: <span class="try">try it</span></p>
+  <pre class="code" data-lang="bash" style="margin-bottom:4px">ros2 launch gp2_bringup gp2_sim.launch.py rviz:=true</pre>
   <div class="cols" style="grid-template-columns:.85fr 1.3fr">
     <ol class="csteps" id="rv-list">
       <li><b>The whole robot.</b> Every frame: too many names.</li>
@@ -1859,7 +1872,7 @@ twist:
       <img class="rvz" data-n="0" src="L13_interactive_assets/rviz_sim_all_crop.png" alt="RViz view of the ROSbot's model, close up, with the axes and names of all its frames drawn on top of one another: the camera frames pile up in an unreadable cluster at the top.">
       <img class="rvz" data-n="1" src="L13_interactive_assets/rviz_sim_selected_crop.png" alt="RViz view of a floor grid: odom on the floor at the left, and the robot about two thirds of a meter ahead of it, with base_link under it, fl_wheel_link and laser on it, and logical_camera_link above its front. Thin yellow lines join each frame to its parent.">
       <img class="rvz" data-n="2" src="L13_interactive_assets/rviz_sim_fixed_map_crop.png" alt="RViz's Displays panel: the fixed frame is map, and Global Status and RobotModel are marked in red."></div>
-      <div class="box" id="rv-say" style="margin-top:8px;min-height:108px"></div></div>
+      <div class="box" id="rv-say" style="margin-top: 6px; min-height: 64px;"></div></div>
   </div>
 </div></div></section>
 
@@ -1927,7 +1940,8 @@ ros2 topic hz /tf_static</pre></div>
   <div class="echo4" style="grid-template-columns:repeat(3,1fr)">
     <!-- user, 2026-11-29: "is not accurate. If I spawn the robot somewhere else, does that become odom?" Yes: the course ekf (rosbot_localization config.yaml) sets no initial_state and fuses the wheel odometry pose, which starts at zero; the estimate starts at the robot's own
          start (measured: with the robot at its start, tf2_echo gave the dock at (2.003, -1.997) in base_link and (2, -2) in odom); drift: REP 105 -->
-    <div class="tf3c"><b>odom</b><p>Its origin is the robot's pose when odometry started. Spawn the robot elsewhere, and <code class="fr">odom</code> starts there.</p></div>
+    <!-- who keeps odom (user, 2026-12-01: "Who maintains /odom"): rosbot_localization config.yaml, ekf: world_frame odom, publish_tf true -->
+    <div class="tf3c"><b>Who keeps odom</b><p>Only <code class="nd">ekf</code> sends <code class="fr">odom</code> to <code class="fr">base_link</code>. <code class="fr">odom</code> starts where the robot stood when <code class="nd">ekf</code> started, wherever it spawned.</p></div>
     <div class="tf3c"><b>One estimate</b><p>20 times a second, <code class="nd">ekf</code> fuses the wheels and the IMU into the pose of <code class="fr">base_link</code> in <code class="fr">odom</code>.</p></div>
     <div class="tf3c"><b>Sent twice</b><p>On <code class="tp">/odometry/filtered</code> for nodes, and on <code class="tp">/tf</code> for tf2.</p></div>
   </div>
@@ -5601,19 +5615,45 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
 
 
 
-/* --- fr-tools: a click on an arrow of the drawn tree shows its five lines, what rqt_tf_tree and view_frames print for it
-   (figures/data/frames_sim.gv); odom to base_link is picked first --- */
+/* --- fr-tools: the drawn tree, top to bottom and small on the slide; a click on it (or on an arrow) opens it large in #ftpop, where a
+   click on an arrow shows its five lines, what rqt_tf_tree and view_frames print for it (figures/data/frames_sim.gv); odom to base_link
+   is picked first. The slide's box below repeats the pick. --- */
 (function(){
   var say = document.getElementById("vf-say"), tree = document.getElementById("ft-rqt"); if (!say || !tree) return;
+  var home = tree.parentNode, rec = home.querySelector(".rqtrec");
   var E = [].slice.call(tree.querySelectorAll("g.edge")), first = E.filter(function(g){ return g.getAttribute("data-e") === "odom base_link"; })[0];
+  var pop = document.createElement("div"); pop.id = "ftpop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "The frame tree, large");
+  pop.innerHTML = "<div class='ft-card'><div class='ft-head'><h3>The frame tree of the simulation</h3><button type='button' class='ft-x'>Close</button></div>" +
+    "<div class='ft-hold'></div><div class='ft-foot'><div class='ft-say' aria-live='polite'></div><p class='ft-rec'></p></div></div>";
+  document.body.appendChild(pop);
+  var hold = pop.querySelector(".ft-hold"), psay = pop.querySelector(".ft-say"), xb = pop.querySelector(".ft-x"), back = null;
+  pop.querySelector(".ft-rec").textContent = rec ? rec.textContent : "";
   function c(n){ return "<code class='fr'>" + n + "</code>"; }
   function pick(g){ E.forEach(function(x){ x.classList.toggle("lit", x === g); });
     var f = g.getAttribute("data-e").split(" "), L = g.getAttribute("data-l").split("|"), st = /Average rate: 10000/.test(L[1]);
-    say.innerHTML = "<b>" + c(f[0]) + " to " + c(f[1]) + "</b>: " + (st ? "static" : "dynamic") +
-      "<div class='rqtl'>" + L.map(function(l, i){ var k = l.split(": "); return "<span" + (i === 0 ? " class='w'" : "") + ">" + k[0] + ": <span class='vv'>" + k.slice(1).join(": ") + "</span></span>"; }).join("") + "</div>"; }
-  E.forEach(function(g){ g.addEventListener("click", function(e){ e.stopPropagation(); pick(g); });
-    g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); pick(g); } }); });
-  onReset(tree, function(){ pick(first); }); pick(first);
+    var head = "<b>" + c(f[0]) + " to " + c(f[1]) + "</b>: " + (st ? "static" : "dynamic");
+    function rows(w){ return "<div class='rqtl'>" + L.map(function(l, i){ var k = l.split(": "); return "<span" + (i === 0 && w ? " class='w'" : "") + ">" + k[0] + ": <span class='vv'>" + k.slice(1).join(": ") + "</span></span>"; }).join("") + "</div>"; }
+    say.innerHTML = head + rows(true); psay.innerHTML = head + rows(false); }
+  function isOpen(){ return pop.classList.contains("on"); }
+  function open(){ if (isOpen()) return; back = document.activeElement; home.style.height = home.offsetHeight + "px"; hold.appendChild(tree); pop.classList.add("on"); xb.focus(); }   /* the box keeps its height while the tree is out */
+  function close(){ if (!isOpen()) return; home.insertBefore(tree, rec); home.style.height = ""; pop.classList.remove("on"); if (back && back.focus) back.focus(); }
+  home.setAttribute("role", "button"); home.tabIndex = 0; home.setAttribute("aria-label", "Open the frame tree in a large view");
+  home.addEventListener("click", function(e){ e.stopPropagation(); open(); });
+  home.addEventListener("keydown", function(e){ if (e.target === home && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); e.stopPropagation(); open(); } });
+  E.forEach(function(g){ g.addEventListener("click", function(e){ e.stopPropagation(); pick(g); open(); });
+    g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); pick(g); open(); } }); });
+  xb.addEventListener("click", function(e){ e.stopPropagation(); close(); });
+  /* the backdrop closes it only when the press began on it too (a text selection that ends there does not) */
+  var downOn = null; pop.addEventListener("mousedown", function(e){ downOn = e.target; });
+  pop.addEventListener("click", function(e){ e.stopPropagation(); if (e.target === pop && downOn === pop) close(); downOn = null; });
+  /* while it is open, the deck's keys wait: Esc closes it; Tab stays among its arrows and its button; Enter and Space reach only them */
+  window.addEventListener("keydown", function(e){ if (!isOpen()) return;
+    if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "Tab"){ var f = [xb].concat(E), i = f.indexOf(document.activeElement);
+      e.preventDefault(); e.stopPropagation(); f[(i < 0 ? 0 : i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); return; }
+    if ((e.key === "Enter" || e.key === " ") && pop.contains(e.target)) return;
+    e.preventDefault(); e.stopPropagation(); }, true);
+  onReset(home, function(){ close(); pick(first); }); pick(first);
 })();
 
 /* --- fr-rviz: the three captures share one grid cell; the picked one shows --- */

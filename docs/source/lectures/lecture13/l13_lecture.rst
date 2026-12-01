@@ -634,7 +634,11 @@ Each maker describes only its own part, so moving the mount or swapping the came
 Print One Transform with tf2_echo
 """""""""""""""""""""""""""""""""
 
-In a terminal, ask tf2 for the transform of ``laser`` in ``base_link``:
+Start the simulation. In a second terminal, ask tf2 for the transform of ``laser`` in ``base_link``:
+
+.. code-block:: bash
+
+   ros2 launch gp2_bringup gp2_sim.launch.py
 
 .. code-block:: bash
 
@@ -658,7 +662,11 @@ In a terminal, ask tf2 for the transform of ``laser`` in ``base_link``:
 Draw the Whole Tree
 """""""""""""""""""
 
-``tf2_echo`` prints one transform. ``rqt_tf_tree`` draws the whole tree, here of the simulation alone, and ``view_frames`` writes it to a PDF:
+``tf2_echo`` prints one transform. ``rqt_tf_tree`` draws the whole tree, here of the simulation alone, and ``view_frames`` writes it to a PDF. Start the simulation, then either tool in a second terminal:
+
+.. code-block:: bash
+
+   ros2 launch gp2_bringup gp2_sim.launch.py
 
 .. code-block:: bash
 
@@ -695,7 +703,7 @@ Draw the Whole Tree
      - 0.0
      - static
 
-In the interactive slides, the tree is drawn as ``rqt_tf_tree`` draws it, and you click an arrow to see its five lines.
+In the interactive slides, the tree is drawn top to bottom, as ``rqt_tf_tree`` draws it. A click opens it large, and a click on an arrow shows its five lines.
 
 ``rqt_tf_tree`` draws the live tree in a window. Its Refresh button, the second in the toolbar, draws the tree again whenever you like. ``view_frames`` cannot: it writes one PDF and stops. ``rqt_tf_tree`` writes no file.
 
@@ -710,7 +718,13 @@ In the interactive slides, the tree is drawn as ``rqt_tf_tree`` draws it, and yo
 See the Frames in RViz
 """"""""""""""""""""""
 
-RViz draws the frames in 3D, on the running simulation. Three captures show it.
+RViz draws the frames in 3D, on the running simulation. The launch argument ``rviz:=true`` starts RViz with the simulation (its default is ``false``):
+
+.. code-block:: bash
+
+   ros2 launch gp2_bringup gp2_sim.launch.py rviz:=true
+
+Three captures show it.
 
 .. figure:: /_static/images/l13/rviz_sim_all_crop.png
    :width: 70%
@@ -820,7 +834,7 @@ The odom Frame and /odometry/filtered
 
    The ``ekf`` node sends one estimate twice.
 
-- **odom.** Its origin is the robot's pose when odometry started. Spawn the robot elsewhere, and ``odom`` starts there. ``odom`` is the ``world_frame`` of ``ekf``. Right after the start (4.3 s), its message reads (0, 0).
+- **Who keeps odom.** ``ekf`` is the only node that sends the transform from ``odom`` to ``base_link``: its configuration (``config.yaml`` of ``rosbot_localization``) names ``odom`` as its ``world_frame`` and sets ``publish_tf`` to true. No node sends a pose for ``odom`` itself: it is the root of the tree. ``odom`` starts where the robot stood when ``ekf`` started, wherever the robot spawned. Right after the start (4.3 s), its message reads (0, 0).
 - **One estimate.** ``ekf`` fuses the wheels' odometry and the IMU, 20 times a second, into one estimate: where ``base_link`` is in ``odom``.
 - **Sent twice.** ``ekf`` sends that estimate twice: as a message on ``/odometry/filtered``, for nodes, with its velocity and uncertainty, and, because ``publish_tf`` is true, as the transform on ``/tf``, so tf2 can use it.
 
