@@ -85,7 +85,7 @@ Every position and orientation is measured in a **coordinate frame**. Converting
 The Frame Names of REP 105
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-REP 105 [2]_ names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, ``world``, which REP 105 does not name.
+REP 105 [2]_ names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, ``world``, which is not included in REP 105.
 
 .. list-table::
    :header-rows: 1

@@ -732,6 +732,9 @@ pre.code[data-lang="bash"] .cl.hl{background:#4A1B45;box-shadow:inset 5px 0 0 #E
 pre.code[data-lang="bash"] .no{color:#9CABBB}
 pre.code[data-lang="bash"] .k{color:#C08BDB} pre.code[data-lang="bash"] .s{color:#62C48F} pre.code[data-lang="bash"] .c{color:#9CABBB}
 pre.code[data-lang="bash"] .n,pre.code[data-lang="bash"] .op{color:#E0A84A} pre.code[data-lang="bash"] .ty{color:#7EE787}   /* name:= arguments, green: the blue was hard to see on the dark box (user, 2026-11-29) */ pre.code[data-lang="bash"] .pp{color:#A8C0DA}
+/* in the dark theme too: the general dark rule (:root[data-theme="dark"] pre.code .ty, blue) is more specific and won, so name:= was blue
+   on the black box (user, 2026-11-30, slide 14: "rviz:=" is blue on black background, hard to see: Use yellow in darkmode") */
+:root[data-theme="dark"] pre.code[data-lang="bash"] .ty{color:#FFD43B}
 pre.code[data-lang="bash"] code,pre.code[data-lang="bash"] .cmdtext{color:inherit}
 .codewrap:has(> pre.code[data-lang="bash"]) .copybtn{background:#2A3541;color:#C9D1D9;border-color:#3A4757}
 .codewrap:has(> pre.code[data-lang="bash"]) .copybtn:hover,.codewrap:has(> pre.code[data-lang="bash"]) .copybtn:focus-visible{color:#fff;border-color:#43BACB}
@@ -1159,7 +1162,7 @@ source install/setup.bash</pre></div>
   <!-- rebuilt (user, 2026-11-28: "The hovering does not work. Also this slide should be greatly improved. You don't talk about map, world, etc.
        I think we should have a table and click on multiple cells to show us the chain"). Quotes from REP 105's source (rep-0105.rst): the frame
        sections and "Frame Authorities"; world from SDFormat, whose fixed frame is named world. -->
-  <p class="goal">REP 105 <span class="cite" data-key="rep105">[2]</span> names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, <code class="fr">world</code>, which REP 105 does not name. <span class="try">try it</span></p>
+  <p class="goal">REP 105 <span class="cite" data-key="rep105">[2]</span> names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, <code class="fr">world</code>, which is not included in REP 105. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1.55fr 1fr">
     <div>
       <table class="t reptab" id="rp-tab">
@@ -4324,12 +4327,21 @@ function dragOn(sv, el, tv, move){ el.style.cursor = "grab"; el.style.touchActio
   el.addEventListener("pointermove", function(e){ if (!el._drag) return; e.stopPropagation(); var m = tv().toM(e); move(m[0], m[1]); });
   ["pointerup", "pointercancel"].forEach(function(n){ el.addEventListener(n, function(e){ el._drag = false; e.stopPropagation(); }); });
   ["mousedown", "click", "touchstart"].forEach(function(n){ el.addEventListener(n, function(e){ e.stopPropagation(); }, {passive:true}); }); }
+/* a browser keeps about 16 WebGL contexts and drops the oldest past that (user, 2026-11-30, L13 slide 11: "the 3D view does not
+   load"; the deck had 17 views, and Chromium logged "Too many active WebGL contexts. Oldest context will be lost"). So a view makes
+   its renderer when its slide first shows, and at most FV_MAX views hold one: the one shown longest ago gives its context back
+   and makes a new renderer the next time its slide shows. The scene, camera and controls stay, so the view looks the same. */
+var FV_MAX = 8, FV_LIVE = [];
 /* a 3D view of the ROSbot (its own model, true size) with the axes of chosen frames: {el, set(names), pose(T), touch()} */
 function framesView(box, opt){
   opt = opt || {};
   if (!box || !window.THREE || !THREE.OrbitControls){ if (box) box.textContent = "This browser cannot draw 3D (WebGL)."; return null; }
-  var r; try { r = new THREE.WebGLRenderer({antialias:true}); } catch (e) { box.textContent = "This browser cannot draw 3D (WebGL)."; return null; }
-  box.appendChild(r.domElement);
+  var r = null, me = {release:function(){ if (!r) return; r.dispose(); r.forceContextLoss(); r.domElement.remove(); r = null; }};
+  function acquire(){ var i = FV_LIVE.indexOf(me); if (i >= 0) FV_LIVE.splice(i, 1); FV_LIVE.push(me); if (r) return true;
+    try { r = new THREE.WebGLRenderer({antialias:true}); } catch (e) { box.textContent = "This browser cannot draw 3D (WebGL)."; return false; }
+    box.insertBefore(r.domElement, box.firstChild);
+    while (FV_LIVE.length > FV_MAX) FV_LIVE.shift().release();
+    size(); return true; }
   var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1.5, opt.near || 0.02, opt.far || 40); cam.up.set(0, 0, 1);
   var home = opt.cam || [0.62, -0.74, 0.52], aim = opt.aim || [0, 0, 0.1]; cam.position.set(home[0], home[1], home[2]);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 0.95)); var sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(-3, -4, 6); scene.add(sun);
@@ -4361,16 +4373,18 @@ function framesView(box, opt){
       sh.position.y = len*0.4; hd.position.y = len*0.89; grp.add(sh); grp.add(hd);
       if (i === 0) grp.rotation.z = -Math.PI/2; if (i === 2) grp.rotation.x = Math.PI/2; g.add(grp); return [k, mat]; }); return g; }
   function add(name, len){ if (marks[name]) return; var g = axesOf(len || opt.len || 0.09); host.add(g); var s = document.createElement("span"); s.className = "fv-name"; if (opt.labelHTML) s.innerHTML = opt.labelHTML(name); else s.textContent = name; box.appendChild(s); marks[name] = {g:g, s:s, on:false}; }
-  var controls = new THREE.OrbitControls(cam, r.domElement); controls.target.set(aim[0], aim[1], aim[2]); controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = opt.minDist || 0.05; controls.maxDistance = opt.maxDist || 6;
+  var controls = new THREE.OrbitControls(cam, box);   /* on the box: its canvas comes and goes (FV_MAX) */ controls.target.set(aim[0], aim[1], aim[2]); controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = opt.minDist || 0.05; controls.maxDistance = opt.maxDist || 6;
   /* pan, tilt and zoom (user, 2026-11-28: "improve the pan tilt, zoom in (let us zoom in even more). Add a note about using shift"):
      closer zoom (5 cm), a faster wheel, a gentler turn, panning parallel to the screen (shift-drag or right-drag), and a tilt that
      stops just above the floor so the view never flips under it */
   controls.zoomSpeed = 1.6; controls.rotateSpeed = 0.8; controls.panSpeed = 1.0; controls.screenSpacePanning = true; controls.maxPolarAngle = Math.PI / 2 - 0.03;
-  ["wheel", "pointerdown", "mousedown", "touchstart", "click", "contextmenu"].forEach(function(ev){ r.domElement.addEventListener(ev, function(e){ e.stopPropagation(); if (ev === "contextmenu") e.preventDefault(); }, {passive:false}); });
+  /* the view's own drags, wheel and clicks stay in it (the deck would pan or change slide): stopped on the box, after the controls' own
+     listeners there, so the controls still get them */
+  ["wheel", "pointerdown", "mousedown", "touchstart", "click", "contextmenu"].forEach(function(ev){ box.addEventListener(ev, function(e){ e.stopPropagation(); if (ev === "contextmenu") e.preventDefault(); }, {passive:false}); });
   var dirty = true, running = false, extra = [], tw = null;
   function ratio(){ var b = box.getBoundingClientRect(); return Math.min(4, (window.devicePixelRatio || 1) * ((b.width / box.clientWidth) || 1)); }
-  function size(){ r.setPixelRatio(ratio()); r.setSize(box.clientWidth, box.clientHeight, false); cam.aspect = box.clientWidth / box.clientHeight; cam.updateProjectionMatrix(); dirty = true; }
-  function draw(){ var d = isDark(); r.setClearColor(d ? 0x242e39 : 0xffffff);
+  function size(){ if (r){ r.setPixelRatio(ratio()); r.setSize(box.clientWidth, box.clientHeight, false); } cam.aspect = box.clientWidth / box.clientHeight; cam.updateProjectionMatrix(); dirty = true; }
+  function draw(){ if (!r) return; var d = isDark(); r.setClearColor(d ? 0x242e39 : 0xffffff);
     parts.forEach(function(m){ var c = m.userData.c, k = d ? 0.6 : 0.25; if (opt.tint){ m.material.color.set(opt.tint(c, d)); return; } m.material.color.setRGB(c[0]+(0.79-c[0])*k, c[1]+(0.83-c[1])*k, c[2]+(0.87-c[2])*k); });
     for (var n in marks) marks[n].g.arr.forEach(function(a){ a[1].color.set(AXC[a[0]][d ? 1 : 0]); });
     wires.forEach(function(m){ m.color.set(d ? "#C9D4DF" : "#34506E"); });
@@ -4402,9 +4416,9 @@ function framesView(box, opt){
     lead.innerHTML = lines.join(""); }
   controls.addEventListener("change", function(){ dirty = true; });
   function loop(){ var fr = box.closest(".plate"); if (!fr || !fr.classList.contains("active")){ running = false; return; }
-    if (Math.abs(ratio() - r.getPixelRatio()) > 0.02) size();
+    if (r && Math.abs(ratio() - r.getPixelRatio()) > 0.02) size();
     controls.update(); if (dirty){ dirty = false; draw(); } requestAnimationFrame(loop); }
-  onShow(box, function(){ build(); size(); controls.update(); draw(); if (!running){ running = true; requestAnimationFrame(loop); } });   /* the controls aim the camera before the first picture */
+  onShow(box, function(){ if (!acquire()) return; build(); size(); controls.update(); draw(); if (!running){ running = true; requestAnimationFrame(loop); } });   /* the controls aim the camera before the first picture */
   new MutationObserver(function(){ draw(); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
   window.addEventListener("resize", function(){ size(); draw(); });
   /* the box can change size after the slide first shows (the deck fits its content then): resize the canvas and the camera's aspect
@@ -5469,7 +5483,7 @@ function pointScene(box, cam, aim){
   var L = inOdom("laser"), R = L13T.base_link, o = TF.apply(L, L13P), C = {}; ["body_link", "cover_link", "rplidar_link"].forEach(function(f){ C[f] = inOdom(f); });
   S.set(o, o);   /* no dashed line: the arrows join the frames */
   [["odom", 0.3], ["base_link", 0.1], ["body_link", 0.05], ["cover_link", 0.05], ["rplidar_link", 0.05], ["laser", 0.05]].forEach(function(f){ S.V.add(f[0], f[1]); });   /* every label exists from the start, so a reset leaves none behind */
-  var arrows = arrowSet(S.V, box, {r:0.005, head:0.05});
+  var arrows = arrowSet(S.V, box, {r:0.0025, head:0.035});   /* thin dashes (user, 2026-11-30, slide 66: "make the dashed arrows thinner") */
   var A1 = {a:L.t, b:o, tag:"1"}, A2 = {a:R.t, b:L.t, tag:"2"}, A3 = {a:[0, 0, 0], b:R.t, tag:"3"}, Q2 = {a:R.t, b:o, tag:"?", want:true}, Q3 = {a:[0, 0, 0], b:o, tag:"?", want:true};
   var HOPS = [{a:R.t, b:C.body_link.t, tag:"2a"}, {a:C.body_link.t, b:C.cover_link.t, tag:"2b"}, {a:C.cover_link.t, b:C.rplidar_link.t, tag:"2c"}, {a:C.rplidar_link.t, b:L.t, tag:"2d"}];
   /* the close view of step 2: the robot from its right side, so the four links stand in a column and the arrows to the point run across */
