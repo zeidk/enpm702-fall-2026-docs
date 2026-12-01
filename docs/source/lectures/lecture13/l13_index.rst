@@ -11,7 +11,7 @@ The lecture then writes code for the tree. A **static broadcaster** sends the fr
 
 The frames of the ROSbot (``odom``, ``base_link`` and the sensor frames) are the ones of :doc:`ROSbot Simulation </setup/rosbot_simulation>`. :doc:`Mobile Robot Messages </reading_material/robot_messages/rmsg_index>` explains the quaternion and the yaw of a robot on a floor.
 
-Before the lecture, do the three steps of the Before Class part of the :doc:`l13_lecture`: update your copy of the course repository, start the simulation once, and build the package ``l13_rosbot``.
+Before the lecture, do the two steps of the Before Class part of the :doc:`l13_lecture`: update your copy of the course repository, and build the package ``l13_rosbot``.
 
 .. admonition:: Learning Objectives
    :class: learning-objectives
