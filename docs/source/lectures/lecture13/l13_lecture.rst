@@ -76,6 +76,25 @@ Every position and orientation is measured in a **coordinate frame**. Converting
 
    - **ROS convention** (REP 103 [1]_). Frames are right-handed (:math:`\hat{x}_A \times \hat{y}_A = \hat{z}_A`), with distances in meters. A body frame has :math:`x` forward, :math:`y` left and :math:`z` up.
 
+.. grid:: 2
+   :gutter: 3
+
+   .. grid-item::
+
+      .. figure:: /_static/images/l13/hand_axes.png
+         :width: 75%
+         :alt: Line drawing of a right hand, palm toward the viewer: the thumb points up, the index finger points to the upper left, and the middle finger points down to the left, toward the viewer, while the ring and little fingers are curled. Three arrows start where the index finger meets the thumb: a red arrow x along the index finger, a green arrow y along the middle finger, and a blue arrow z along the thumb.
+
+         The axes of a right-handed frame: :math:`x` along the index finger, :math:`y` along the middle finger, :math:`z` along the thumb.
+
+   .. grid-item::
+
+      .. figure:: /_static/images/l13/hand_rotation.png
+         :width: 50%
+         :alt: Line drawing of a right hand in a thumbs-up fist, its palm toward the viewer. The hand grips a blue vertical arrow, z: it passes through the fist, hidden by the curled fingers except in the curl of the index finger and in the gap under the little finger, and shows below the fist and above it, between the index finger and the thumb, which points along it. Below the fist, an orange ring arrow circles the axis, its arrowhead in front, turning counterclockwise when seen from above: the way the fingers curl.
+
+         A positive rotation: the thumb along the axis, here :math:`z`, and the curled fingers show the turn, counterclockwise seen from above.
+
 .. figure:: /_static/images/l13/frame_notation_3d.png
    :width: 60%
    :alt: A 3D view on a grid of one-meter squares. Frame A has its origin O_A on the floor, with a red arrow x-hat A, a green arrow y-hat A and a blue arrow z-hat A, each one meter long. An orange point P floats above the floor. Dashed lines lead from O_A to P: 3 x-hat A along the red axis, then 2 y-hat A, then 2 z-hat A up, each labeled.
@@ -128,9 +147,63 @@ Who broadcasts each link (REP 105, "Frame Authorities"):
 
 ``world`` is the fixed frame of a Gazebo world and of a fixed robot arm. It is not on REP 105's chain, so the slide's table sets it apart below a dashed line.
 
+.. dropdown:: The ``world`` frame
+
+   **What it is.** The frame of the room, or of a simulated world. It never moves.
+
+   **Where it comes from.** Gazebo's URDF tutorial (`Using a URDF in Gazebo <https://classic.gazebosim.org/tutorials?tut=ros_urdf>`_, section "Rigidly Fixing A Model to the World"):
+
+      "If you would like your URDF model to be permanently attached to the world frame (the ground plane), you must create a "world" link and a joint that fixes it to the base of your model."
+
+   The tutorial's URDF lines:
+
+   .. code-block:: xml
+
+      <link name="world"/>
+      <joint name="fixed" type="fixed">
+        <parent link="world"/>
+        <child link="link1"/>
+      </joint>
+
+   **Who uses it.**
+
+   - A fixed arm: its root is ``world``, as in the gripper example below.
+   - A mobile robot: "you do not need this link or joint". Its root is ``odom`` or ``map``.
+
 A robot keeps only the frames it needs. With one map, it has no ``earth``: "If the application only needs one map the ``earth`` coordinate frame is not expected to be present". With no localization, it has no ``map``. The course simulation has neither, so its root is ``odom``.
 
-In the interactive slides, you click two frames in the table and the chain between them lights up. The slide says how many links it has and whether the course simulation publishes them: it has no ``map`` and no ``earth``, so a lookup through them fails there.
+.. dropdown:: When a robot needs ``earth``
+
+   **Why it exists.** REP 105 adds ``earth`` "to allow the interaction of multiple robots in different map frames".
+
+   **An example, chosen for these notes.** Two delivery robots work in two buildings. Each building has its own map.
+
+   - Each robot knows its pose in its own map.
+   - The two maps have different origins.
+   - To say where robot 2 is as seen from robot 1, both maps need a common parent: ``earth``.
+
+   REP 105's tree for two robots:
+
+   .. code-block:: text
+
+      earth
+      ├── map_1 → odom_1 → base_link1
+      └── map_2 → odom_2 → base_link2
+
+   **With one map**, every pose is already in that map, so no frame above it is needed.
+
+.. dropdown:: When a robot needs ``map``
+
+   **Who publishes it.** A localization node publishes ``map`` to ``odom``. REP 105: "a localization component constantly re-computes the robot pose in the ``map`` frame based on sensor observations".
+
+   **Without localization**, nothing publishes ``map``, so the tree starts at ``odom``. That works for short trips, but in ``odom`` the pose "can drift over time, without any bounds" (REP 105).
+
+   **An example, chosen for these notes.** After an hour of work, a robot drives back to its charging dock.
+
+   - In ``odom``: the wheels slip, so the pose is off by the drift. Driving to the dock's ``odom`` coordinates misses the dock.
+   - In ``map``: localization corrects the pose each time the robot sees the walls, so the dock stays where the map puts it.
+
+In the interactive slides, hovering over ``world`` or over either sentence about ``earth`` and ``map`` opens the cards above. You click two frames in the table and the chain between them lights up. The slide says how many links it has and whether the course simulation publishes them: it has no ``map`` and no ``earth``, so a lookup through them fails there.
 
 In the interactive slides, a card opens when you hover over a frame of the chain. The cards quote REP 105's source (``rep-0105.rst``, status Active, created 27 October 2010). Here is what each says:
 

@@ -1128,6 +1128,20 @@ source install/setup.bash</pre></div>
 #tn-3d .fv-tag{display:none !important}
 .tn-sl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px} .tn-sl .row{margin:4px 0;flex-wrap:nowrap} .tn-sl .row .lbl{min-width:4.4em;white-space:nowrap} .tn-sl .rng{flex:1 1 0;min-width:0} .tn-sl .rng input[type=range]{width:100%}
 #tn-num{line-height:1.35} #tn-num .tn-m{margin:4px 0}   /* slide 18's numbers: the matrix on its own line, the quaternion on two */
+/* slide 5's three cards, formatted (user, 2026-12-01: "properly format the text in these popups. They are just blocks of text right now"):
+   a labeled part (.rc-h), the source quoted on a tinted panel (.rc-q, its source under it), bullets, REP 105's two-robot tree as a tree
+   (.rc-tree), and the tutorial's URDF lines (.rc-code) */
+#bibpop .rc-h{font-size:.72em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--follow);margin:12px 0 2px}
+#bibpop .rc-h:first-child,#bibpop .rc-p:first-child .rc-h{margin-top:0}
+#bibpop.cols .br{column-count:2;column-gap:48px} #bibpop .rc-p{break-inside:avoid}
+#bibpop .rc-q{background:color-mix(in srgb,var(--follow) 9%,transparent);border-radius:10px;padding:6px 14px;margin:4px 0 2px;font-style:italic}
+#bibpop .rc-src{font-size:.72em;color:var(--muted);text-align:right;margin:0 2px 4px}
+#bibpop .rc-ul{margin:2px 0 4px;padding-left:1.2em} #bibpop .rc-ul li{margin:2px 0}
+#bibpop .rc-tree,#bibpop .rc-tree ul{list-style:none;margin:0;padding:0} #bibpop .rc-tree{margin:4px 0 4px 1em}
+#bibpop .rc-tree ul{padding-left:.9em;margin-left:.7em} #bibpop .rc-tree ul li{position:relative;padding:2px 0 2px 1.1em}
+#bibpop .rc-tree ul li::before{content:"";position:absolute;left:0;top:0;height:1.05em;width:.8em;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted)}
+#bibpop .rc-tree ul li:not(:last-child)::after{content:"";position:absolute;left:0;top:1.05em;bottom:0;border-left:2px solid var(--muted)}
+#bibpop .rc-code{font-family:"Fira Mono",monospace;font-size:.8em;line-height:1.35;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:8px;padding:6px 12px;margin:4px 0;white-space:pre;overflow-x:auto}
 </style>
 
 <section class="plate frame s1" data-scene="coordinate-frames-1" data-name="Slide 3 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 3 of 99. Go to a slide">Slide 3 / 99</span></div>
@@ -1146,7 +1160,13 @@ source install/setup.bash</pre></div>
   <ul class="pl" style="margin:0">
     <li><b>Point coordinates.</b> A point \(P\) has coordinates \({}^{A}p = (x, y, z)\) in \(\{A\}\): from \(O_A\), you reach \(P\) by moving \(x\) along \(\hat{x}_A\), \(y\) along \(\hat{y}_A\) and \(z\) along \(\hat{z}_A\).
       <div style="text-align:center;margin:4px 0">\(P = O_A + x\,\hat{x}_A + y\,\hat{y}_A + z\,\hat{z}_A\)</div></li>
-    <li><b>ROS convention</b> (REP 103 <span class="cite" data-key="rep103">[1]</span>). Frames are right-handed (\(\hat{x}_A \times \hat{y}_A = \hat{z}_A\)), with distances in meters. A body frame has \(x\) forward, \(y\) left and \(z\) up.</li>
+    <li><b>ROS convention</b> (REP 103 <span class="cite" data-key="rep103">[1]</span>)
+      <!-- the two hands of L12's pose slide, no text (user, 2026-12-01: "Remove text after 'ROS convention (REP 103 [1])' and instead
+           include the two hand figures from the previous deck") -->
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:28px;margin-top:8px">
+        <img class="fig" src="L13_interactive_assets/hand_axes.png" data-light="L13_interactive_assets/hand_axes.png" data-dark="L13_interactive_assets/hand_axes_dark.png" style="height:210px;width:auto;margin:0" tabindex="0" alt="Line drawing of a right hand, palm toward the viewer: the thumb points up, the index finger points to the upper left, and the middle finger points down to the left, toward the viewer, while the ring and little fingers are curled. Three arrows start where the index finger meets the thumb: a red arrow x along the index finger, a green arrow y along the middle finger, and a blue arrow z along the thumb.">
+        <img class="fig" src="L13_interactive_assets/hand_rotation.png" data-light="L13_interactive_assets/hand_rotation.png" data-dark="L13_interactive_assets/hand_rotation_dark.png" style="height:210px;width:auto;margin:0" tabindex="0" alt="Line drawing of a right hand in a thumbs-up fist, its palm toward the viewer. The hand grips a blue vertical arrow, z: it passes through the fist, hidden by the curled fingers except in the curl of the index finger and in the gap under the little finger, and shows below the fist and above it, between the index finger and the thumb, which points along it. Below the fist, an orange ring arrow circles the axis, its arrowhead in front, turning counterclockwise when seen from above: the way the fingers curl.">
+      </div></li>
   </ul>
   <div>
     <div class="fv" id="fd-3d" data-hint="drag to turn" data-hint-at="in" style="height:370px" role="img" aria-label="A 3D view of frame A: its origin O_A, the three unit vectors x-hat, y-hat and z-hat as red, green and blue arrows one meter long, and a point P. Dashed lines go from O_A to P: 3 along x-hat, then 2 along y-hat, then 2 along z-hat. The grid squares are one meter."></div>
@@ -1162,7 +1182,7 @@ source install/setup.bash</pre></div>
   <!-- rebuilt (user, 2026-11-28: "The hovering does not work. Also this slide should be greatly improved. You don't talk about map, world, etc.
        I think we should have a table and click on multiple cells to show us the chain"). Quotes from REP 105's source (rep-0105.rst): the frame
        sections and "Frame Authorities"; world from SDFormat, whose fixed frame is named world. -->
-  <p class="goal">REP 105 <span class="cite" data-key="rep105">[2]</span> names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, <code class="fr">world</code>, which is not included in REP 105. <span class="try">try it</span></p>
+  <p class="goal">REP 105 <span class="cite" data-key="rep105">[2]</span> names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, <span class="term" data-wide="cols" data-term="rep-world"><code class="fr">world</code></span>, which is not included in REP 105. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1.55fr 1fr">
     <div>
       <table class="t reptab" id="rp-tab">
@@ -1172,7 +1192,7 @@ source install/setup.bash</pre></div>
         <tr data-f="odom"><td><code class="fr">odom</code></td><td>The world</td><td>Drifts; never jumps</td></tr>
         <tr data-f="base_link"><td><code class="fr">base_link</code></td><td>The robot</td><td>Moves with it</td></tr>
         <!-- world in the table (user, 2026-11-30: "slide 8 has world, which is not even in slide 6"): set apart, not REP 105's, not clickable -->
-        <tr class="rp-x"><td><code class="fr">world</code></td><td>The room</td><td>Never moves</td></tr>
+        <tr class="rp-x"><td><span class="term" data-wide="cols" data-term="rep-world"><code class="fr">world</code></span></td><td>The room</td><td>Never moves</td></tr>
       </table>
       <div class="box" id="rp-say" aria-live="polite" style="margin-top:8px"></div>
     </div>
@@ -4839,6 +4859,32 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
   TERMS["rep-map"] = {title:"map", label:"REP 105", html:"\"a world fixed frame, with its Z-axis pointing upwards\". The robot's pose in it \"should not significantly drift over time\", but it \"can change in discrete jumps at any time\": a localization node corrects the pose when new sensor data arrives.<br><b>Here:</b> not used. Nothing publishes it in the course simulation."};
   TERMS["rep-odom"] = {title:"odom", label:"REP 105", html:"\"a world-fixed frame\". The robot's pose in it \"can drift over time, without any bounds\", but it is \"guaranteed to be continuous\": it changes \"without discrete jumps\". It is \"computed based on an odometry source, such as wheel odometry, visual odometry or an inertial measurement unit\".<br><b>Here:</b> the ROSbot starts at its origin, and the " + "<code class='nd'>ekf</code> publishes " + c("odom") + " to " + c("base_link") + "."};
   TERMS["rep-base"] = {title:"base_link", label:"REP 105", html:"\"rigidly attached to the mobile robot base\". It \"can be attached to the base in any arbitrary position or orientation\": each robot picks a point.<br><b>Here:</b> on the floor under the ROSbot's center, <i>x</i> forward, <i>y</i> left."};
+  /* three cards (user, 2026-12-01: "slide 5: 'With one map, it has no earth' Provide an example where earth would be needed. Provide this
+     information in a popup window ... Do the same thing for 'With no localization, it has no map.' Also, provide a popup to explain the
+     'world' frame"). earth and map: REP 105's text and its two-robot tree; world: Gazebo Classic's URDF tutorial, "Rigidly Fixing A Model
+     to the World" (classic.gazebosim.org/tutorials?tut=ros_urdf, read 2026-12-01). The delivery robots and the dock are chosen for the cards. */
+  function h(x){ return "<div class='rc-h'>" + x + "</div>"; }
+  function part(x, body){ return "<div class='rc-p'>" + h(x) + body + "</div>"; }
+  function q(x, src){ return "<div class='rc-q'>&ldquo;" + x + "&rdquo;</div><div class='rc-src'>" + src + "</div>"; }
+  function ul(a){ return "<ul class='rc-ul'><li>" + a.join("</li><li>") + "</li></ul>"; }
+  function ch(a){ return a.map(c).join(" &rarr; "); }
+  TERMS["rep-noearth"] = {title:"When a robot needs " + c("earth"), label:"Example", html:
+    part("Why it exists", q("to allow the interaction of multiple robots in different map frames", "REP 105")) +
+    part("Example (chosen for this card)", "Two delivery robots work in two buildings. Each building has its own map." +
+      ul(["Each robot knows its pose in its own map.", "The two maps have different origins.", "To say where robot 2 is as seen from robot 1, both maps need a common parent: " + c("earth") + "."])) +
+    part("REP 105's tree for two robots", "<ul class='rc-tree'><li>" + c("earth") + "<ul><li>" + ch(["map_1", "odom_1", "base_link1"]) + "</li><li>" + ch(["map_2", "odom_2", "base_link2"]) + "</li></ul></li></ul>") +
+    part("With one map", "Every pose is already in that map, so no frame above it is needed.")};
+  TERMS["rep-nomap"] = {title:"When a robot needs " + c("map"), label:"Example", html:
+    part("Who publishes it", "A localization node publishes " + c("map") + " to " + c("odom") + "." + q("a localization component constantly re-computes the robot pose in the map frame based on sensor observations", "REP 105")) +
+    part("Without localization", "Nothing publishes " + c("map") + ", so the tree starts at " + c("odom") + ". That works for short trips, but in " + c("odom") + " the pose &ldquo;can drift over time, without any bounds&rdquo; (REP 105).") +
+    part("Example (chosen for this card)", "After an hour of work, a robot drives back to its charging dock." +
+      ul(["<b>In " + c("odom") + ":</b> the wheels slip, so the pose is off by the drift. Driving to the dock's " + c("odom") + " coordinates misses the dock.",
+          "<b>In " + c("map") + ":</b> localization corrects the pose each time the robot sees the walls, so the dock stays where the map puts it."]))};
+  TERMS["rep-world"] = {title:"world", label:"Not in REP 105", html:
+    part("What it is", "The frame of the room, or of a simulated world. It never moves.") +
+    part("Where it comes from", q("If you would like your URDF model to be permanently attached to the world frame (the ground plane), you must create a \"world\" link and a joint that fixes it to the base of your model.", "Gazebo's URDF tutorial")) +
+    part("The tutorial's URDF lines", "<div class='rc-code'>&lt;link name=\"world\"/&gt;\n&lt;joint name=\"fixed\" type=\"fixed\"&gt;\n  &lt;parent link=\"world\"/&gt;\n  &lt;child link=\"link1\"/&gt;\n&lt;/joint&gt;</div>") +
+    part("Who uses it", ul(["<b>A fixed arm:</b> its root is " + c("world") + ", as in the gripper example.", "<b>A mobile robot:</b> &ldquo;you do not need this link or joint&rdquo;. Its root is " + c("odom") + " or " + c("map") + "."]))};
   /* the chain, top to bottom, each link labeled with who broadcasts it (REP 105, "Frame Authorities"); dashed: not published in the course
      simulation. Two picks in the table light the path between them, and the box below the table lists its links. */
   var sv = document.getElementById("rp-svg"), NSS = "http://www.w3.org/2000/svg", say = document.getElementById("rp-say"), tab = document.getElementById("rp-tab");
@@ -4853,15 +4899,21 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
     mk("rect", {x:0, y:-BH / 2, width:W, height:BH, rx:9, "class":"nd" + (HERE[n] ? "" : " ext")}, g); mk("text", {"text-anchor":"middle", x:W / 2, y:8}, g, n); gr[n] = g;
     var tm = TERMS["rep-" + (n === "base_link" ? "base" : n)]; g._card = function(){ return {head:tm.title, html:tm.html, hint:"term", label:tm.label}; }; });
   /* deckCard is defined after the frame scripts run: wire the cards when the slide is first shown */
-  onShow(sv, function(){ F.forEach(function(n){ deckCard(gr[n]); }); });
+  /* the two sentences of the default box open cards too (user, 2026-12-01); draw() rebuilds the box, so it wires them again */
+  function cards(){ if (window.deckCites) deckCites(say); }
+  /* wired at load too: a deck opened on this slide (a refresh, a #coordinate-frames-3 link) runs onShow before deckCard exists, and the
+     four boxes had no card (found 2026-12-01) */
+  function wire(){ if (window.deckCard) F.forEach(function(n){ deckCard(gr[n]); }); cards(); }
+  onShow(sv, wire); window.addEventListener("load", wire);
   var A = null, B = null;
   function c(n){ return "<code class='fr'>" + n + "</code>"; }
-  function draw(){ var on = []; if (A && B){ var i = F.indexOf(A), j = F.indexOf(B); for (var k = Math.min(i, j); k <= Math.max(i, j); k++) on.push(F[k]); }
+  function draw(){ if (window.deckUnpin && say.querySelector(".term.on")) deckUnpin();   /* a card pinned from the box: the box is rebuilt below */
+    var on = []; if (A && B){ var i = F.indexOf(A), j = F.indexOf(B); for (var k = Math.min(i, j); k <= Math.max(i, j); k++) on.push(F[k]); }
     F.forEach(function(n){ gr[n].classList.toggle("sel", n === A || n === B); });
     ed.forEach(function(e, k){ e.classList.toggle("lit", on.indexOf(F[k]) >= 0 && on.indexOf(F[k + 1]) >= 0); });
     [].forEach.call(tab.querySelectorAll("tr[data-f]"), function(tr){ tr.classList.toggle("pick", tr.dataset.f === A || tr.dataset.f === B); });
     /* world (user, 2026-11-29: "slide 13: sometimes we have a world frame. is that correct?"): in the goal line, so it stays on screen */
-    if (!A){ say.innerHTML = "<span class='doit'>Click two frames in the table</span><br>A robot keeps only the frames it needs. With one map, it has no " + c("earth") + ". With no localization, it has no " + c("map") + ". The course simulation has neither, so its root is " + c("odom") + "."; return; }
+    if (!A){ say.innerHTML = "<span class='doit'>Click two frames in the table</span><br>A robot keeps only the frames it needs. <span class='term' data-wide='cols' data-term='rep-noearth'>With one map, it has no " + c("earth") + ".</span> <span class='term' data-wide='cols' data-term='rep-nomap'>With no localization, it has no " + c("map") + ".</span> The course simulation has neither, so its root is " + c("odom") + "."; cards(); return; }
     if (!B){ say.innerHTML = c(A) + ": pick a second frame."; return; }
     var n = on.length - 1, miss = on.filter(function(f){ return !HERE[f]; });   /* the chain's labels name who broadcasts each link */
     say.innerHTML = c(on[0]) + " to " + c(on[n]) + ": " + n + (n === 1 ? " link" : " links") + ", " + (n === 1 ? "its broadcaster" : "their broadcasters") + " on the chain.<br>" +
@@ -5875,6 +5927,13 @@ window.addEventListener("hashchange", function(){ var h = location.hash.slice(1)
     /* data-wide on the word: a card that holds a diagram always gets the full width, in the corner farthest from the word (slide 4's
        modular pipelines, 2026-11-27: a side margin squeezed them into one word per line) */
     if (el.hasAttribute("data-wide")) side = "none";
+    /* data-wide="cols": a card with several parts, the window's full width in two columns, on the side of the word (above or below) with
+       more room, so it never covers the word (L13 slide 5, 2026-12-01: a 1040 px card in a corner covered its own sentence and flickered) */
+    if (el.getAttribute("data-wide") === "cols"){ var t0 = Infinity, b0 = -Infinity;
+      [].forEach.call(el.getClientRects(), function(q){ t0 = Math.min(t0, q.top); b0 = Math.max(b0, q.bottom); }); if (!isFinite(t0)) return;
+      s.left = g + "px"; s.width = (W - 2 * g) + "px";
+      if (t0 >= H - b0){ s.bottom = (H - t0 + g) + "px"; s.maxHeight = (t0 - 2 * g) + "px"; } else { s.top = (b0 + g) + "px"; s.maxHeight = (H - b0 - 2 * g) + "px"; }
+      return; }
     if ((side === "left" || side === "right") && room[side] >= 260){
       var w = Math.min(560, room[side] - 2 * g); s.width = w + "px"; s[side] = g + "px";
       var e = el.getBoundingClientRect(); s.top = Math.max(g, Math.min(H - g - pop.offsetHeight, e.top + e.height / 2 - pop.offsetHeight / 2)) + "px";
@@ -5898,11 +5957,12 @@ window.addEventListener("hashchange", function(){ var h = location.hash.slice(1)
     if (el._card) return el._card();
     if (el.dataset.term){ var tm = TERMS[el.dataset.term]; return tm ? {head:tm.title, html:tm.html, hint:"term", label:tm.label} : null; }
     var r = REF[el.dataset.key]; return r ? {head:"Reference [" + esc(String(r.n)) + "]", html:r.html, hint:"links"} : null; }
-  function show(el){ clearTimeout(hideT); var r = content(el); if (!r) return;
+  function show(el){ clearTimeout(hideT); if (!el.getClientRects().length) return;   /* a word on a slide just left (the 120 ms hover timer) */
+    var r = content(el); if (!r) return;
     var fr = el.closest(".frame"), k = fr && fr.offsetHeight ? fr.getBoundingClientRect().height / fr.offsetHeight : 1;
     var body = fr && fr.querySelector("ul.pl li, p"), fs = body ? parseFloat(getComputedStyle(body).fontSize) : 25;   /* the slide's own body text */
     var fsx = el.getAttribute("data-wide") === "xl" ? 0.86 : 1;   /* the extra-wide card holds a whole diagram: a little smaller, so it fits beside the word */
-    pop.style.setProperty("--popk", k.toFixed(3)); pop.style.setProperty("--popfs", (fs * k * fsx).toFixed(1) + "px"); pop.classList.toggle("termcard", r.hint === "term");
+    pop.style.setProperty("--popk", k.toFixed(3)); pop.style.setProperty("--popfs", (fs * k * fsx).toFixed(1) + "px"); pop.classList.toggle("termcard", r.hint === "term"); pop.classList.toggle("cols", el.getAttribute("data-wide") === "cols");
     pop.innerHTML = '<div class="bh"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
       '<div>' + (r.hint === "term" ? '<div class="bl">' + (r.label || "Definition") + '</div>' : '')   /* TERMS.key.label: a card that is no definition says what it is */ + '<div class="bt">' + r.head + '</div></div>' +
       '<button class="bx" aria-label="close">×</button></div><div class="br">' + r.html + '</div>' +
@@ -5918,8 +5978,10 @@ window.addEventListener("hashchange", function(){ var h = location.hash.slice(1)
   function unpin(){ if (pinned) off(pinned); pinned = null; pop.classList.remove("pinned"); hide(); }
   /* wireCite(el) gives one citation its hover card; a frame that rebuilds its text calls deckCites(root) to wire the new ones */
   function wireCite(el){ if (el._wired) return; el._wired = true; el.tabIndex = 0;
-    el.addEventListener("mouseenter", function(){ if (!pinned) show(el); });
-    el.addEventListener("mouseleave", hide);
+    /* the card opens after the pointer rests 120 ms on the word (user, 2026-12-01, L13 slide 5: "some of the popups are buggy, they appear
+       and disappear"): a pointer crossing a word on its way to another one opened a card over the other one, which then closed */
+    el.addEventListener("mouseenter", function(){ clearTimeout(el._hov); el._hov = setTimeout(function(){ if (!pinned) show(el); }, 120); });
+    el.addEventListener("mouseleave", function(){ clearTimeout(el._hov); hide(); });
     el.addEventListener("focus", function(){ if (!pinned) show(el); });
     el.addEventListener("blur", hide);
     el.addEventListener("click", function(e){ e.stopPropagation(); if (pinned === el) unpin(); else pin(el); });
