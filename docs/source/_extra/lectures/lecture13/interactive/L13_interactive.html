@@ -626,6 +626,7 @@ svg [role="button"]:focus-visible{outline:3px solid var(--focus);outline-offset:
 /* the instructions inside a 3D view are small (user, 2026-11-29: "Make the instruction font smaller in all 3D views (these are the purple text)"):
    15 px, under the 20 px floor by the user's choice; check_frames.py skips them, as it skips .fvplay */
 .fv .fighint{font-size:15px;padding:1px 8px;border-width:1px}
+.fv .fighint.ico{padding:4px 5px;line-height:0} .fighint.ico svg{display:block;width:36px;height:29px;fill:currentColor}   /* the 3D icon in the plum pill */
 #whypop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38)}
 #whypop.on{display:flex}
 #whypop .whycard{background:var(--card);color:var(--ink);border:3px solid var(--follow);border-radius:12px;width:min(1500px,92vw);height:auto;max-height:86vh;overflow:auto;
@@ -1077,7 +1078,7 @@ source install/setup.bash</pre></div>
 .tf2rules{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px} .tf2rules>div{border-left:6px solid var(--slate);background:var(--plan-fill);border-radius:10px;padding:10px 18px}
 .tf2rules b{display:block;font-size:22px;letter-spacing:.05em;text-transform:uppercase;color:var(--slate)}
 #cc-svg text{font-size:21px} #cc-svg .lk{font:500 21px var(--sans);fill:var(--muted)} #cc-svg .br{fill:none;stroke:var(--muted);stroke-width:2} #cc-svg .bt{font:600 21px var(--sans);fill:var(--muted)} #rp-svg text{font-size:22px} #rp-svg .lk{font:500 21px var(--sans);fill:var(--muted)} #rp-svg .nd.ext{stroke-dasharray:7 5}
-#rp-tab tr[data-f]{cursor:pointer} #rp-tab tr[data-f]:hover td{background:var(--hover)} #rp-tab tr.pick td{background:var(--plan-fill)} .treebox g.tn{cursor:pointer} .treebox g.tn:focus-visible rect{outline:none;stroke:var(--focus);stroke-width:5}
+#rp-tab tr.rp-x td{border-top:2px dashed var(--plate-edge)} #rp-tab tr[data-f]{cursor:pointer} #rp-tab tr[data-f]:hover td{background:var(--hover)} #rp-tab tr.pick td{background:var(--plan-fill)} .treebox g.tn{cursor:pointer} .treebox g.tn:focus-visible rect{outline:none;stroke:var(--focus);stroke-width:5}
 /* a picked box keeps its edge and takes a light fill of its own color; the path between picked boxes is bold, in the text color (user, 2026-11-28: "do not
    bold the edge of the box. bold the path (black) only. change the background color of the box I selected") */
 .treebox .ed{stroke:var(--plate-edge);stroke-width:2.5;fill:none} :root{--path:#16A34A} :root[data-theme="dark"]{--path:#57F287}   /* the chain between two picked frames, green (user, 2026-11-28: "use green instead of black"): 14.4 and 13.0 CIEDE2000 from the y axis's green */
@@ -1099,7 +1100,7 @@ source install/setup.bash</pre></div>
 .story{display:grid;grid-template-columns:1fr 452px;gap:20px;align-items:start}
 .story .fv{height:452px} .story svg.tv{width:100%;height:auto;display:block}
 .sttab{width:100%;border-collapse:collapse;font-size:22px} .sttab th{text-align:left;font-size:20px;color:var(--muted);font-weight:600;padding:3px 6px}
-.sttab td{padding:5px 6px;border-top:1px solid var(--plate-edge)} .sttab td.vv{text-align:right;width:74px}
+.sttab td{padding:5px 6px;border-top:1px solid var(--plate-edge)} #st2-tab td,#st3-tab td{padding:3px 6px}   /* four rows */ .sttab td.vv{text-align:right;width:74px}
 .sttab tr.pick td{background:var(--hl)} .sttab tr[role=button]:hover td{background:var(--hover)} .sttab tr.pick td:first-child{box-shadow:inset 5px 0 0 var(--live)}
 .fdcards{display:flex;flex-direction:column;gap:12px} .fdcards .tf3c{padding:8px 18px 8px} .fdcards .tf3c b{font-size:25px;color:var(--ink)} .fdcards .tf3c p{margin:2px 0 0}
 .stsay{font-size:25px;line-height:1.35;margin-top:10px;min-height:172px}
@@ -1167,6 +1168,8 @@ source install/setup.bash</pre></div>
         <tr data-f="map"><td><code class="fr">map</code></td><td>The world</td><td>No drift; may jump</td></tr>
         <tr data-f="odom"><td><code class="fr">odom</code></td><td>The world</td><td>Drifts; never jumps</td></tr>
         <tr data-f="base_link"><td><code class="fr">base_link</code></td><td>The robot</td><td>Moves with it</td></tr>
+        <!-- world in the table (user, 2026-11-30: "slide 8 has world, which is not even in slide 6"): set apart, not REP 105's, not clickable -->
+        <tr class="rp-x"><td><code class="fr">world</code></td><td>The room</td><td>Never moves</td></tr>
       </table>
       <div class="box" id="rp-say" aria-live="polite" style="margin-top:8px"></div>
     </div>
@@ -1186,7 +1189,7 @@ source install/setup.bash</pre></div>
 
 <section class="plate frame s1" id="why-rosbot" data-scene="coordinate-frames-5" data-name="Slide 7 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 7 of 99. Go to a slide">Slide 7 / 99</span></div>
   <h2>A robot drives to what it sees</h2><div class="fit"><div class="fitin">
-  <p class="goal">The camera sees a ball. To drive to it, the robot needs where the ball is in the world.</p>
+  <p class="goal">The camera sees a ball. This robot has no map, so it needs the ball in <code class="fr">odom</code> to drive to it.</p>
   <div class="story">
     <div class="fv" id="st1-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view, from three quarters behind, of the ROSbot on a grid in odom, with its camera's field of view on the floor, an orange ball ahead and to its left, and the axes of three frames: the camera, base_link and odom."></div>
     <div>
@@ -1199,9 +1202,9 @@ source install/setup.bash</pre></div>
 
 <section class="plate frame s1" id="why-arm" data-scene="coordinate-frames-6" data-name="Slide 8 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 8 of 99. Go to a slide">Slide 8 / 99</span></div>
   <h2>A gripper grasps what its camera sees</h2><div class="fit"><div class="fitin">
-  <p class="goal">A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in <code class="fr">base_link</code>.</p>
+  <p class="goal">A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in <code class="fr">base_link</code>. A fixed arm has no <code class="fr">odom</code> or <code class="fr">map</code>: its root is the room's frame, <code class="fr">world</code>.</p>
   <div class="story" style="grid-template-columns:1fr 520px">
-    <div class="fv" id="st2-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view of a robotic arm, black and copper, with a two-finger gripper above an orange cube on a gray stand. The axes of four frames are drawn: the camera in a red box on the side of the gripper, end_effector_link between the fingers, base_link at the arm's base, and world on the floor behind the base."></div>
+    <div class="fv" id="st2-3d" style="height:436px" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view of a robotic arm, black and copper, with a two-finger gripper above an orange cube on a gray stand. The axes of four frames are drawn: the camera in a red box on the side of the gripper, end_effector_link between the fingers, base_link at the arm's base, and world on the floor behind the base."></div>
     <div>
       <table class="sttab nolive" id="st2-tab"><tr><th>cube in</th><th style="text-align:right">x (m)</th><th style="text-align:right">y (m)</th><th style="text-align:right">z (m)</th></tr></table>
       <div class="row" style="margin-top:10px"><button id="st2-play">Play</button></div>
@@ -1212,9 +1215,9 @@ source install/setup.bash</pre></div>
 
 <section class="plate frame s1" id="why-car" data-scene="coordinate-frames-7" data-name="Slide 9 · Coordinate Frames" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Coordinate Frames<span class="fsep" aria-hidden="true"></span>Why Frames</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 9 of 99. Go to a slide">Slide 9 / 99</span></div>
   <h2>A car places a pedestrian on the road</h2><div class="fit"><div class="fitin">
-  <p class="goal">The car's camera sees a pedestrian ahead. To plan its stop, the car needs where the pedestrian stands on the map.</p>
-  <div class="story">
-    <div class="fv" id="st3-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="top" role="img" aria-label="A 3D view of a Tesla Model 3 in the right lane of a two-lane road, a crosswalk ahead and an orange pedestrian on it. The axes of three frames are drawn: the camera behind the windshield, base_link under the rear axle and map at the start of the road."></div>
+  <p class="goal">The car's camera sees a pedestrian ahead. To plan its stop, the car needs the pedestrian on the <code class="fr">map</code>, through REP 105's chain: <code class="fr">map</code>, <code class="fr">odom</code>, <code class="fr">base_link</code>.</p>
+  <div class="story" style="grid-template-columns:1fr 520px">
+    <div class="fv" id="st3-3d" style="height:436px" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="top" role="img" aria-label="A 3D view of a Tesla Model 3 in the right lane of a two-lane road, a crosswalk ahead and an orange pedestrian on it. The axes of four frames are drawn: the camera behind the windshield, base_link under the rear axle, odom 2 m behind the car's start, and map on the center line, beside that start."></div>
     <div>
       <table class="sttab nolive" id="st3-tab"><tr><th>pedestrian in</th><th style="text-align:right">x (m)</th><th style="text-align:right">y (m)</th><th style="text-align:right">z (m)</th></tr></table>
       <div class="row" style="margin-top:10px"><button id="st3-play">Play</button></div>
@@ -2963,6 +2966,7 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
     <tr><td><kbd>D</kbd> <kbd>C</kbd></td><td>pen on or off; clear the drawing (it also clears when the slide changes)</td></tr>
     <tr><td><kbd>L</kbd></td><td>laser pointer on or off</td></tr>
     <tr><td><kbd>+</kbd> <kbd>&#8722;</kbd></td><td>zoom; scroll or pinch zooms too, and a drag moves the overview (no zoom in full screen)</td></tr>
+    <tr><td>a 3D view</td><td>drag turns it; <kbd>Shift</kbd>-drag or right-drag moves it; scroll zooms</td></tr>
     <tr><td>a slider</td><td>drag it, or click it and use <kbd>&#8593;</kbd> <kbd>&#8595;</kbd>; <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> always change the slide; <kbd>Esc</kbd> gives <kbd>&#8593;</kbd> <kbd>&#8595;</kbd> back to the slides</td></tr>
   </table>
   <p style="margin:10px 0 4px">Frames marked <b>try it</b> have controls. Click a box or a section to fly to it. The top right corner shows the slide controls when the mouse rests there.</p>
@@ -4098,8 +4102,13 @@ var SHOWN = [];
 var RESETS = [], resetting = false;
 function onReset(e, fn){ if (typeof e === "string") e = document.getElementById(e); if (e) RESETS.push({el:e, fn:fn}); }
 /* the figure notes: under the figure's bottom-left corner, or inside a corner with data-hint-at (see .fighint) */
+var HINT3D = '<svg viewBox="1.5 4.5 29 23" fill="currentColor" aria-hidden="true"><path d="M24.4500122,15.4599609v-4.8499756L17.6799927,14.25C17.4640503,14.3615723,17.2379761,14.4475098,17,14.5199585v1.8600464  v6.4199829c0.0200195-0.0100098,0.039978-0.0200195,0.0599976-0.0300293l6.25-3.4299927  c0.6699829-0.3599854,1.0900269-1.039978,1.1300049-1.7999878C26.7199707,18.2999878,28,19.2799683,28,20.0799561  c0,1.0300293-2.460022,2.7900391-7.9199829,3.4800415c-0.5400391,0.0599976-0.9299927,0.5599976-0.8600464,1.1099854  c0.0600586,0.5100098,0.4900513,0.8800049,0.9900513,0.8800049c0.039978,0,0.0799561,0,0.1199951-0.0100098  C25.0100098,24.9599609,30,23.2099609,30,20.0799561C30,17.9699707,27.6900024,16.4199829,24.4500122,15.4599609z"/><path d="M9.1500244,25.1099854l-0.0300293,0.0200195c-0.4500122,0.2999878-0.5800171,0.9199829-0.2700195,1.3800049  c0.1900024,0.289978,0.5100098,0.4499512,0.8300171,0.4499512c0.1900024,0,0.3800049-0.0599976,0.5499878-0.1699829  l2.1199951-1.4099731C12.7860718,25.0680542,12.9141846,24.4638672,12.6300049,24l-1.4100342-2.1500244  c-0.2999878-0.4599609-0.9199829-0.5899658-1.3899536-0.2799683c-0.460022,0.2999878-0.5900269,0.9199829-0.2800293,1.3800049  l0.1600342,0.2399902C5.789978,22.3699951,4,20.9599609,4,20.0799561c0-0.7999878,1.2800293-1.7799683,3.5599976-2.539978  c0.039978,0.7600098,0.460022,1.4400024,1.1300049,1.7999878l6.25,3.4299927  C14.960022,22.7799683,14.9799805,22.789978,15,22.7999878v-6.4199829v-1.8600464  c-0.2379761-0.0724487-0.4641113-0.1583862-0.6799927-0.2699585l-6.7700195-3.6300049v4.8399658  C4.3099976,16.4199829,2,17.9699707,2,20.0799561C2,22.6499634,5.3599854,24.2799683,9.1500244,25.1099854z"/><path d="M23.3099976,8.7399902l-6.25-3.4299927c-0.6599731-0.3599854-1.460022-0.3599854-2.1199951,0l-6.25,3.4299927  C8.6300049,8.7699585,8.5599976,8.8099976,8.5100098,8.8599854l6.7600098,3.6300049  C15.7299805,12.75,16.2700195,12.75,16.7299805,12.5L23.5,8.8599854  C23.4400024,8.8200073,23.3800049,8.7799683,23.3099976,8.7399902z"/></svg>';
 document.querySelectorAll("[data-hint]").forEach(function(e){
   var at = e.dataset.hintAt, h = document.createElement("span"); h.className = "fighint" + (at ? " " + at : ""); h.setAttribute("aria-hidden", "true"); h.textContent = e.dataset.hint;
+  /* a 3D view shows an icon instead of the words (user, 2026-11-30: "instead of the message "drag to turn" or other similar messages,
+     what about a small icon?"; one 3D icon only): "cube" by Riyan Resdian, the Noun Project (credits slide; it replaced Colourcreatype's "Arrow" the same day, by the user's choice); the help window
+     says how to turn, pan and zoom */
+  if (e.classList.contains("fv")){ h.classList.add("ico"); h.innerHTML = HINT3D; }
   /* a 3D view's note fades out at the first drag, tag or view button, and comes back when the slide is left (user, 2026-11-26: "the
      text in the figure (bottom left corner) is in the way sometimes": the camera turns put the car under it) */
   if (e.classList.contains("tz3d")){ var fr = e.closest(".frame") || e, hide = function(){ h.classList.add("gone"); };
@@ -4838,7 +4847,7 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
     ed.forEach(function(e, k){ e.classList.toggle("lit", on.indexOf(F[k]) >= 0 && on.indexOf(F[k + 1]) >= 0); });
     [].forEach.call(tab.querySelectorAll("tr[data-f]"), function(tr){ tr.classList.toggle("pick", tr.dataset.f === A || tr.dataset.f === B); });
     /* world (user, 2026-11-29: "slide 13: sometimes we have a world frame. is that correct?"): in the goal line, so it stays on screen */
-    if (!A){ say.innerHTML = "<span class='doit'>Click two frames in the table</span><br>" + c("world") + " is the fixed frame of a Gazebo world and of a fixed robot arm. The course simulation's tree has none: its root is " + c("odom") + "."; return; }
+    if (!A){ say.innerHTML = "<span class='doit'>Click two frames in the table</span><br>A robot keeps only the frames it needs. With one map, it has no " + c("earth") + ". With no localization, it has no " + c("map") + ". The course simulation has neither, so its root is " + c("odom") + "."; return; }
     if (!B){ say.innerHTML = c(A) + ": pick a second frame."; return; }
     var n = on.length - 1, miss = on.filter(function(f){ return !HERE[f]; });   /* the chain's labels name who broadcasts each link */
     say.innerHTML = c(on[0]) + " to " + c(on[n]) + ": " + n + (n === 1 ? " link" : " links") + ", " + (n === 1 ? "its broadcaster" : "their broadcasters") + " on the chain.<br>" +
@@ -5147,8 +5156,11 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
 (function(){
   var box = document.getElementById("st3-3d"); if (!box || !window.TESLA) return;
   var LANE = -1.75, PED = [26.5, -0.6, 0], X1 = 25 - 3 - (TESLA.meta.length_mm - TESLA.meta.rear_overhang_mm) / 1000, CAM = TF.compose(TF.ID, {t:[1.57, 0, 1.32], q:[0, 0, 0, 1]});
+  /* odom (user, 2026-11-30: "slide 9 has map, base_link, but no odom"): where the car started its odometry, 2 m behind the story's
+     start, in its lane, axes parallel to map's; chosen for this example */
+  var ODOM = TF.planar(-2, LANE, 0);
   var cur = 0, x = 0, say = document.getElementById("st3-say"), car = null;
-  var V = framesView(box, {model:function(g){ car = teslaModel(g, {wire:true, faint:{line:0.35, angle:12}}); return car; }, floor:1, len:1.1, cam:[-6.8, -9.4, 4.3], aim:[4.6, -0.8, 0.3], maxDist:90, near:0.1, far:300, minDist:1});
+  var V = framesView(box, {model:function(g){ car = teslaModel(g, {wire:true, faint:{line:0.35, angle:12}}); return car; }, floor:1, len:1.1, cam:[-8.6, -10.6, 4.9], aim:[3.6, -0.9, 0.3], maxDist:90, near:0.1, far:300, minDist:1});
   if (!V) return;
   var road = new THREE.Group(); V.scene.add(road);
   function plane(w, h, cx, cy, z, m){ var p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.position.set(cx, cy, z); road.add(p); return p; }
@@ -5163,15 +5175,17 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   var fov3 = fovFrustum(V, Math.PI / 3, 2 * Math.atan(Math.tan(Math.PI / 6) * 720 / 1280), 30);
   var SAY = ["<span class='tg'>1</span> The camera behind the windshield, 1.32 m above the road, measures the pedestrian. Play: the numbers shrink as the car drives up.",
              "<span class='tg'>2</span> The camera is mounted at a known place on the car. From where the camera is on the car <span class='tg'>2</span> and where the pedestrian is in the camera <span class='tg'>1</span>, the car computes <span class='nw'><span class='tg want'>?</span>,</span> where the pedestrian is in <code class='fr'>base_link</code>, to plan its stop.",
-             "<span class='tg'>3</span> Localization says where the car is on the map. From where the car is <span class='tg'>3</span>, where the camera is on it <span class='tg'>2</span> and where the pedestrian is in the camera <span class='tg'>1</span>, the car computes <span class='nw'><span class='tg want'>?</span>,</span> where the pedestrian is on the <code class='fr'>map</code>."];
+             "<span class='tg'>3</span> Odometry says where the car is in <code class='fr'>odom</code>, the frame where it started counting. From that <span class='tg'>3</span> and the chain <span class='tg'>2</span>, <span class='tg'>1</span>, the car computes <span class='nw'><span class='tg want'>?</span>,</span> where the pedestrian is in <code class='fr'>odom</code>.",
+             "<span class='tg'>4</span> Localization says where <code class='fr'>odom</code> is on the map. From that <span class='tg'>4</span> and the chain <span class='tg'>3</span>, <span class='tg'>2</span>, <span class='tg'>1</span>, the car computes <span class='nw'><span class='tg want'>?</span>,</span> where the pedestrian is on the <code class='fr'>map</code>."];
   var arrows = arrowSet(V, box, {r:0.04, head:0.5});   /* thick: the chain spans 26 m, framed whole */
-  var tab = storyTable(document.getElementById("st3-tab"), [{n:1, name:"camera"}, {n:2, name:"base_link"}, {n:3, name:"map"}], function(i){ cur = i; show();
+  var tab = storyTable(document.getElementById("st3-tab"), [{n:1, name:"camera"}, {n:2, name:"base_link"}, {n:3, name:"odom"}, {n:4, name:"map"}], function(i){ cur = i; show();
     /* zoom on the picked frame (user, 2026-11-29: "slide 7: clicking on the frame from the table does not zoom on the frame") */
-    var B = TF.planar(x, LANE, 0), T = [TF.compose(B, CAM), B, TF.planar(0, 0, 0)][i]; V.zoomFixed(T.t, [4, 5, 6][i]); });   /* always from the opening view's direction */
-  function show(){ var B = TF.planar(x, LANE, 0), C = TF.compose(B, CAM), Ts = [C, B, TF.planar(0, 0, 0)], map = {camera:C, base_link:B, map:Ts[2]};
+    var B = TF.planar(x, LANE, 0), T = [TF.compose(B, CAM), B, ODOM, TF.planar(0, 0, 0)][i]; V.zoomFixed(T.t, [4, 5, 6, 6][i]); });   /* always from the opening view's direction */
+  function show(){ var B = TF.planar(x, LANE, 0), C = TF.compose(B, CAM), Ts = [C, B, ODOM, TF.planar(0, 0, 0)], map = {camera:C, base_link:B, odom:ODOM, map:Ts[3]};
     V.place(B); car.roll(x); fov3.set(C); V.show(map, 1.1); Ts.forEach(function(T, i){ tab.set(i, TF.apply(TF.inverse(T), PED)); }); tab.pick(cur);
-    var P1 = PED, A1 = {a:C.t, b:P1, tag:"1"}, A2 = {a:B.t, b:C.t, tag:"2"}, A3 = {a:[0, 0, 0], b:B.t, tag:"3"};   /* the arrows end where the table's numbers point: the pedestrian's feet */
-    arrows.set([[A1], [A1, A2, {a:B.t, b:P1, tag:"?", want:true}], [A1, A2, A3, {a:[0, 0, 0], b:P1, tag:"?", want:true}]][cur]);
+    var P1 = PED, A1 = {a:C.t, b:P1, tag:"1"}, A2 = {a:B.t, b:C.t, tag:"2"}, A3 = {a:ODOM.t, b:B.t, tag:"3"}, A4 = {a:[0, 0, 0], b:ODOM.t, tag:"4"};   /* the arrows end where the table's numbers point: the pedestrian's feet */
+    arrows.set([[A1], [A1, A2, {a:B.t, b:P1, tag:"?", want:true}], [A1, A2, A3, {a:ODOM.t, b:P1, tag:"?", want:true}],
+      [A1, A2, A3, A4, {a:[0, 0, 0], b:P1, tag:"?", want:true}]][cur]);
     say.innerHTML = SAY[cur]; V.touch(); }
   /* a smooth start and stop: x = X1 (3 v^2 - 2 v^3) */
   /* Play keeps the view the user set (user, 2026-11-28: "slide 7: keep this view while we press Play"): the camera and its target move
@@ -5604,7 +5618,8 @@ function textOut(id, t){ document.getElementById(id).innerHTML = t.split("\n").m
       link("https://sketchfab.com/3d-models/black-honey-robotic-arm-c50671f2a8e74de2a2e687103fdc93ab", "&ldquo;Black Honey - Robotic Arm&rdquo;") + " by " + link("https://sketchfab.com/re1monsen", "re1monsen") + " (modified: colors from its texture, a part of its motion)",
       link("https://sketchfab.com/3d-models/vehicle-tesla-model-3-43512c27667f412297bced6b9857a735", "&ldquo;VEHICLE - TESLA MODEL 3&rdquo;") + " by " + link("https://sketchfab.com/thcyrax", "Thcyrax") + " (modified: body and wheels only, painted white)"]},
     {ic:bot, t:"<b>The ROSbot's 3D model</b>, from Husarion's " + link("https://github.com/husarion/rosbot_ros", "rosbot_description") + ", " + AP2, parts:[]},
-    {ic:fa, t:"<b>Box icons</b>, " + link("https://fontawesome.com", "Font Awesome Free 6.7.2") + ", " + CC4, parts:[]}];
+    {ic:fa, t:"<b>Box icons</b>, " + link("https://fontawesome.com", "Font Awesome Free 6.7.2") + ", " + CC4, parts:[]},
+    {ic:HINT3D, t:"<b>The 3D view icon</b>, &ldquo;cube&rdquo; by Riyan Resdian, from the " + link("https://thenounproject.com", "Noun Project"), parts:[]}];
   ITEMS.forEach(function(it){ var c = document.createElement("div"); c.className = "crd-card";
     c.innerHTML = '<div class="crd-ic">' + it.ic + '</div><div class="crd-t">' + it.t + it.parts.map(function(p){ return '<div class="crd-sl">' + p + "</div>"; }).join("") + "</div>";
     grid.appendChild(c); });

@@ -85,7 +85,7 @@ Every position and orientation is measured in a **coordinate frame**. Converting
 The Frame Names of REP 105
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-REP 105 [2]_ names four frames and joins them in one chain, so any node can use any robot.
+REP 105 [2]_ names four frames and joins them in one chain, so any node can use any robot. Simulators and fixed arms add a fifth, ``world``, which REP 105 does not name.
 
 .. list-table::
    :header-rows: 1
@@ -106,6 +106,9 @@ REP 105 [2]_ names four frames and joins them in one chain, so any node can use 
    * - ``base_link``
      - The robot
      - Moves with it
+   * - ``world`` (not in REP 105)
+     - The room
+     - Never moves
 
 .. figure:: /_static/images/l13/rep105_chain.png
    :width: 45%
@@ -123,7 +126,9 @@ Who broadcasts each link (REP 105, "Frame Authorities"):
 - ``map`` to ``odom``: "The transform from ``map`` to ``base_link`` is computed by a localization component. However, the localization component does not broadcast the transform from ``map`` to ``base_link``. Instead, it first receives the transform from ``odom`` to ``base_link``, and uses this information to broadcast the transform from ``map`` to ``odom``".
 - ``earth`` to ``map``: "statically published and configured by the choice of map frame".
 
-Simulators and fixed arms add a fifth frame, ``world``, which REP 105 does not name. ``world`` is the fixed frame of a Gazebo world and of a fixed robot arm. The course simulation's tree has none: its root is ``odom``.
+``world`` is the fixed frame of a Gazebo world and of a fixed robot arm. It is not on REP 105's chain, so the slide's table sets it apart below a dashed line.
+
+A robot keeps only the frames it needs. With one map, it has no ``earth``: "If the application only needs one map the ``earth`` coordinate frame is not expected to be present". With no localization, it has no ``map``. The course simulation has neither, so its root is ``odom``.
 
 In the interactive slides, you click two frames in the table and the chain between them lights up. The slide says how many links it has and whether the course simulation publishes them: it has no ``map`` and no ``earth``, so a lookup through them fails there.
 
@@ -144,7 +149,7 @@ In all three tables, the positions are chosen for the example. The ROSbot's came
 A Robot Drives to What It Sees
 """"""""""""""""""""""""""""""
 
-The camera sees a ball. To drive to it, the robot needs where the ball is in the world.
+The camera sees a ball. This robot has no map, so it needs the ball in ``odom`` to drive to it.
 
 .. figure:: /_static/images/l13/story_rosbot.png
    :width: 100%
@@ -163,7 +168,7 @@ In the interactive slides, Play turns the robot on the spot toward the ball, the
 A Gripper Grasps What Its Camera Sees
 """""""""""""""""""""""""""""""""""""
 
-A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in ``base_link``.
+A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in ``base_link``. A fixed arm has no ``odom`` or ``map``: its root is the room's frame, ``world``.
 
 .. figure:: /_static/images/l13/story_arm.png
    :width: 100%
@@ -183,21 +188,22 @@ The Play motion is the last second of the arm's own recorded motion, before the 
 A Car Places a Pedestrian on the Road
 """""""""""""""""""""""""""""""""""""
 
-The car's camera sees a pedestrian ahead. To plan its stop, the car needs where the pedestrian stands on the map.
+The car's camera sees a pedestrian ahead. To plan its stop, the car needs the pedestrian on the ``map``, through REP 105's chain: ``map``, ``odom``, ``base_link``.
 
 .. figure:: /_static/images/l13/story_car.png
    :width: 100%
-   :alt: A 3D view of a white see-through Tesla Model 3 on a gray two-lane road, with a crosswalk far ahead and a small orange pedestrian on it. A green see-through pyramid, the camera's field of view, opens ahead of the car. Three frames are drawn and named: camera, behind the windshield; base_link, on the road under the rear axle; and map, at the start of the road. Violet dashed arrows, tagged 1, 2 and 3, join map to base_link (3), base_link to the camera (2) and the camera to the pedestrian (1). A green dashed arrow tagged with a question mark joins map to the pedestrian. On the right, a table gives the pedestrian's x, y and z in meters: camera 24.93, 1.15, -1.32; base_link 26.50, 1.15, 0.00; map 26.50, -0.60, 0.00, the map row picked. A box under it says: localization says where the car is on the map; from where the car is (3), where the camera is on it (2) and where the pedestrian is in the camera (1), the car computes (?), where the pedestrian is on the map.
+   :alt: A 3D view of a white see-through Tesla Model 3 on a gray two-lane road, with a crosswalk far ahead and a small orange pedestrian on it. A green see-through pyramid, the camera's field of view, opens ahead of the car. Four frames are drawn and named: camera, behind the windshield; base_link, on the road under the rear axle; odom, on the road behind the car; and map, on the center line beside odom. Violet dashed arrows, tagged 1 to 4, join map to odom (4), odom to base_link (3), base_link to the camera (2) and the camera to the pedestrian (1). A green dashed arrow tagged with a question mark joins map to the pedestrian. On the right, a table gives the pedestrian's x, y and z in meters: camera 24.93, 1.15, -1.32; base_link 26.50, 1.15, 0.00; odom 28.50, 1.15, 0.00; map 26.50, -0.60, 0.00, the map row picked. A box under it says: localization says where odom is on the map; from that (4) and the chain 3, 2, 1, the car computes (?), where the pedestrian is on the map.
 
-   The pedestrian in three frames, with the ``map`` row picked. Tag 1 is the camera, 2 is ``base_link`` and 3 is ``map``. The violet arrows are known, and the green arrow is computed from them.
+   The pedestrian in four frames, with the ``map`` row picked. Tag 1 is the camera, 2 is ``base_link``, 3 is ``odom`` and 4 is ``map``. The violet arrows are known, and the green arrow is computed from them.
 
 Each row of the table says where its numbers come from:
 
 #. The camera behind the windshield, 1.32 m above the road, measures the pedestrian. In the interactive slides, Play drives the car up to the crosswalk, and these numbers shrink.
 #. The camera is mounted at a known place on the car. From where the camera is on the car (2) and where the pedestrian is in the camera (1), the car computes where the pedestrian is in ``base_link`` (?), to plan its stop.
-#. Localization says where the car is on the map. From where the car is (3), where the camera is on it (2) and where the pedestrian is in the camera (1), the car computes where the pedestrian is on the map (?).
+#. Odometry says where the car is in ``odom``, the frame where it started counting. From that (3) and the chain 2, 1, the car computes where the pedestrian is in ``odom`` (?).
+#. Localization says where ``odom`` is on the map. From that (4) and the chain 3, 2, 1, the car computes where the pedestrian is on the map (?).
 
-The car stops 3 m before the crosswalk. At the end of the motion, the pedestrian is at (6.57, 1.15, -1.32) m in the camera frame and at (8.14, 1.15, 0.00) m in ``base_link``. The camera's field of view, 60° by 36°, is the one of the ROSbot's camera, chosen for this example.
+The car stops 3 m before the crosswalk. At the end of the motion, the pedestrian is at (6.57, 1.15, -1.32) m in the camera frame and at (8.14, 1.15, 0.00) m in ``base_link``. The ``odom`` frame sits at (-2, -1.75, 0) m in ``map``, in the car's lane 2 m behind its start, chosen for this example. The pedestrian does not move, so its ``odom`` and ``map`` numbers never change. The camera's field of view, 60° by 36°, is the one of the ROSbot's camera, chosen for this example.
 
 Frames of a Robot
 ^^^^^^^^^^^^^^^^^
