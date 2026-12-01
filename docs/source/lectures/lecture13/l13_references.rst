@@ -11,7 +11,7 @@ References
 
         **ENPM702 L13: Frames and Transforms**
 
-        Coordinate frames and why a robot needs several: the stories of a mobile robot, an arm and a car, the frames of REP 105, the ROSbot's frames and where they come from, the frame tree and tf2. Static broadcasters: the ``TransformStamped`` message, the dock frame, and the command-line publisher. Dynamic broadcasters: a turning mount that sends its transform 20 times a second. Listening: the buffer, ``lookupTransform``, the time to ask for, moving a point from ``laser`` to ``odom``, KDL frames, and the three tf2 exceptions. Debugging: ``view_frames``, ``tf2_echo``, RViz and five broken trees.
+        Coordinate frames and why a robot needs several: the stories of a mobile robot, an arm and a car, the frames of REP 105, the ROSbot's frames and where they come from, the frame tree and tf2, and the tools that draw the tree: ``rqt_tf_tree``, ``view_frames`` and RViz. Static broadcasters: the ``TransformStamped`` message, the dock frame, and the command-line publisher. Dynamic broadcasters: a turning mount that sends its transform 20 times a second. Listening: the buffer, ``lookupTransform``, the time to ask for, how a lidar sees and the ``LaserScan`` message, moving a point from ``laser`` to ``odom``, KDL frames, and the three tf2 exceptions. Debugging: five broken trees and how each one shows.
 
         **Before the lecture**: update your copy of the course repository and build ``l13_rosbot``.
 
@@ -42,6 +42,10 @@ References
     **Libraries**
 
     - Orocos Project. `Kinematics and Dynamics Library (KDL) <https://www.orocos.org/kdl>`_
+
+    **Sensors**
+
+    - Slamtec. `RPLIDAR S2: Specifications <https://www.slamtec.com/en/s2/spec>`_
 
 
 .. dropdown:: Further Reading

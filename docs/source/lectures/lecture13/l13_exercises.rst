@@ -64,8 +64,8 @@ These exercises use the package ``l13_rosbot`` of the lecture, in your own works
 
     **Specification**
 
-    1. In ``pan_frame_node.cpp``, change the amplitude to 30° (``std::numbers::pi / 6.0``) and the period to 4 s. Rebuild.
+    1. Set the amplitude to 30° and the period to 4 s with the node's parameters. Start the node as ``ros2 run l13_rosbot pan_frame_exe --ros-args -p use_sim_time:=true -p amplitude_deg:=30.0 -p period_s:=4.0``. No rebuild is needed.
     2. The yaw of ``pan_link`` in ``base_link`` is :math:`A \sin\frac{2\pi t}{T}`, where :math:`t` is the time of the transform. Before you run anything, work out the yaw at :math:`t` = 1.0 s, at :math:`t` = 2.0 s and at :math:`t` = 10.5 s.
-    3. Start the node, then run ``ros2 run tf2_ros tf2_echo base_link pan_link``. Read the time that ``tf2_echo`` prints with each answer, and compute the yaw that your formula gives for that time. Compare it with the yaw in degrees that ``tf2_echo`` prints. They should agree to within 0.1°.
+    3. With the node running, run ``ros2 run tf2_ros tf2_echo base_link pan_link``. Read the time that ``tf2_echo`` prints with each answer, and compute the yaw that your formula gives for that time. Compare it with the yaw in degrees that ``tf2_echo`` prints. They should agree to within 0.1°.
     4. While the node runs, count the messages on ``/tf`` with ``ros2 topic hz /tf``. The node still sends 20 transforms a second. Does the total rate change when you change the period? Say why.
     5. Stop the node while ``tf2_echo`` runs. What does ``tf2_echo`` print, and how can you tell that the broadcaster has stopped?

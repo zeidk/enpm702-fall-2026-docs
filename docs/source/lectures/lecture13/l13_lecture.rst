@@ -528,6 +528,8 @@ A ``geometry_msgs/msg/Transform`` carries a ``Vector3`` translation and a ``Quat
 
 In the interactive slides, six sliders move :math:`\{B\}` along :math:`x` (-1 to 3 m), :math:`y` (-2 to 2 m) and :math:`z` (0 to 2 m) and turn it by roll (-180° to 180°), pitch (-90° to 90°) and yaw (-180° to 180°), and the box follows. The rotation is built as a URDF and tf2's ``setRPY`` read the three angles: roll about :math:`x`, then pitch about :math:`y`, then yaw about :math:`z`, all about the fixed axes of :math:`\{A\}`.
 
+A Gimbal lock button sets the pitch to 90°. Then :math:`\hat{x}_B` points straight down, on the same vertical line as the yaw axis, and the view draws that line dashed through :math:`O_B`. Roll turns :math:`\{B\}` about :math:`\hat{x}_B` and yaw turns it about that line, so both turn it about one line: two different pairs of angles give the same frame. At pitch +90°, a roll of +30° gives the same frame as a yaw of -30°. At pitch -90°, it gives the same frame as a yaw of +30°. This is called gimbal lock.
+
 .. admonition:: A frame and a transform
    :class: important
 
@@ -600,7 +602,7 @@ The numbers of the static transforms are the simulation's, measured (``/tf_stati
      - ``base_link``
      - (0.12, 0, 0.2)
 
-In the interactive slides, you click a box to see its pose in its parent: the position (x, y, z) and the orientation (x, y, z, w). The orange boxes slowly pulse, because their transforms come again and again on ``/tf``, standing still or not. Play drives the ROSbot 0.8 m and turns it 90° to the left, and the wheels turn; four Plays close a square. The pose of ``base_link`` and of the wheels updates as the robot moves. A second click on another box shows the second frame in the first, and the path between them is lit.
+In the interactive slides, you click a box to see its pose in its parent: the position (x, y, z) and the orientation (x, y, z, w). Each orange box carries a dot that slowly grows and shrinks, because its transform comes again and again on ``/tf``, standing still or not. Play drives the ROSbot 0.8 m and turns it 90° to the left, and the wheels turn; four Plays close a square. The pose of ``base_link`` and of the wheels updates as the robot moves. A second click on another box shows the second frame in the first, and the path between them is lit.
 
 .. figure:: /_static/images/l13/frame_tree_two_picks.png
    :width: 100%
@@ -650,6 +652,87 @@ In a terminal, ask tf2 for the transform of ``laser`` in ``base_link``:
 - **Translation.** The lidar is 0.020 m ahead of ``base_link`` and 0.131 m above it.
 - **Rotation.** The lidar is turned by 180° about :math:`z`: its :math:`x` axis points backward. A point ahead of the robot has a negative :math:`x` in ``laser``.
 - **At time 0.0.** This transform never changes, so it has no time of its own.
+
+.. _l13-draw-tree:
+
+Draw the Whole Tree
+"""""""""""""""""""
+
+``tf2_echo`` prints one transform. ``rqt_tf_tree`` draws the whole tree, here of the simulation alone, and ``view_frames`` writes it to a PDF:
+
+.. code-block:: bash
+
+   ros2 run rqt_tf_tree rqt_tf_tree
+
+.. code-block:: bash
+
+   ros2 run tf2_tools view_frames
+
+``view_frames`` listens for 5 s, then writes a PDF of the tree in the current folder. The simulation alone has 25 arrows, one for each frame below ``odom``. Each arrow carries five lines: the broadcaster, the average rate, the buffer length, the most recent transform and the oldest transform. A static transform reports an average rate of 10000.0 and a buffer length of 0.0: it has no history. Four of the arrows, from one recording of the simulation:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 22 22 22
+
+   * - Arrow
+     - Average rate
+     - Buffer length
+     - Kind
+   * - ``odom`` to ``base_link``
+     - 20.36
+     - 2.996
+     - dynamic
+   * - ``body_link`` to ``fl_wheel_link``
+     - 17.667
+     - 3.0
+     - dynamic
+   * - ``base_link`` to ``body_link``
+     - 10000.0
+     - 0.0
+     - static
+   * - ``rplidar_link`` to ``laser``
+     - 10000.0
+     - 0.0
+     - static
+
+In the interactive slides, the tree is drawn as ``rqt_tf_tree`` draws it, and you click an arrow to see its five lines.
+
+``rqt_tf_tree`` draws the live tree in a window. Its Refresh button, the second in the toolbar, draws the tree again whenever you like. ``view_frames`` cannot: it writes one PDF and stops. ``rqt_tf_tree`` writes no file.
+
+.. figure:: /_static/images/l13/rqt_tf_tree_window.png
+   :width: 100%
+   :alt: The rqt window titled rqt_tf_tree__RosTfTree - rqt, with a panel named TF Tree. Its toolbar has, from the left, the Clear TF Buffer and Refresh TF Tree buttons, the checked boxes Highlight and Fit, the Fit in view button and, on the right, four save and load buttons. Below, the tree of the simulation: odom at the top, then base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: the four wheels, the four range sensors, camera_mount_link, cover_link and imu_link. Below camera_mount_link is oak_link with the camera's frames; below cover_link are rplidar_link and laser. Each arrow lists its broadcaster, default_authority, and its average rate, buffer length and oldest and newest transform times. The average rates of this run are 20.108 a second for odom to base_link, 17.416 for each wheel, and 10000.0 for every static transform.
+
+   The ``rqt_tf_tree`` window, with the simulation alone. The title bar and border are drawn on the capture. It is another run than the table's, so its rates differ a little.
+
+.. _l13-see-rviz:
+
+See the Frames in RViz
+""""""""""""""""""""""
+
+RViz draws the frames in 3D, on the running simulation. Three captures show it.
+
+.. figure:: /_static/images/l13/rviz_sim_all_crop.png
+   :width: 70%
+   :alt: An RViz view, from above and in front, of the ROSbot's semi-transparent 3D model on a dark gray background. The red, green and blue axes and the white names of all its frames are drawn on top of one another. Names such as body_link, base_link, cover_link, imu_link, the wheel links and the range sensors can be read, but near the top the camera frames' names pile up in an unreadable cluster. Thin yellow lines join the frames to their parents. logical_camera_link floats above the robot, with its own axes.
+
+   The whole robot: every frame at once.
+
+.. figure:: /_static/images/l13/rviz_sim_selected_crop.png
+   :width: 100%
+   :alt: An RViz view of a dark gray floor grid. At the far left, odom is a small set of red, green and blue axes. A long thin yellow line runs from it to the ROSbot at the right, about two thirds of a meter ahead, drawn as a semi-transparent model. On the robot, the names base_link, fl_wheel_link and laser are readable, and logical_camera_link floats above its front with its own axes. Thin yellow lines join each frame to its parent.
+
+   Only five frames: ``odom``, ``base_link``, ``laser``, ``fl_wheel_link`` and ``logical_camera_link``.
+
+.. figure:: /_static/images/l13/rviz_sim_fixed_map_crop.png
+   :width: 40%
+   :alt: RViz's Displays panel. Under Global Options, the Fixed Frame reads map. Global Status shows a red error mark, and RobotModel is in red. Grid, TF and LaserScan are listed with check marks. The TF display has the options Show Names, Show Axes and Show Arrows ticked, a Marker Scale of 0.25 and a Frame Timeout of 15.
+
+   A fixed frame that does not exist: ``map``. The status turns red.
+
+#. **The whole robot.** Every frame, 26 of them: the names cover each other. Untick some in the TF display.
+#. **Only five frames.** Five frames ticked in the TF display. Each yellow line joins a frame to its parent.
+#. **A fixed frame that does not exist.** The status turns red. Nothing publishes ``map``, so RViz cannot place anything. Set the fixed frame to ``odom``.
 
 Static and Dynamic Transforms
 """""""""""""""""""""""""""""
@@ -990,7 +1073,7 @@ Start the simulation with RViz, then the node, then ask tf2 for the new frame:
    - Rotation: in RPY (degree) [0.000, -0.000, 90.000]
 
 - **Same numbers.** The node's log line and ``tf2_echo`` agree: 2 m, -2 m, 90°. The quaternion (0, 0, 0.707, 0.707) is :math:`\sin 45°` and :math:`\cos 45°`: a turn by 90° about :math:`z`.
-- **At time 0.0.** The dock never changes.
+- **At time 0.0.** The dock never changes. RViz keeps it after you stop the node with Ctrl+C: the next part explains why.
 - **In the tree.** ``tf2_echo base_link dock`` works too.
 - **In RViz.** With Fixed Frame ``odom``, the TF display shows ``dock``.
 
@@ -1155,41 +1238,42 @@ Publish ``pan_link`` under ``base_link``, 20 times a second.
 The Header of the Turning Mount
 """""""""""""""""""""""""""""""
 
-Two differences from the dock's header: another broadcaster type, and a timer.
+Three differences from the dock's header: another broadcaster, a timer, and parameters.
 
 .. code-block:: cpp
-   :caption: include/l13_rosbot/pan_frame_node.hpp, lines 18 to 31
+   :caption: include/l13_rosbot/pan_frame_node.hpp, lines 21 to 35
    :linenos:
-   :lineno-start: 18
-   :emphasize-lines: 2-5, 10, 12-14
+   :lineno-start: 21
+   :emphasize-lines: 2-6, 11, 13-15
 
        PanFrameNode()
            : rclcpp::Node{"pan_frame_node"}, broadcaster_{this},
              timer_{create_timer(
                  std::chrono::milliseconds{50},
                  std::bind(&PanFrameNode::broadcast_pan_frame, this))} {
+           declare_motion_parameters(); // amplitude_deg and period_s
        }
 
      private:
        void broadcast_pan_frame();
        tf2_ros::TransformBroadcaster broadcaster_;
        rclcpp::TimerBase::SharedPtr timer_;
-       static constexpr double amplitude_rad_{std::numbers::pi / 3.0};
-       static constexpr double period_s_{8.0};
+       double amplitude_rad_{0.0}; // from the parameter amplitude_deg
+       double period_s_{0.0};      // from the parameter period_s
        static constexpr double height_m_{0.25};
 
-#. **Broadcaster**, line 27: a ``tf2_ros::TransformBroadcaster``. It sends on ``/tf``, not ``/tf_static``.
-#. **Timer**, lines 20 to 22: ``create_timer`` calls ``broadcast_pan_frame`` every 50 ms, which is 20 times a second.
-#. **Constructor**, line 19: the initializer list builds the ``Node``, the broadcaster with ``this``, then the timer.
-#. **Motion**, lines 29 to 31: the mount's motion, ``static constexpr`` data members like the dock's pose: ``amplitude_rad_`` (:math:`\pi/3`, which is 60°), ``period_s_`` (8.0) and ``height_m_`` (0.25), chosen for this example.
+#. **Broadcaster**, line 31: a ``tf2_ros::TransformBroadcaster``. It sends on ``/tf``, not ``/tf_static``.
+#. **Timer**, lines 23 to 25: ``create_timer`` calls ``broadcast_pan_frame`` every 50 ms, which is 20 times a second.
+#. **Constructor**, lines 22 to 26: the initializer list builds the ``Node``, the broadcaster with ``this``, then the timer. The body declares the motion's parameters.
+#. **Motion**, lines 33 to 35: the mount's motion. ``amplitude_rad_`` and ``period_s_`` are data members read from the parameters ``amplitude_deg`` and ``period_s``, so ``ros2 param set`` can change them while the node runs. ``height_m_`` (0.25) stays a constant, chosen for this example.
 
 One Clock Reading per Transform
 """""""""""""""""""""""""""""""
 
 .. code-block:: cpp
-   :caption: src/pan_frame_node.cpp, lines 11 to 24
+   :caption: src/pan_frame_node.cpp, lines 12 to 25
    :linenos:
-   :lineno-start: 11
+   :lineno-start: 12
    :emphasize-lines: 2, 3-5, 6-9, 10-13, 14
 
    void PanFrameNode::broadcast_pan_frame() {
@@ -1207,11 +1291,11 @@ One Clock Reading per Transform
        transform.transform.rotation = tf2::toMsg(rotation);
        broadcaster_.sendTransform(transform);
 
-#. **Clock**, line 12: one reading of the clock, kept in ``stamp``. The angle and the message both use it, so they agree.
-#. **Angle**, lines 13 to 15: the yaw now, :math:`A \sin\frac{2\pi t}{T}`. :math:`A` and :math:`T` are the members ``amplitude_rad_`` and ``period_s_``.
-#. **Frames**, lines 16 to 19: a new message with the same stamp. The parent is ``base_link``, the child ``pan_link``.
-#. **Pose**, lines 20 to 23: ``height_m_`` (0.25 m) up, turned by the angle. ``setRPY`` makes the quaternion, and ``toMsg`` copies it in.
-#. **Send**, line 24: the node publishes on ``/tf``. A timer calls this function every 50 ms, so the frame moves.
+#. **Clock**, line 13: one reading of the clock, kept in ``stamp``. The angle and the message both use it, so they agree.
+#. **Angle**, lines 14 to 16: the yaw now, :math:`A \sin\frac{2\pi t}{T}`. :math:`A` and :math:`T` are the members ``amplitude_rad_`` and ``period_s_``.
+#. **Frames**, lines 17 to 20: a new message with the same stamp. The parent is ``base_link``, the child ``pan_link``.
+#. **Pose**, lines 21 to 24: ``height_m_`` (0.25 m) up, turned by the angle. ``setRPY`` makes the quaternion, and ``toMsg`` copies it in.
+#. **Send**, line 25: the node publishes on ``/tf``. A timer calls this function every 50 ms, so the frame moves.
 
 Static Against Dynamic, in Code
 """""""""""""""""""""""""""""""
@@ -1261,6 +1345,43 @@ Start the node, then ask tf2 for ``pan_link`` in ``base_link``:
 - **About 55 a second.** ``ros2 topic hz /tf`` counts about 55 messages a second: the mount's 20, plus the ``ekf``'s and the wheels'.
 - **Chains work.** ``tf2_echo odom pan_link`` turns and moves with the robot.
 
+Change the Motion While It Runs
+"""""""""""""""""""""""""""""""
+
+``pan_frame_node`` reads its motion from two parameters, ``amplitude_deg`` (60 at start) and ``period_s`` (8). A parameter callback checks each new value, then stores it. The next ``broadcast_pan_frame`` uses the stored value, so ``ros2 param set`` changes the motion while the node runs. In a second terminal:
+
+.. code-block:: bash
+
+   ros2 param set /pan_frame_node amplitude_deg 30.0
+
+.. code-block:: text
+
+   Set parameter successful
+
+The mount turns 30° to each side, and the node logs the new value.
+
+.. code-block:: bash
+
+   ros2 param set /pan_frame_node period_s 4.0
+
+.. code-block:: text
+
+   Set parameter successful
+
+One cycle takes 4 s. The mount jumps once: its angle is :math:`A \sin\frac{2\pi t}{T}`, and :math:`t` is the clock's time, so a new :math:`T` changes the angle at once.
+
+.. code-block:: bash
+
+   ros2 param set /pan_frame_node amplitude_deg 120.0
+
+.. code-block:: text
+
+   Setting parameter failed: amplitude_deg must be from 0 to 90
+
+The value is out of range, so the callback rejects it. The amplitude stays 30.
+
+The parameter is a double. Write the value with a decimal point: ``ros2 param set /pan_frame_node amplitude_deg 30`` gives an integer, and the node answers ``Setting parameter failed: Wrong parameter type, parameter {amplitude_deg} is of type {double}, setting it to {integer} is not allowed.`` (measured on the node alone).
+
 When the Broadcaster Stops
 """"""""""""""""""""""""""
 
@@ -1300,14 +1421,20 @@ A node asks its buffer one question: where is one frame in another, at one time?
 
 .. figure:: /_static/images/l13/listener_steps.png
    :width: 100%
-   :alt: A flowchart of four boxes joined left to right by arrows. 1, Buffer, tf2_ros::Buffer: keeps the transforms of the last 10 s, on the node's clock. 2, Listener, tf2_ros::TransformListener: subscribes to /tf and /tf_static, and fills the buffer. 3, Timer, create_timer: calls your lookup function, here once a second. 4, Lookup, in a green box, lookupTransform(target, source, time): gives the source's pose in the target, or throws if it cannot.
+   :alt: A flowchart of four boxes joined left to right by arrows. 1, Buffer, tf2_ros::Buffer: keeps 10 s of history per frame, back from its newest transform. 2, Listener, tf2_ros::TransformListener: subscribes to /tf and /tf_static, and fills the buffer. 3, Timer, create_timer: calls your lookup function, here once a second. 4, Lookup, in a green box, lookupTransform(target, source, time): gives the source's pose in the target, or throws if it cannot.
 
    The four steps that set up a listener.
 
-#. **Buffer.** A ``tf2_ros::Buffer`` keeps the transforms of the last 10 s, on the node's clock.
+#. **Buffer.** A ``tf2_ros::Buffer`` keeps 10 s of history per frame, back from its newest transform.
 #. **Listener.** A ``tf2_ros::TransformListener`` subscribes to ``/tf`` and ``/tf_static``, and fills the buffer.
 #. **Timer.** ``create_timer`` calls your lookup function, here once a second.
 #. **Lookup.** ``lookupTransform(target, source, time)`` gives the source's pose in the target, or throws if it cannot.
+
+.. admonition:: A listener is tf2_echo inside your program
+   :class: important
+
+   - ``ros2 run tf2_ros tf2_echo base_link dock`` asks tf2, from a terminal, where ``dock`` is in ``base_link``, and prints the answer.
+   - A listener asks the same question from your node, with ``lookupTransform("base_link", "dock", time)``, and hands the answer to your code.
 
 Target Frame and Source Frame
 """""""""""""""""""""""""""""
@@ -1427,7 +1554,7 @@ How tf2 Answers a Lookup
 .. admonition:: Buffer and transform listener
    :class: tip
 
-   The **buffer** stores the transforms that arrive. By default it keeps the last 10 s of them. The **transform listener** subscribes to ``/tf`` and ``/tf_static`` and fills the buffer.
+   The **buffer** stores every transform that arrives: by default, 10 s per frame, back from its newest one. The **transform listener** subscribes to ``/tf`` and ``/tf_static`` and fills the buffer.
 
 .. figure:: /_static/images/l13/lookup_flowchart.png
    :width: 100%
@@ -1446,7 +1573,7 @@ If all three pass, tf2 multiplies the transforms on the path, and your node gets
 Which Times the Buffer Can Answer
 """""""""""""""""""""""""""""""""
 
-The buffer keeps only the last 10 s. In the interactive slides, Play runs the clock, and one moment passes through the buffer.
+The buffer keeps 10 s of each frame, back from its newest transform. That newest transform is the newest stamp of that frame, not the clock's time. In the interactive slides, Play runs the clock, and one moment passes through the buffer.
 
 .. figure:: /_static/images/l13/buffer_times.png
    :width: 100%
@@ -1456,9 +1583,9 @@ The buffer keeps only the last 10 s. In the interactive slides, Play runs the cl
 
 One dot stands for 10 transforms: the simulation sends 20 a second. The moment you ask about is in one of three places:
 
-- **Not here yet.** Newer than the newest transform: ``ExtrapolationException``, or wait with a timeout.
+- **In the future.** Newer than the newest transform: ``ExtrapolationException``, or wait with a timeout.
 - **In the buffer.** tf2 interpolates between the transforms just before and just after.
-- **Dropped.** Older than 10 s: ``ExtrapolationException``.
+- **Dropped.** 10 s older than the newest: ``ExtrapolationException``.
 
 The Time You Ask For Picks the Case
 """""""""""""""""""""""""""""""""""
@@ -1478,15 +1605,15 @@ The third argument of ``lookupTransform`` is the time you ask for, and its value
        rclcpp::Duration::from_seconds(0.1));
 
 #. **Call 1.** ``tf2::TimePointZero`` asks for the newest time both frames have, so it is always **in the buffer**. That time can lag by up to 50 ms, plus the time a message takes to arrive: ``base_link`` arrives every 0.05 s (20 times a second), and ``base_link`` to ``laser`` is static.
-#. **Call 2.** ``stamp`` is when the scan was taken. In the last 10 s, it is **in the buffer**, and tf2 interpolates (next part). An older stamp was **dropped**; a stamp newer than the newest transform is **not here yet**. Both cases throw ``tf2::ExtrapolationException``.
-#. **Call 3.** The same stamp, with a 0.1 s timeout. If the transform is **not here yet**, the call waits up to 0.1 s for it, then throws if it never came. Otherwise, it acts like call 2.
+#. **Call 2.** ``stamp`` is when the lidar took the scan. The transform for that moment comes from another node, the ``ekf``, and can arrive after the scan does: until then the buffer's newest ``base_link`` is older than the stamp, so the stamp is **in the future** for the buffer. A stamp more than 10 s older than the newest transform was **dropped**. Both cases throw ``tf2::ExtrapolationException``.
+#. **Call 3.** The same stamp, with a 0.1 s timeout. If the stamp is **in the future** for the buffer, the call waits up to 0.1 s for it, then throws if it never came. Otherwise, it acts like call 2.
 
 Call 1 answers whenever both frames are in the buffer, so the dock listener uses it. A sensor's data belongs to its own time, so a node that moves a scan point asks for the scan's stamp, as in calls 2 and 3.
 
 How tf2 Interpolates
 """"""""""""""""""""
 
-The buffer rarely holds a transform at exactly the time you ask for. tf2 then takes the two stored just before and just after, and assumes the robot moved steadily between them. In this example, chosen for the numbers, ``base_link`` is stored at 2.20 s (x 1.00 m, heading 10.0°) and at 2.25 s (x 1.02 m, heading 11.0°), and a node asks for 2.23 s:
+The time you ask for is usually a sensor's stamp, such as the scan's in call 2. The lidar and the ``ekf`` stamp at their own ticks, so that moment falls between two transforms: tf2 takes the one stamped just before and the one just after, and assumes the robot moved steadily between them. In this example, chosen for the numbers, ``base_link`` is stored at 2.20 s (x 1.00 m, heading 10.0°) and at 2.25 s (x 1.02 m, heading 11.0°), and a node asks for 2.23 s:
 
 #. **How far along.** 2.23 s is 0.03 s after 2.20 s, in a 0.05 s gap: 0.03 / 0.05 = 0.6 of the way.
 #. **Position.** 0.6 of the way from 1.00 m to 1.02 m: 1.00 + 0.6 × 0.02 = 1.012 m.
@@ -1557,6 +1684,82 @@ Use a Transform
 
 A lookup says where a frame is. More often, you have a point, such as a lidar return, and you need it in another frame.
 
+How a Lidar Sees
+""""""""""""""""
+
+The lidar on the ROSbot turns and sends out beams in every direction. Each beam returns the distance to what it hits. One full turn is one ``/scan`` message.
+
+One beam at a time: the lidar measures one direction, then the next, as it turns from :math:`-180^\circ` to :math:`+180^\circ` around ``laser``'s :math:`z`. In the simulation, each beam reads 0.05 to 30 m. The table compares the simulation with the real Slamtec RPLIDAR S2 [6]_:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * -
+     - Simulation
+     - Real S2 [6]_
+   * - Turns a second
+     - about 10
+     - 10
+   * - Beams a turn
+     - 3000
+     - about 3,200
+   * - One beam every
+     - 0.12°
+     - 0.1125°
+
+The simulation's 10 comes from ``ros2 topic hz /scan``, which gave 9.6 to 9.9 scans a second. In the interactive slides, a 3D view of the patrol hall shows the beams. Play turns one beam around slowly (one turn in 12 s, 1/120 of the real speed), and each beam stops at a wall, a door or a crate. Zoom in flies close to the lidar, and Robot model shows the ROSbot in its real colors.
+
+The LaserScan Message
+"""""""""""""""""""""
+
+Each turn arrives on ``/scan`` as one ``sensor_msgs/msg/LaserScan``. These are its fields, from ``ros2 interface show sensor_msgs/msg/LaserScan``, with the comments left out and the nesting shown as indentation:
+
+.. code-block:: text
+
+   std_msgs/Header header
+     builtin_interfaces/Time stamp
+       int32 sec
+       uint32 nanosec
+     string frame_id
+   float32 angle_min
+   float32 angle_max
+   float32 angle_increment
+   float32 time_increment
+   float32 scan_time
+   float32 range_min
+   float32 range_max
+   float32[] ranges
+   float32[] intensities
+
+The values below are one measured message (``ros2 topic echo --once --no-arr /scan``, with the simulation running):
+
+.. code-block:: text
+
+   header:
+     stamp:
+       sec: 10
+       nanosec: 800000000
+     frame_id: laser
+   angle_min: -3.1415927410125732
+   angle_max: 3.1415927410125732
+   angle_increment: 0.002095093484967947
+   time_increment: 0.0
+   scan_time: 0.0
+   range_min: 0.05000000074505806
+   range_max: 30.0
+   ranges: '<sequence type: float, length: 3000>'
+   intensities: '<sequence type: float, length: 3000>'
+
+- **Header.** ``stamp`` is when the scan was taken (10.8 s of simulated time in the measured message). ``frame_id`` is ``laser``: every range is measured in that frame.
+- **Angles.** The first and last beam, :math:`-3.1416` and :math:`+3.1416` rad, and the step between beams, 0.002095 rad (0.12°). The message says the angles are "measured around the positive Z axis (counterclockwise, if Z is up) with zero angle being forward along the x axis".
+- **Timing.** The time between two beams and between two scans. The simulation sends 0 for both: it measures a whole turn at once. ``ros2 topic hz /scan`` gives about 10 scans a second.
+- **Limits.** 0.05 to 30 m. A range outside them is no hit: the message says such values "should be discarded".
+- **Ranges.** 3000 numbers, one per beam, in meters. Beam :math:`i` points at ``angle_min`` + :math:`i` × ``angle_increment``.
+- **Intensities.** 3000 numbers too: how strongly each beam came back, in the device's own units.
+
+In the interactive slides, a click on a step lights up its lines in the message.
+
 Moving a Point by Hand
 """"""""""""""""""""""
 
@@ -1599,7 +1802,7 @@ The node finds the obstacle nearest to the lidar in each scan and asks tf2 where
 
 #. **Find the nearest return.** Keep the smallest of the 3000 ranges in a ``/scan`` message. Skip ``inf`` (no hit) and ranges of 0.3 m or less (the robot's own body: 22 beams hit it, 0.05 to 0.083 m away, measured in the simulation).
 #. **Make it a point.** Range :math:`r` and beam angle :math:`\theta` give :math:`x = r\cos\theta`, :math:`y = r\sin\theta` in ``laser``, at the scan's time.
-#. **Move it to** ``odom``. tf2 moves the point with the robot's pose at the scan's time. The node never adds 0.020 m or turns 180°.
+#. **Move it to** ``odom``. tf2 applies the robot's pose at the scan's time and the lidar's mounting (0.020 m ahead, turned 180°), not the node.
 
 The Class's Three Data Members
 """"""""""""""""""""""""""""""
@@ -1620,14 +1823,14 @@ The Class's Three Data Members
    };
 
 - Line 26: ``scan_callback`` runs once per scan and does the work; ``nearest_point_node.cpp`` defines it (Steps 1 to 4).
-- Line 27: ``buffer_`` keeps every transform the node hears, for the last 10 s (the default), so it can answer for a past time.
+- Line 27: ``buffer_`` keeps every transform the node hears, 10 s of them per frame (the default), so it can answer for a past time.
 - Line 28: ``listener_`` subscribes to ``/tf`` and ``/tf_static`` and puts each transform in ``buffer_``.
 - Lines 29 and 30: ``scan_subscription_`` receives the ``/scan`` messages of the lidar.
 
 The Constructor Builds Them
 """""""""""""""""""""""""""
 
-The constructor names the node and builds the members in the order they are declared: buffer, listener, subscription.
+Each step below says what the constructor sets up.
 
 .. code-block:: cpp
    :caption: include/l13_rosbot/nearest_point_node.hpp, lines 14 to 23
@@ -1675,7 +1878,7 @@ Step 1: Test Every Beam
 - Lines 20 and 21: ``scan_callback`` gets one ``LaserScan``: about 3000 ranges, one per beam, all measured in the lidar's frame.
 - Lines 24 and 25: ``nearest_m`` starts at infinity, so the first real range is nearer. ``angle_rad`` will hold the nearest beam's angle.
 - Lines 26 and 27: ``i`` counts the beams; ``range_m`` is beam ``i``'s range, in meters.
-- Lines 28 and 29: a range counts if it is finite (``inf``: the beam hit nothing), beyond ``robot_reach_m`` (0.3 m, line 17: closer returns hit the robot), and nearer than the best so far.
+- Lines 28 and 29: a range counts if it is finite (``inf``: the beam hit nothing), beyond ``robot_reach_m`` (0.3 m, a constant near the top of ``nearest_point_node.cpp``, above the lines shown: closer returns hit the robot), and nearer than the best so far.
 
 Step 2: Keep the Nearest Beam
 """""""""""""""""""""""""""""
@@ -1697,8 +1900,14 @@ A beam that passes the test becomes the nearest so far. After the loop, the near
        }
 
 - Line 30: keep its range, the nearest so far.
-- Lines 31 and 32: keep its angle. The first beam points at ``angle_min``; beam ``i`` is ``i`` steps of ``angle_increment`` further.
+- Lines 31 and 32: keep its angle: the beam's direction in ``laser``, counterclockwise from :math:`x`. Beam ``i`` is ``i`` steps past ``angle_min`` (the figure below).
 - Lines 35 to 37: if no beam hit anything, ``nearest_m`` is still infinity: there is no point to move, and the callback returns.
+
+.. figure:: /_static/images/l13/scan_angle.png
+   :width: 40%
+   :alt: The laser frame seen from above, x to the right in red and y up in green. A teal arrow from the origin runs left along minus x, tagged A. A second teal arrow runs from the origin down and to the left, tagged B. A small arc with tick marks, tagged C, joins the two arrows, going counterclockwise from A to B.
+
+   The beam angle. A: beam 0, at ``angle_min`` = -180°, along -x of ``laser``. B: beam ``i``, at ``angle_min + i * angle_increment``, counterclockwise from :math:`x`. C: ``i`` steps of 0.12°, drawn larger.
 
 Step 3: Make It a Point in laser
 """"""""""""""""""""""""""""""""
@@ -1720,11 +1929,11 @@ Lines 41 and 42 turn the nearest range and angle into a point; a ``PointStamped`
 - Line 40: the scan's own header: frame ``laser``, the time of the scan. tf2 reads both.
 - Lines 41 and 42: the range :math:`r` and angle :math:`\theta` become :math:`x = r\cos\theta` and :math:`y = r\sin\theta` in ``laser``. :math:`z` stays 0: the lidar scans a plane.
 
-.. figure:: /_static/images/l13/point_polar.png
-   :width: 60%
-   :alt: A top view of the laser frame, x to the right in red and y up in green. An orange arrow labeled r = 1.91 m goes from the origin down and to the left to a point. An arc from the x axis, labeled theta = -162.2 degrees, turns to the arrow. Dashed lines drop from the point to the axes, labeled x = -1.82 and y = -0.58.
+.. figure:: /_static/images/l13/point_polar_3d.png
+   :width: 70%
+   :alt: A 3D view of the hall from above, on a floor grid. At the right, the small ROSbot with its laser frame: a green y axis, a red x axis and a blue z axis. An orange line labeled r = 1.91 m runs from the laser frame down and to the left to an orange dot at the foot of a gray wall. An arc from the red x axis, going the long way round below the robot, is labeled theta = -162.2 degrees. Dashed lines from the dot are labeled x = -1.82, along the vertical, and y = -0.58, along the horizontal.
 
-   The point of "Moving a Point by Hand": :math:`r = 1.91` m, :math:`\theta = -162.2°`.
+   The point of "Moving a Point by Hand", seen from above: :math:`r = 1.91` m, :math:`\theta = -162.2°`.
 
 Step 4: Move It to odom
 """""""""""""""""""""""
@@ -1757,6 +1966,32 @@ tf2 does the arithmetic of "Moving a Point by Hand": it chains the transforms fr
 - Line 46: the robot's pose at the scan's time may not be in the buffer yet: wait at most 0.1 s for it.
 - Lines 47 to 54: print the point in ``laser`` and in ``odom``, at most once a second (``THROTTLE``, 1000 ms).
 - Lines 43 and 55 to 57: if tf2 cannot answer in time, it throws an exception (line 55): warn, drop this point, and wait for the next scan.
+
+Step 5: Run It
+""""""""""""""
+
+In one terminal, start the simulation. In a second one, run the node on the simulation's clock:
+
+.. code-block:: bash
+
+   ros2 launch gp2_bringup gp2_sim.launch.py rviz:=true
+
+.. code-block:: bash
+
+   ros2 run l13_rosbot nearest_point_exe --ros-args -p use_sim_time:=true
+
+.. code-block:: text
+
+   point dropped: Lookup would require extrapolation into the past.
+     Requested time 354.200000 but the earliest data is at time 354.204000, ...
+   nearest point: laser (-1.83, -0.56), odom (1.52, 1.92)
+   nearest point: laser (-1.81, -0.58), odom (1.51, 1.91)
+
+The log prefixes are cut, and the long warning is broken after its first sentence. The run is measured, in the simulation's patrol world.
+
+- **First scans dropped.** The node's buffer fills from the moment it starts, so the first scans are older than its earliest transform. The ``catch`` warns.
+- **Then once a second.** The node prints at most one line a second (``THROTTLE``, 1000 ms), even at about 10 scans a second.
+- **Why it moves.** Gazebo adds Gaussian noise to each range. The standard deviation is :math:`\sigma` = 1.5 cm, from the S2 model in ``slamtec_rplidar.urdf.xacro`` of Husarion's ``husarion_components_description``. Many beams on the flat wall are almost as short, so the noise picks the nearest.
 
 Right Frame, Wrong Frame
 """"""""""""""""""""""""
@@ -2068,94 +2303,7 @@ The pose arrives 20 times a second, so a question about "right now" often comes 
 Debugging Frames
 ----------------
 
-The last section caught failed lookups in code. This section shows three tools that display the tree that is really running. Then it looks at broken trees, and at how each one shows.
-
-Three Tools
-^^^^^^^^^^^
-
-Three tools show the tree that is really running: ``view_frames`` writes it to a PDF, ``rqt_tf_tree`` draws it in a window, and RViz shows the frames in 3D.
-
-Tool #1: view_frames
-""""""""""""""""""""
-
-``view_frames`` draws the running tree: it listens for 5 s, then writes a PDF of the tree in the current folder.
-
-.. code-block:: bash
-
-   ros2 run tf2_tools view_frames
-
-With the simulation and our four nodes, the PDF has 27 arrows. A static transform reports a rate of 10000 and a buffer of 0 s: it has no history. Four of the arrows, as ``view_frames`` measured them:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 34 22 22 22
-
-   * - Arrow
-     - Average rate
-     - Buffer length
-     - Kind
-   * - ``odom`` to ``base_link``
-     - 20.2
-     - 3.90 s
-     - dynamic
-   * - ``odom`` to ``dock``
-     - 10000
-     - 0 s
-     - static
-   * - ``base_link`` to ``pan_link``
-     - 20.2
-     - 4.75 s
-     - dynamic
-   * - ``rplidar_link`` to ``laser``
-     - 10000
-     - 0 s
-     - static
-
-In the interactive slides, you click an arrow of this list to see its numbers.
-
-Tool #2: rqt_tf_tree
-""""""""""""""""""""
-
-``rqt_tf_tree`` draws the live tree in a window. Its Refresh button, the second in the toolbar, draws the tree again whenever you like. ``view_frames`` cannot: it writes one PDF and stops. ``rqt_tf_tree`` writes no file.
-
-.. code-block:: bash
-
-   ros2 run rqt_tf_tree rqt_tf_tree
-
-.. figure:: /_static/images/l13/rqt_tf_tree_window.png
-   :width: 100%
-   :alt: The rqt window titled rqt_tf_tree__RosTfTree - rqt, with a panel named TF Tree. Its toolbar has, from the left, the Clear TF Buffer and Refresh TF Tree buttons, the checked boxes Highlight and Fit, the Fit in view button and, on the right, four save and load buttons. Below, the tree of the simulation: odom at the top, then base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: the four wheels, the four range sensors, camera_mount_link, cover_link and imu_link. Below camera_mount_link is oak_link with the camera's frames; below cover_link are rplidar_link and laser. Each arrow lists its broadcaster, default_authority, and its average rate, buffer length and oldest and newest transform times. The average rates of this run are 20.108 a second for odom to base_link, 17.416 for each wheel, and 10000.0 for every static transform.
-
-   The ``rqt_tf_tree`` window, with the simulation alone. The title bar and border are drawn on the capture.
-
-Each arrow lists what ``view_frames`` prints too. This run had the simulation alone, so ``dock`` and ``pan_link`` are not in it.
-
-Tool #3: RViz
-"""""""""""""
-
-RViz shows the frames in 3D, here on the running simulation with our four nodes. Three captures show it.
-
-.. figure:: /_static/images/l13/rviz_all_frames.png
-   :width: 60%
-   :alt: An RViz view of the ROSbot's model on a dark gray background. The axes and white names of all its frames are drawn on top of one another near the robot, and many names overlap and cannot be read. Thin yellow lines join the frames to their parents.
-
-   The whole robot: every frame at once.
-
-.. figure:: /_static/images/l13/rviz_five_frames.png
-   :width: 100%
-   :alt: An RViz view of a dark gray floor grid. Five frames are drawn with colored axes and white names: odom at the left, dock at the right, and the robot's base_link, laser and pan_link close together near the middle. Yellow lines join odom to the robot and odom to dock. Red dots, the lidar's returns, form long lines that run along the hall's walls.
-
-   Only five frames: ``odom``, ``base_link``, ``laser``, ``pan_link`` and ``dock``.
-
-.. figure:: /_static/images/l13/rviz_fixed_map.png
-   :width: 40%
-   :alt: RViz's Displays panel. Under Global Options, the Fixed Frame reads map. Global Status shows a red error mark, and RobotModel is in red. Grid, TF and LaserScan are listed with check marks. The TF display has options Show Names, Show Axes and Show Arrows ticked.
-
-   A fixed frame that does not exist: ``map``. The status turns red.
-
-#. **The whole robot.** Every frame, 28 of them: the names cover each other. Untick some in the TF display.
-#. **Only five frames.** ``odom``, ``base_link``, ``laser``, ``pan_link`` and ``dock``. The red dots are the lidar's returns, placed by tf2. They line up with the walls of the patrol world.
-#. **A fixed frame that does not exist.** The status turns red. Nothing publishes ``map``, so RViz cannot place anything. Set the fixed frame to ``odom``.
+The last section caught failed lookups in code. This section looks at broken trees, and at how each one shows in the error message and in the tools of the frame tree part: ``view_frames`` and ``rqt_tf_tree`` (:ref:`Draw the Whole Tree <l13-draw-tree>`) and RViz (:ref:`See the Frames in RViz <l13-see-rviz>`).
 
 Broken Trees
 ^^^^^^^^^^^^
@@ -2285,3 +2433,4 @@ Also: :doc:`GP2 </assignments/gp2>`, due December 11, uses this lecture in Week 
 .. [3] Open Robotics. Concepts: Tf2. https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html. ROS 2 Documentation: Jazzy.
 .. [4] Orocos Project. Kinematics and Dynamics Library (KDL). https://www.orocos.org/kdl.
 .. [5] Open Robotics. tf2. https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html. ROS 2 Documentation: Jazzy.
+.. [6] Slamtec. RPLIDAR S2: Specifications. https://www.slamtec.com/en/s2/spec.
