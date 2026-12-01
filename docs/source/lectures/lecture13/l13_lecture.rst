@@ -699,11 +699,11 @@ In the interactive slides, the tree is drawn as ``rqt_tf_tree`` draws it, and yo
 
 ``rqt_tf_tree`` draws the live tree in a window. Its Refresh button, the second in the toolbar, draws the tree again whenever you like. ``view_frames`` cannot: it writes one PDF and stops. ``rqt_tf_tree`` writes no file.
 
-.. figure:: /_static/images/l13/rqt_tf_tree_window.png
+.. figure:: /_static/images/l13/rqt_tf_tree_drawn.png
    :width: 100%
-   :alt: The rqt window titled rqt_tf_tree__RosTfTree - rqt, with a panel named TF Tree. Its toolbar has, from the left, the Clear TF Buffer and Refresh TF Tree buttons, the checked boxes Highlight and Fit, the Fit in view button and, on the right, four save and load buttons. Below, the tree of the simulation: odom at the top, then base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: the four wheels, the four range sensors, camera_mount_link, cover_link and imu_link. Below camera_mount_link is oak_link with the camera's frames; below cover_link are rplidar_link and laser. Each arrow lists its broadcaster, default_authority, and its average rate, buffer length and oldest and newest transform times. The average rates of this run are 20.108 a second for odom to base_link, 17.416 for each wheel, and 10000.0 for every static transform.
+   :alt: The frame tree of the simulation, drawn left to right as ellipses joined by arrows. odom points to base_link, which has two children, logical_camera_link and body_link. body_link has eleven children: fl_range, fr_range, rl_range, rr_range, camera_mount_link, cover_link, imu_link and the four wheel links. camera_mount_link leads to oak_link, whose children are oak_imu_frame, oak_left_camera_frame, oak_model_origin, oak_rgb_camera_frame and oak_right_camera_frame; each of the three camera frames has an optical frame. cover_link leads to rplidar_link, then laser. In the lower left: Recorded at time: 1795584025.31282 s.
 
-   The ``rqt_tf_tree`` window, with the simulation alone. The title bar and border are drawn on the capture. It is another run than the table's, so its rates differ a little.
+   The frame tree of the simulation alone, from the same run as the table, laid out as ``rqt_tf_tree`` lays it out. The table gives the five lines of four of its arrows.
 
 .. _l13-see-rviz:
 

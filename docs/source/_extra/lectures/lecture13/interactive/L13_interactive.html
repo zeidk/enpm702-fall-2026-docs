@@ -1167,7 +1167,7 @@ source install/setup.bash</pre></div>
 .rqtbox{border:2px solid var(--plate-edge);border-radius:8px;background:var(--card);padding:3px 6px;margin-top:4px}
 .rqtsvg{display:block;width:100%;height:auto;color:var(--ink)} .rqtsvg text{font-family:var(--sans);fill:currentColor}   /* Graphviz gives text no fill: black, unreadable on the dark card */
 .rqtsvg g.edge{cursor:pointer} .rqtsvg path.hit{stroke:transparent;stroke-width:14;pointer-events:stroke} .rqtsvg g.edge:hover path:not(.hit){stroke:var(--path)}
-.rqtbox{position:relative} .rqtrec{position:absolute;left:14px;top:6px;margin:0;color:var(--muted)}   /* in the empty corner above odom */
+.rqtbox{position:relative} .rqtrec{position:absolute;left:14px;bottom:4px;margin:0;max-width:9.5em;color:var(--muted)}   /* in the empty corner under odom, on two lines: the corner above odom holds fl_range since the tree runs left to right */
 #vf-say .rqtl{display:grid;grid-template-columns:auto auto;column-gap:22px;margin-top:2px} #vf-say .rqtl .w{grid-column:1/3}
 .rqtsvg g.edge.lit path:not(.hit){stroke:var(--path);stroke-width:3} .rqtsvg g.edge.lit polygon{fill:var(--path);stroke:var(--path)} .rqtsvg g.edge.lit text{fill:var(--path);font-weight:700}
 .rvstack{display:grid} .rvstack .rvz{grid-area:1/1}   /* slide 25's three RViz captures share one grid cell; the picked one shows */
