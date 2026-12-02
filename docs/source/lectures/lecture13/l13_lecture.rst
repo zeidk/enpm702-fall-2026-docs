@@ -602,7 +602,7 @@ The numbers of the static transforms are the simulation's, measured (``/tf_stati
      - ``base_link``
      - (0.12, 0, 0.2)
 
-In the interactive slides, you click a box to see its pose in its parent: the position (x, y, z) and the orientation (x, y, z, w). Each orange box carries a dot that slowly grows and shrinks, because its transform comes again and again on ``/tf``, standing still or not. Play drives the ROSbot 0.8 m and turns it 90° to the left, and the wheels turn; four Plays close a square. The pose of ``base_link`` and of the wheels updates as the robot moves. A second click on another box shows the second frame in the first, and the path between them is lit.
+In the interactive slides, you click a box to see its pose in its parent: the position (x, y, z) and the orientation (x, y, z, w). Each orange box carries a dot that slowly grows and shrinks, because its transform comes again and again on ``/tf``, standing still or not. Play drives the ROSbot 0.8 m and turns it 90° to the left, and the wheels turn; four Plays close a square. The pose of ``base_link`` and of the wheels updates as the robot moves. A second click on another box shows the second frame in the first, and the path between them is lit. With two boxes picked, a tag 1 or 2 on each box, and beside its name, shows which was picked first.
 
 .. figure:: /_static/images/l13/frame_tree_two_picks.png
    :width: 100%
@@ -703,7 +703,7 @@ Draw the Whole Tree
      - 0.0
      - static
 
-In the interactive slides, the tree is drawn top to bottom, as ``rqt_tf_tree`` draws it. A click opens it large, and a click on an arrow shows its five lines.
+In the interactive slides, the tree is drawn top to bottom, as ``rqt_tf_tree`` draws it. A click opens it over the whole window, where the mouse wheel zooms and a drag moves it, and a click on an arrow shows its five lines.
 
 ``rqt_tf_tree`` draws the live tree in a window. Its Refresh button, the second in the toolbar, draws the tree again whenever you like. ``view_frames`` cannot: it writes one PDF and stops. ``rqt_tf_tree`` writes no file.
 
@@ -908,7 +908,9 @@ Publish one frame, ``dock``, under ``odom``: a charging dock 2 m ahead of the ro
    * - Package
      - ``l13_rosbot``
    * - File
-     - ``dock_frame_node.hpp``, ``dock_frame_node.cpp``, ``dock_frame_main.cpp``
+     - | ``dock_frame_node.hpp``
+       | ``dock_frame_node.cpp``
+       | ``dock_frame_main.cpp``
    * - Node
      - ``dock_frame_node``
    * - Executable
@@ -1240,7 +1242,9 @@ Publish ``pan_link`` under ``base_link``, 20 times a second.
    * - Package
      - ``l13_rosbot``
    * - File
-     - ``pan_frame_node.hpp``, ``pan_frame_node.cpp``, ``pan_frame_main.cpp``
+     - | ``pan_frame_node.hpp``
+       | ``pan_frame_node.cpp``
+       | ``pan_frame_main.cpp``
    * - Node
      - ``pan_frame_node``
    * - Executable
@@ -1493,7 +1497,9 @@ Ask tf2 every second where ``dock`` is, as the robot sees it.
    * - Package
      - ``l13_rosbot``
    * - File
-     - ``dock_listener_node.hpp``, ``dock_listener_node.cpp``, ``dock_listener_main.cpp``
+     - | ``dock_listener_node.hpp``
+       | ``dock_listener_node.cpp``
+       | ``dock_listener_main.cpp``
    * - Node
      - ``dock_listener_node``
    * - Executable
@@ -1772,6 +1778,8 @@ The values below are one measured message (``ros2 topic echo --once --no-arr /sc
 - **Ranges.** 3000 numbers, one per beam, in meters. Beam :math:`i` points at ``angle_min`` + :math:`i` × ``angle_increment``.
 - **Intensities.** 3000 numbers too: how strongly each beam came back, in the device's own units.
 
+In the interactive slides, a 3D view of the lidar, in ``laser``, shows each step's fields on it: the frame and the stamp; the turn from :math:`-180°` to :math:`+180°` counterclockwise about :math:`z`, with one 0.12° step drawn larger (``angle_min`` and ``angle_max`` point the same way, along :math:`-x`); the two zero times; the 0.05 m ring just outside the lidar, with ``range_max`` far outside the view; and the measured beam 148, 1.91 m long, for the ranges and the intensities.
+
 In the interactive slides, a click on a step lights up its lines in the message.
 
 Moving a Point by Hand
@@ -1808,7 +1816,9 @@ The node finds the obstacle nearest to the lidar in each scan and asks tf2 where
    * - Package
      - ``l13_rosbot``
    * - File
-     - ``nearest_point_node.hpp``, ``nearest_point_node.cpp``, ``nearest_point_main.cpp``
+     - | ``nearest_point_node.hpp``
+       | ``nearest_point_node.cpp``
+       | ``nearest_point_main.cpp``
    * - Node
      - ``nearest_point_node``
    * - Executable
@@ -2085,7 +2095,9 @@ Do the job of ``nearest_point_node`` with no tf2 at all: KDL frames, multiplied 
    * - Package
      - ``l13_rosbot``
    * - File
-     - ``kdl_point_node.hpp``, ``kdl_point_node.cpp``, ``kdl_point_main.cpp``
+     - | ``kdl_point_node.hpp``
+       | ``kdl_point_node.cpp``
+       | ``kdl_point_main.cpp``
    * - Node
      - ``kdl_point_node``
    * - Executable

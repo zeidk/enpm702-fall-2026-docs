@@ -223,6 +223,15 @@ body.phone #corner button{font-size:15px;min-height:36px}
 #brk .bk-resume{font-size:28px;padding:12px 40px;border-radius:14px;background:var(--follow);border-color:var(--follow);color:#fff;font-weight:700}
 #brk .bk-resume:hover,#brk .bk-resume:focus-visible{filter:brightness(1.1)}
 :root[data-theme="dark"] #brk .bk-resume{color:var(--card)}   /* the dark theme's light orange needs dark text */
+/* butterflies on the break page (user, 2026-12-02: "I want to see some butterflies flying around. 5 butterflies for 5 minutes, 10 for 10 min,
+   15 for 15 min. For each min passed, one butterfly flies off the screen"): each wanders over the page behind the card, its wings flapping;
+   each minute one heads for the nearest edge and leaves */
+#brk .bfly{position:absolute;left:0;top:0;z-index:1;pointer-events:none;will-change:transform}
+#brk .bfly svg{display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))} #brk .bfly .wl,#brk .bfly .wr{transform-box:fill-box;animation:bkflap .28s ease-in-out infinite alternate}
+#brk .bfly .wl{transform-origin:100% 50%} #brk .bfly .wr{transform-origin:0% 50%}
+@keyframes bkflap{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+#brk .bfly.gone{opacity:0;transition:opacity 1.2s}
+@media (prefers-reduced-motion: reduce){ #brk .bfly .wl,#brk .bfly .wr{animation:none} }
 #brk .bk-x{position:absolute;top:10px;right:14px;font-size:26px;padding:0 10px;border:0;background:none;color:var(--muted)}
 #brk .bubble{position:absolute;bottom:-60px;border-radius:50%;opacity:.55;z-index:1;animation:bkrise linear infinite}
 @keyframes bkrise{to{transform:translateY(-118vh) translateX(var(--dx,0px))}}
@@ -657,6 +666,10 @@ svg [role="button"]:focus-visible{outline:3px solid var(--focus);outline-offset:
 /* the instructions inside a 3D view are small (user, 2026-11-29: "Make the instruction font smaller in all 3D views (these are the purple text)"):
    15 px, under the 20 px floor by the user's choice; check_frames.py skips them, as it skips .fvplay */
 .fv .fighint{font-size:15px;padding:1px 8px;border-width:1px}
+/* the full-view button of a 3D view (data-full, tfview.js) and the view over its whole slide */
+.fv .fvfull{position:absolute;right:8px;bottom:8px;z-index:5;width:44px;height:40px;padding:5px;line-height:0;border-width:1px;color:var(--act);border-color:color-mix(in srgb,var(--act) 40%,var(--plate-edge));background:var(--card)}
+.fv .fvfull svg{width:100%;height:100%}
+.fv.fvbig{position:absolute;inset:10px;z-index:40;height:auto !important;min-height:0 !important;max-height:none !important;box-shadow:0 18px 50px rgba(15,25,40,.35)}
 .fv .fighint.ico{padding:4px 5px;line-height:0} .fighint.ico svg{display:block;width:36px;height:29px;fill:currentColor}   /* the 3D icon in the plum pill */
 #whypop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38)}
 #whypop.on{display:flex}
@@ -682,6 +695,7 @@ ol.csteps li:hover{background:var(--hover)} ol.csteps li.on{border-color:var(--l
 .taskt td{padding:11px 20px;vertical-align:middle;border-top:1px solid var(--plate-edge)} .taskt tr:first-child td{border-top:0}
 .taskt td:first-child{width:170px;font-weight:700;color:var(--slate);background:color-mix(in srgb,var(--slate) 9%,var(--card));border-right:2px solid var(--plate-edge)}
 .taskt tr:nth-child(even) td:last-child{background:var(--zebra)}
+.taskt td:has(> .file + br){line-height:1.12;padding-top:5px;padding-bottom:5px}   /* one file per line in the task tables (user, 2026-12-02: "make one line for each file name"), closed up */
 /* two side-by-side cards that compare two kinds (L13 slide 20, user 2026-11-28): each with a colored icon disc, a name and a one-line meaning,
    then label and value pairs on a soft tint of its color; blue for static, orange for dynamic, as the frame tree colors its boxes */
 .vs2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -1157,7 +1171,9 @@ source install/setup.bash</pre></div>
 .fv-name .fk-dyn{color:#B5622A} .fv-name .fk-st{color:#2D6CA2} :root[data-theme="dark"] .fv-name .fk-dyn{color:#E39158} :root[data-theme="dark"] .fv-name .fk-st{color:#4F7FD6}
 #tf-3d .fv-tag{display:none !important}   /* the translation arrow is named by its KaTeX label, not the plain-text tag */
 #tn-3d .fv-tag{display:none !important}
-#ft-3d .fv-tag{display:none !important}   /* slide 21's path arrows carry no tag: the lit tree names the path */
+#ft-3d .fv-tag{display:none !important}
+.picktags circle.pk{fill:var(--tagbg)} .picktags text.pk{fill:var(--tagfg);font:700 20px var(--sans)}   /* slide 21's pick tags */
+#ft-say .tg{width:26px;height:26px;font-size:17px;vertical-align:1px;margin-right:4px}   /* slide 21's path arrows carry no tag: the lit tree names the path */
 .tn-sl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px} .tn-sl .row{margin:1px 0;flex-wrap:nowrap} .tn-sl .row .lbl{min-width:4.4em;white-space:nowrap} .tn-sl .rng{flex:1 1 0;min-width:0} .tn-sl .rng input[type=range]{width:100%}
 /* slide 18's gimbal lock (2026-12-01): a button in the view's top-right corner; the note under the numbers, not over the view (it hid
    frame A there); it keeps its space while hidden (visibility), so the slide never changes size */
@@ -1168,19 +1184,23 @@ source install/setup.bash</pre></div>
 .rqtsvg{display:block;width:100%;height:auto;color:var(--ink)} .rqtsvg text{font-family:var(--sans);fill:currentColor}   /* Graphviz gives text no fill: black, unreadable on the dark card */
 /* the tree large (user, 2026-12-01: "show the tree from top to bottom. It's fine if it's too small on the slide. Clicking on it opens it in a
    popup to better see"): the same SVG moves into #ftpop and back, so its arrows keep their clicks */
-#ftpop{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;background:rgba(15,25,40,.55)}
+#ftpop{position:fixed;inset:0;z-index:1100;display:none;align-items:stretch;justify-content:stretch;background:var(--card)}   /* the whole window (user, 2026-12-01: "clicking the view make it full screen") */
 #ftpop.on{display:flex}
-#ftpop .ft-card{width:96vw;max-height:94vh;overflow:auto;box-sizing:border-box;padding:16px 22px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#ftpop .ft-card{width:100vw;height:100vh;overflow:auto;box-sizing:border-box;padding:16px 22px 18px;display:flex;flex-direction:column;background:var(--card);color:var(--ink)}
+#ftpop .ft-hold{flex:1;display:flex;align-items:center;min-height:0;overflow:hidden;cursor:grab} #ftpop .ft-hold.drag{cursor:grabbing} #ftpop .ft-hold .rqtsvg{width:100%;height:100%;max-height:none}
+#ftpop .ft-hint{font-size:18px;color:var(--muted)} #ftpop .ft-z{font-size:22px;padding:4px 14px;min-width:48px}
 #ftpop .ft-head{display:flex;align-items:center;gap:16px;margin:0 0 8px} #ftpop .ft-head h3{margin:0;font-size:28px;color:var(--slate);flex:1}
 #ftpop .ft-head button{font-size:22px;padding:4px 16px}
 #ftpop .ft-hold .rqtsvg{width:100%} #ftpop .ft-hold .rqtsvg text{font-size:14px}
 #ftpop .ft-foot{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-top:8px}
 #ftpop .ft-say{font-size:22px;line-height:1.35;min-height:96px} #ftpop .ft-say .rqtl{display:grid;grid-template-columns:auto auto auto;column-gap:26px}
 #ftpop .ft-rec{margin:0;color:var(--muted);font-size:20px}
-.rqtsvg g.edge{cursor:pointer} .rqtsvg path.hit{stroke:transparent;stroke-width:14;pointer-events:stroke} .rqtsvg g.edge:hover path:not(.hit){stroke:var(--path)}
+/* a frame under the pointer: its oval filled and outlined (user, 2026-12-01: "Mouse hover on each frame does not look good. Highlight the ovals") */
+.rqtsvg g.gvnode ellipse{fill:var(--card);transition:fill .15s,stroke-width .15s} .rqtsvg g.gvnode:hover ellipse{fill:var(--hl);stroke:var(--live);stroke-width:2.5}
+.rqtsvg g.gvedge{cursor:pointer} .rqtsvg path.hit{stroke:transparent;stroke-width:14;pointer-events:stroke} .rqtsvg g.gvedge:hover path:not(.hit){stroke:var(--path)}
 .rqtbox{position:relative;cursor:zoom-in} .rqtbox > .rqtsvg{width:84%;margin-left:auto}   /* small on the slide; the popup shows it large */ .rqtrec{position:absolute;left:14px;top:6px;margin:0;max-width:9.5em;color:var(--muted)}   /* in the top-left corner, empty in the top-to-bottom tree, on two lines */
 #vf-say .rqtl{display:grid;grid-template-columns:auto auto;column-gap:22px;margin-top:2px} #vf-say .rqtl .w{grid-column:1/3}
-.rqtsvg g.edge.lit path:not(.hit){stroke:var(--path);stroke-width:3} .rqtsvg g.edge.lit polygon{fill:var(--path);stroke:var(--path)} .rqtsvg g.edge.lit text{fill:var(--path);font-weight:700}
+.rqtsvg g.gvedge.lit path:not(.hit){stroke:var(--path);stroke-width:3} .rqtsvg g.gvedge.lit polygon{fill:var(--path);stroke:var(--path)} .rqtsvg g.gvedge.lit text{fill:var(--path);font-weight:700}
 .rvstack{display:grid} .rvstack .rvz{grid-area:1/1}   /* slide 25's three RViz captures share one grid cell; the picked one shows */
 .rvz{border:2px solid var(--plate-edge);border-radius:8px;display:block;width:100%;height:380px;object-fit:contain;background:#303030}
 #tn-num{line-height:1.35} #tn-num .tn-m{margin:4px 0}   /* slide 18's numbers: the matrix on its own line, the quaternion on two */
@@ -1270,7 +1290,7 @@ source install/setup.bash</pre></div>
   <h2>A robot drives to what it sees</h2><div class="fit"><div class="fitin">
   <p class="goal">The camera sees a ball. This robot has no map, so it needs the ball in <code class="fr">odom</code> to drive to it.</p>
   <div class="story">
-    <div class="fv" id="st1-3d" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view, from three quarters behind, of the ROSbot on a grid in odom, with its camera's field of view on the floor, an orange ball ahead and to its left, and the axes of three frames: the camera, base_link and odom."></div>
+    <div class="fv" id="st1-3d" data-full data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view, from three quarters behind, of the ROSbot on a grid in odom, with its camera's field of view on the floor, an orange ball ahead and to its left, and the axes of three frames: the camera, base_link and odom."></div>
     <div>
       <table class="sttab nolive" id="st1-tab"><tr><th>ball in</th><th style="text-align:right">x (m)</th><th style="text-align:right">y (m)</th><th style="text-align:right">z (m)</th></tr></table>
       <div class="row" style="margin-top:10px"><button id="st1-play">Play</button></div>
@@ -1283,7 +1303,7 @@ source install/setup.bash</pre></div>
   <h2>A gripper grasps what its camera sees</h2><div class="fit"><div class="fitin">
   <p class="goal">A camera on the gripper sees a cube. The arm moves from its base, so it needs the cube in <code class="fr">base_link</code>. A fixed arm has no <code class="fr">odom</code> or <code class="fr">map</code>: its root is the room's frame, <code class="fr">world</code>.</p>
   <div class="story" style="grid-template-columns:1fr 520px">
-    <div class="fv" id="st2-3d" style="height:436px" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view of a robotic arm, black and copper, with a two-finger gripper above an orange cube on a gray stand. The axes of four frames are drawn: the camera in a red box on the side of the gripper, end_effector_link between the fingers, base_link at the arm's base, and world on the floor behind the base."></div>
+    <div class="fv" id="st2-3d" data-full style="height:436px" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="in" role="img" aria-label="A 3D view of a robotic arm, black and copper, with a two-finger gripper above an orange cube on a gray stand. The axes of four frames are drawn: the camera in a red box on the side of the gripper, end_effector_link between the fingers, base_link at the arm's base, and world on the floor behind the base."></div>
     <div>
       <table class="sttab nolive" id="st2-tab"><tr><th>cube in</th><th style="text-align:right">x (m)</th><th style="text-align:right">y (m)</th><th style="text-align:right">z (m)</th></tr></table>
       <div class="row" style="margin-top:10px"><button id="st2-play">Play</button></div>
@@ -1296,7 +1316,7 @@ source install/setup.bash</pre></div>
   <h2>A car places a pedestrian on the road</h2><div class="fit"><div class="fitin">
   <p class="goal">The car's camera sees a pedestrian ahead. To plan its stop, the car needs the pedestrian on the <code class="fr">map</code>, through REP 105's chain: <code class="fr">map</code>, <code class="fr">odom</code>, <code class="fr">base_link</code>.</p>
   <div class="story" style="grid-template-columns:1fr 520px">
-    <div class="fv" id="st3-3d" style="height:436px" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="top" role="img" aria-label="A 3D view of a Tesla Model 3 in the right lane of a two-lane road, a crosswalk ahead and an orange pedestrian on it. The axes of four frames are drawn: the camera behind the windshield, base_link under the rear axle, odom 2 m behind the car's start, and map on the center line, beside that start."></div>
+    <div class="fv" id="st3-3d" data-full style="height:436px" data-hint="drag to turn · shift-drag to pan · scroll to zoom" data-hint-at="top" role="img" aria-label="A 3D view of a Tesla Model 3 in the right lane of a two-lane road, a crosswalk ahead and an orange pedestrian on it. The axes of four frames are drawn: the camera behind the windshield, base_link under the rear axle, odom 2 m behind the car's start, and map on the center line, beside that start."></div>
     <div>
       <table class="sttab nolive" id="st3-tab"><tr><th>pedestrian in</th><th style="text-align:right">x (m)</th><th style="text-align:right">y (m)</th><th style="text-align:right">z (m)</th></tr></table>
       <div class="row" style="margin-top:10px"><button id="st3-play">Play</button></div>
@@ -1485,7 +1505,7 @@ twist:
     <li><b>In the view</b> (chosen for this example): <span style="white-space:nowrap">\({}^{A}t_B = (2, 1, 0)\) m</span>, \(\theta = 90°\), \({}^{B}p = (2, 0, 1)\). Turning \({}^{B}p\) by 90° about \(z\) gives \((0, 2, 1)\); adding \({}^{A}t_B\) gives \({}^{A}p = (2, 3, 1)\).</li>
   </ul>
   <div>
-    <div class="fv" id="tf-3d" data-hint="drag to turn" data-hint-at="in" style="height:420px" role="img" aria-label="A 3D view of two frames, A at the origin and B two meters along x-hat A and one along y-hat A, turned 90 degrees about z, so x-hat B points along y-hat A. A violet dotted arrow, the translation A t B, goes from O_A to O_B. A point P sits two meters along x-hat B and one meter up. The grid squares are one meter."></div>
+    <div class="fv" id="tf-3d" data-full data-hint="drag to turn" data-hint-at="in" style="height:420px" role="img" aria-label="A 3D view of two frames, A at the origin and B two meters along x-hat A and one along y-hat A, turned 90 degrees about z, so x-hat B points along y-hat A. A violet dotted arrow, the translation A t B, goes from O_A to O_B. A point P sits two meters along x-hat B and one meter up. The grid squares are one meter."></div>
   </div>
   </div></div>
 </div></div></section>
@@ -1619,231 +1639,231 @@ twist:
 <svg id="ft-rqt" class="rqtsvg" role="img" aria-label="The frame tree of the simulation, as rqt_tf_tree draws it: odom at the top, base_link under it, then logical_camera_link and body_link, and body_link's children, the wheels, range sensors, IMU, cover and camera mount, with the camera and lidar frames below them. Each arrow carries five lines: broadcaster, average rate, buffer length, most recent transform and oldest transform. A box at the top gives the time the tree was recorded."
  viewBox="0.00 0.00 1484.38 301.73" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(0.72 301.01)">
-<g id="node1" class="node">
+<g id="node1" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="778.42" cy="-242.23" rx="44.6" ry="12.04"/>
 <text text-anchor="middle" x="778.42" y="-238.53" font-size="14.00">base_link</text>
 </g>
-<g id="node2" class="node">
+<g id="node2" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="708.42" cy="-196.19" rx="90.52" ry="12.04"/>
 <text text-anchor="middle" x="708.42" y="-192.49" font-size="14.00">logical_camera_link</text>
 </g>
-<g id="edge1" class="edge" data-e="base_link logical_camera_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from base_link to logical_camera_link">
+<g id="edge1" class="gvedge" data-e="base_link logical_camera_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from base_link to logical_camera_link">
 <path class="hit" fill="none" d="M762.18,-231.01C752.88,-225.16 741.07,-217.73 730.89,-211.32"/>
 <path fill="none" stroke="currentColor" d="M762.18,-231.01C752.88,-225.16 741.07,-217.73 730.89,-211.32"/>
 <polygon fill="currentColor" stroke="currentColor" points="731.72,-209.57 726.04,-208.27 729.67,-212.83 731.72,-209.57"/>
 </g>
-<g id="node4" class="node">
+<g id="node4" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="848.42" cy="-196.19" rx="45.92" ry="12.04"/>
 <text text-anchor="middle" x="848.42" y="-192.49" font-size="14.00">body_link</text>
 </g>
-<g id="edge3" class="edge" data-e="base_link body_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from base_link to body_link">
+<g id="edge3" class="gvedge" data-e="base_link body_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from base_link to body_link">
 <path class="hit" fill="none" d="M794.65,-231.01C804.23,-224.99 816.47,-217.28 826.86,-210.75"/>
 <path fill="none" stroke="currentColor" d="M794.65,-231.01C804.23,-224.99 816.47,-217.28 826.86,-210.75"/>
 <polygon fill="currentColor" stroke="currentColor" points="828.15,-212.21 831.78,-207.65 826.1,-208.95 828.15,-212.21"/>
 </g>
-<g id="node3" class="node">
+<g id="node3" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="778.42" cy="-288.27" rx="27.65" ry="12.04"/>
 <text text-anchor="middle" x="778.42" y="-284.57" font-size="14.00">odom</text>
 </g>
-<g id="edge2" class="edge" data-e="odom base_link" data-l="Broadcaster: default_authority|Average rate: 20.36|Buffer length: 2.996|Most recent transform: 25.292|Oldest transform: 22.296" tabindex="0" role="button" aria-label="the transform from odom to base_link">
+<g id="edge2" class="gvedge" data-e="odom base_link" data-l="Broadcaster: default_authority|Average rate: 20.36|Buffer length: 2.996|Most recent transform: 25.292|Oldest transform: 22.296" tabindex="0" role="button" aria-label="the transform from odom to base_link">
 <path class="hit" fill="none" d="M778.42,-276.16C778.42,-271.29 778.42,-265.48 778.42,-260.09"/>
 <path fill="none" stroke="currentColor" d="M778.42,-276.16C778.42,-271.29 778.42,-265.48 778.42,-260.09"/>
 <polygon fill="currentColor" stroke="currentColor" points="780.34,-259.99 778.42,-254.49 776.49,-259.99 780.34,-259.99"/>
 </g>
-<g id="node5" class="node">
+<g id="node5" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="325.42" cy="-150.15" rx="38.37" ry="12.04"/>
 <text text-anchor="middle" x="325.42" y="-146.45" font-size="14.00">fl_range</text>
 </g>
-<g id="edge4" class="edge" data-e="body_link fl_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to fl_range">
+<g id="edge4" class="gvedge" data-e="body_link fl_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to fl_range">
 <path class="hit" fill="none" d="M816.82,-187.39C810.74,-186.13 804.41,-184.97 798.42,-184.17 608.33,-158.55 556.96,-191.55 367.42,-162.17 364.25,-161.68 360.98,-161.04 357.72,-160.33"/>
 <path fill="none" stroke="currentColor" d="M816.82,-187.39C810.74,-186.13 804.41,-184.97 798.42,-184.17 608.33,-158.55 556.96,-191.55 367.42,-162.17 364.25,-161.68 360.98,-161.04 357.72,-160.33"/>
 <polygon fill="currentColor" stroke="currentColor" points="357.7,-158.35 351.91,-158.98 356.83,-162.1 357.7,-158.35"/>
 </g>
-<g id="node6" class="node">
+<g id="node6" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="406.42" cy="-150.15" rx="38.78" ry="12.04"/>
 <text text-anchor="middle" x="406.42" y="-146.45" font-size="14.00">fr_range</text>
 </g>
-<g id="edge5" class="edge" data-e="body_link fr_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to fr_range">
+<g id="edge5" class="gvedge" data-e="body_link fr_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to fr_range">
 <path class="hit" fill="none" d="M816.81,-187.45C810.74,-186.18 804.4,-185.01 798.42,-184.17 644.52,-162.49 602.93,-186.46 449.42,-162.17 446.02,-161.63 442.5,-160.94 439.01,-160.18"/>
 <path fill="none" stroke="currentColor" d="M816.81,-187.45C810.74,-186.18 804.4,-185.01 798.42,-184.17 644.52,-162.49 602.93,-186.46 449.42,-162.17 446.02,-161.63 442.5,-160.94 439.01,-160.18"/>
 <polygon fill="currentColor" stroke="currentColor" points="439.35,-158.28 433.55,-158.92 438.48,-162.03 439.35,-158.28"/>
 </g>
-<g id="node7" class="node">
+<g id="node7" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="488.42" cy="-150.15" rx="38.78" ry="12.04"/>
 <text text-anchor="middle" x="488.42" y="-146.45" font-size="14.00">rl_range</text>
 </g>
-<g id="edge6" class="edge" data-e="body_link rl_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to rl_range">
+<g id="edge6" class="gvedge" data-e="body_link rl_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to rl_range">
 <path class="hit" fill="none" d="M816.53,-187.49C810.54,-186.23 804.31,-185.05 798.42,-184.17 680.68,-166.42 648.84,-181.91 531.42,-162.17 528.03,-161.6 524.51,-160.89 521.02,-160.11"/>
 <path fill="none" stroke="currentColor" d="M816.53,-187.49C810.54,-186.23 804.31,-185.05 798.42,-184.17 680.68,-166.42 648.84,-181.91 531.42,-162.17 528.03,-161.6 524.51,-160.89 521.02,-160.11"/>
 <polygon fill="currentColor" stroke="currentColor" points="521.36,-158.22 515.57,-158.84 520.49,-161.97 521.36,-158.22"/>
 </g>
-<g id="node8" class="node">
+<g id="node8" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="570.42" cy="-150.15" rx="39.7" ry="12.04"/>
 <text text-anchor="middle" x="570.42" y="-146.45" font-size="14.00">rr_range</text>
 </g>
-<g id="edge7" class="edge" data-e="body_link rr_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to rr_range">
+<g id="edge7" class="gvedge" data-e="body_link rr_range" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to rr_range">
 <path class="hit" fill="none" d="M815.96,-187.55C810.14,-186.32 804.11,-185.13 798.42,-184.17 717.22,-170.4 695.41,-177.09 614.42,-162.17 611.06,-161.55 607.58,-160.82 604.12,-160.05"/>
 <path fill="none" stroke="currentColor" d="M815.96,-187.55C810.14,-186.32 804.11,-185.13 798.42,-184.17 717.22,-170.4 695.41,-177.09 614.42,-162.17 611.06,-161.55 607.58,-160.82 604.12,-160.05"/>
 <polygon fill="currentColor" stroke="currentColor" points="604.5,-158.16 598.71,-158.79 603.63,-161.91 604.5,-158.16"/>
 </g>
-<g id="node9" class="node">
+<g id="node9" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="705.42" cy="-150.15" rx="91.43" ry="12.04"/>
 <text text-anchor="middle" x="705.42" y="-146.45" font-size="14.00">camera_mount_link</text>
 </g>
-<g id="edge8" class="edge" data-e="body_link camera_mount_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to camera_mount_link">
+<g id="edge8" class="gvedge" data-e="body_link camera_mount_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to camera_mount_link">
 <path class="hit" fill="none" d="M820.51,-186.59C798.74,-179.89 768.27,-170.5 744.14,-163.07"/>
 <path fill="none" stroke="currentColor" d="M820.51,-186.59C798.74,-179.89 768.27,-170.5 744.14,-163.07"/>
 <polygon fill="currentColor" stroke="currentColor" points="744.61,-161.2 738.79,-161.42 743.48,-164.88 744.61,-161.2"/>
 </g>
-<g id="node10" class="node">
+<g id="node10" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="848.42" cy="-150.15" rx="47.25" ry="12.04"/>
 <text text-anchor="middle" x="848.42" y="-146.45" font-size="14.00">cover_link</text>
 </g>
-<g id="edge9" class="edge" data-e="body_link cover_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to cover_link">
+<g id="edge9" class="gvedge" data-e="body_link cover_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to cover_link">
 <path class="hit" fill="none" d="M848.42,-184.07C848.42,-179.21 848.42,-173.39 848.42,-168.01"/>
 <path fill="none" stroke="currentColor" d="M848.42,-184.07C848.42,-179.21 848.42,-173.39 848.42,-168.01"/>
 <polygon fill="currentColor" stroke="currentColor" points="850.34,-167.91 848.42,-162.41 846.49,-167.91 850.34,-167.91"/>
 </g>
-<g id="node11" class="node">
+<g id="node11" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="940.42" cy="-150.15" rx="40.11" ry="12.04"/>
 <text text-anchor="middle" x="940.42" y="-146.45" font-size="14.00">imu_link</text>
 </g>
-<g id="edge10" class="edge" data-e="body_link imu_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to imu_link">
+<g id="edge10" class="gvedge" data-e="body_link imu_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from body_link to imu_link">
 <path class="hit" fill="none" d="M868.84,-185.41C882.51,-178.87 900.6,-170.21 915.18,-163.23"/>
 <path fill="none" stroke="currentColor" d="M868.84,-185.41C882.51,-178.87 900.6,-170.21 915.18,-163.23"/>
 <polygon fill="currentColor" stroke="currentColor" points="916.24,-164.85 920.37,-160.74 914.58,-161.38 916.24,-164.85"/>
 </g>
-<g id="node23" class="node">
+<g id="node23" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="1044.42" cy="-150.15" rx="60.21" ry="12.04"/>
 <text text-anchor="middle" x="1044.42" y="-146.45" font-size="14.00">fl_wheel_link</text>
 </g>
-<g id="edge22" class="edge" data-e="body_link fl_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to fl_wheel_link">
+<g id="edge22" class="gvedge" data-e="body_link fl_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to fl_wheel_link">
 <path class="hit" fill="none" d="M881.67,-187.72C914.63,-180.31 965.3,-168.92 1001.33,-160.83"/>
 <path fill="none" stroke="currentColor" d="M881.67,-187.72C914.63,-180.31 965.3,-168.92 1001.33,-160.83"/>
 <polygon fill="currentColor" stroke="currentColor" points="1002.04,-162.64 1006.99,-159.56 1001.2,-158.88 1002.04,-162.64"/>
 </g>
-<g id="node24" class="node">
+<g id="node24" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="1169.42" cy="-150.15" rx="60.62" ry="12.04"/>
 <text text-anchor="middle" x="1169.42" y="-146.45" font-size="14.00">fr_wheel_link</text>
 </g>
-<g id="edge23" class="edge" data-e="body_link fr_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to fr_wheel_link">
+<g id="edge23" class="gvedge" data-e="body_link fr_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to fr_wheel_link">
 <path class="hit" fill="none" d="M889.28,-190.42C939.87,-184.41 1028.63,-173.48 1104.42,-162.17 1109.77,-161.37 1115.36,-160.49 1120.91,-159.59"/>
 <path fill="none" stroke="currentColor" d="M889.28,-190.42C939.87,-184.41 1028.63,-173.48 1104.42,-162.17 1109.77,-161.37 1115.36,-160.49 1120.91,-159.59"/>
 <polygon fill="currentColor" stroke="currentColor" points="1121.33,-161.47 1126.45,-158.68 1120.71,-157.67 1121.33,-161.47"/>
 </g>
-<g id="node25" class="node">
+<g id="node25" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="1295.42" cy="-150.15" rx="60.62" ry="12.04"/>
 <text text-anchor="middle" x="1295.42" y="-146.45" font-size="14.00">rl_wheel_link</text>
 </g>
-<g id="edge24" class="edge" data-e="body_link rl_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to rl_wheel_link">
+<g id="edge24" class="gvedge" data-e="body_link rl_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to rl_wheel_link">
 <path class="hit" fill="none" d="M892.37,-192.56C963.56,-188.04 1108.43,-177.75 1230.42,-162.17 1235.95,-161.46 1241.74,-160.62 1247.47,-159.73"/>
 <path fill="none" stroke="currentColor" d="M892.37,-192.56C963.56,-188.04 1108.43,-177.75 1230.42,-162.17 1235.95,-161.46 1241.74,-160.62 1247.47,-159.73"/>
 <polygon fill="currentColor" stroke="currentColor" points="1248.06,-161.59 1253.19,-158.82 1247.45,-157.78 1248.06,-161.59"/>
 </g>
-<g id="node26" class="node">
+<g id="node26" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="1421.42" cy="-150.15" rx="61.54" ry="12.04"/>
 <text text-anchor="middle" x="1421.42" y="-146.45" font-size="14.00">rr_wheel_link</text>
 </g>
-<g id="edge25" class="edge" data-e="body_link rr_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to rr_wheel_link">
+<g id="edge25" class="gvedge" data-e="body_link rr_wheel_link" data-l="Broadcaster: default_authority|Average rate: 17.667|Buffer length: 3.0|Most recent transform: 25.284|Oldest transform: 22.284" tabindex="0" role="button" aria-label="the transform from body_link to rr_wheel_link">
 <path class="hit" fill="none" d="M893.66,-193.77C982.44,-190.64 1185.65,-181.82 1355.42,-162.17 1361.25,-161.49 1367.35,-160.65 1373.39,-159.74"/>
 <path fill="none" stroke="currentColor" d="M893.66,-193.77C982.44,-190.64 1185.65,-181.82 1355.42,-162.17 1361.25,-161.49 1367.35,-160.65 1373.39,-159.74"/>
 <polygon fill="currentColor" stroke="currentColor" points="1373.76,-161.63 1378.9,-158.89 1373.17,-157.83 1373.76,-161.63"/>
 </g>
-<g id="node13" class="node">
+<g id="node13" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="544.42" cy="-104.1" rx="40.11" ry="12.04"/>
 <text text-anchor="middle" x="544.42" y="-100.4" font-size="14.00">oak_link</text>
 </g>
-<g id="edge12" class="edge" data-e="camera_mount_link oak_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from camera_mount_link to oak_link">
+<g id="edge12" class="gvedge" data-e="camera_mount_link oak_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from camera_mount_link to oak_link">
 <path class="hit" fill="none" d="M668.48,-139.04C641.18,-131.57 604.31,-121.49 577.87,-114.26"/>
 <path fill="none" stroke="currentColor" d="M668.48,-139.04C641.18,-131.57 604.31,-121.49 577.87,-114.26"/>
 <polygon fill="currentColor" stroke="currentColor" points="578.21,-112.35 572.4,-112.76 577.19,-116.07 578.21,-112.35"/>
 </g>
-<g id="node12" class="node">
+<g id="node12" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="928.42" cy="-104.1" rx="53.07" ry="12.04"/>
 <text text-anchor="middle" x="928.42" y="-100.4" font-size="14.00">rplidar_link</text>
 </g>
-<g id="edge11" class="edge" data-e="cover_link rplidar_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from cover_link to rplidar_link">
+<g id="edge11" class="gvedge" data-e="cover_link rplidar_link" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from cover_link to rplidar_link">
 <path class="hit" fill="none" d="M866.97,-138.93C878.2,-132.75 892.63,-124.81 904.68,-118.17"/>
 <path fill="none" stroke="currentColor" d="M866.97,-138.93C878.2,-132.75 892.63,-124.81 904.68,-118.17"/>
 <polygon fill="currentColor" stroke="currentColor" points="905.8,-119.75 909.69,-115.42 903.94,-116.38 905.8,-119.75"/>
 </g>
-<g id="node22" class="node">
+<g id="node22" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="1009.42" cy="-58.06" rx="27" ry="12.04"/>
 <text text-anchor="middle" x="1009.42" y="-54.36" font-size="14.00">laser</text>
 </g>
-<g id="edge21" class="edge" data-e="rplidar_link laser" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from rplidar_link to laser">
+<g id="edge21" class="gvedge" data-e="rplidar_link laser" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from rplidar_link to laser">
 <path class="hit" fill="none" d="M947.61,-92.67C959.92,-85.97 975.9,-77.29 988.52,-70.42"/>
 <path fill="none" stroke="currentColor" d="M947.61,-92.67C959.92,-85.97 975.9,-77.29 988.52,-70.42"/>
 <polygon fill="currentColor" stroke="currentColor" points="989.45,-72.11 993.36,-67.79 987.61,-68.73 989.45,-72.11"/>
 </g>
-<g id="node14" class="node">
+<g id="node14" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="71.42" cy="-58.06" rx="71.34" ry="12.04"/>
 <text text-anchor="middle" x="71.42" y="-54.36" font-size="14.00">oak_imu_frame</text>
 </g>
-<g id="edge13" class="edge" data-e="oak_link oak_imu_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_imu_frame">
+<g id="edge13" class="gvedge" data-e="oak_link oak_imu_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_imu_frame">
 <path class="hit" fill="none" d="M505.64,-100.7C434.37,-96.11 277.81,-85.17 146.42,-70.08 139.98,-69.34 133.25,-68.48 126.57,-67.57"/>
 <path fill="none" stroke="currentColor" d="M505.64,-100.7C434.37,-96.11 277.81,-85.17 146.42,-70.08 139.98,-69.34 133.25,-68.48 126.57,-67.57"/>
 <polygon fill="currentColor" stroke="currentColor" points="126.69,-65.64 120.98,-66.8 126.17,-69.46 126.69,-65.64"/>
 </g>
-<g id="node15" class="node">
+<g id="node15" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="253.42" cy="-58.06" rx="106.55" ry="12.04"/>
 <text text-anchor="middle" x="253.42" y="-54.36" font-size="14.00">oak_left_camera_frame</text>
 </g>
-<g id="edge14" class="edge" data-e="oak_link oak_left_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_left_camera_frame">
+<g id="edge14" class="gvedge" data-e="oak_link oak_left_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_left_camera_frame">
 <path class="hit" fill="none" d="M509.89,-97.88C462.86,-90.76 377.73,-77.88 318.51,-68.91"/>
 <path fill="none" stroke="currentColor" d="M509.89,-97.88C462.86,-90.76 377.73,-77.88 318.51,-68.91"/>
 <polygon fill="currentColor" stroke="currentColor" points="318.58,-66.98 312.86,-68.06 318.01,-70.78 318.58,-66.98"/>
 </g>
-<g id="node17" class="node">
+<g id="node17" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="447.42" cy="-58.06" rx="82.96" ry="12.04"/>
 <text text-anchor="middle" x="447.42" y="-54.36" font-size="14.00">oak_model_origin</text>
 </g>
-<g id="edge16" class="edge" data-e="oak_link oak_model_origin" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_model_origin">
+<g id="edge16" class="gvedge" data-e="oak_link oak_model_origin" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_model_origin">
 <path class="hit" fill="none" d="M523.85,-93.76C509.86,-87.41 491.16,-78.92 475.77,-71.93"/>
 <path fill="none" stroke="currentColor" d="M523.85,-93.76C509.86,-87.41 491.16,-78.92 475.77,-71.93"/>
 <polygon fill="currentColor" stroke="currentColor" points="476.49,-70.15 470.68,-69.63 474.89,-73.65 476.49,-70.15"/>
 </g>
-<g id="node18" class="node">
+<g id="node18" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="641.42" cy="-58.06" rx="106.55" ry="12.04"/>
 <text text-anchor="middle" x="641.42" y="-54.36" font-size="14.00">oak_rgb_camera_frame</text>
 </g>
-<g id="edge17" class="edge" data-e="oak_link oak_rgb_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_rgb_camera_frame">
+<g id="edge17" class="gvedge" data-e="oak_link oak_rgb_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_rgb_camera_frame">
 <path class="hit" fill="none" d="M564.99,-93.76C578.78,-87.5 597.14,-79.17 612.41,-72.23"/>
 <path fill="none" stroke="currentColor" d="M564.99,-93.76C578.78,-87.5 597.14,-79.17 612.41,-72.23"/>
 <polygon fill="currentColor" stroke="currentColor" points="613.24,-73.97 617.46,-69.94 611.65,-70.46 613.24,-73.97"/>
 </g>
-<g id="node20" class="node">
+<g id="node20" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="865.42" cy="-58.06" rx="113.27" ry="12.04"/>
 <text text-anchor="middle" x="865.42" y="-54.36" font-size="14.00">oak_right_camera_frame</text>
 </g>
-<g id="edge19" class="edge" data-e="oak_link oak_right_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_right_camera_frame">
+<g id="edge19" class="gvedge" data-e="oak_link oak_right_camera_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_link to oak_right_camera_frame">
 <path class="hit" fill="none" d="M579.69,-98.26C631.33,-91.18 728.6,-77.83 795.17,-68.7"/>
 <path fill="none" stroke="currentColor" d="M579.69,-98.26C631.33,-91.18 728.6,-77.83 795.17,-68.7"/>
 <polygon fill="currentColor" stroke="currentColor" points="795.52,-70.6 800.71,-67.94 795,-66.78 795.52,-70.6"/>
 </g>
-<g id="node16" class="node">
+<g id="node16" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="253.42" cy="-12.02" rx="142.26" ry="12.04"/>
 <text text-anchor="middle" x="253.42" y="-8.32" font-size="14.00">oak_left_camera_optical_frame</text>
 </g>
-<g id="edge15" class="edge" data-e="oak_left_camera_frame oak_left_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_left_camera_frame to oak_left_camera_optical_frame">
+<g id="edge15" class="gvedge" data-e="oak_left_camera_frame oak_left_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_left_camera_frame to oak_left_camera_optical_frame">
 <path class="hit" fill="none" d="M253.42,-45.95C253.42,-41.08 253.42,-35.27 253.42,-29.89"/>
 <path fill="none" stroke="currentColor" d="M253.42,-45.95C253.42,-41.08 253.42,-35.27 253.42,-29.89"/>
 <polygon fill="currentColor" stroke="currentColor" points="255.34,-29.78 253.42,-24.28 251.49,-29.78 255.34,-29.78"/>
 </g>
-<g id="node19" class="node">
+<g id="node19" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="605.42" cy="-12.02" rx="142.26" ry="12.04"/>
 <text text-anchor="middle" x="605.42" y="-8.32" font-size="14.00">oak_rgb_camera_optical_frame</text>
 </g>
-<g id="edge18" class="edge" data-e="oak_rgb_camera_frame oak_rgb_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_rgb_camera_frame to oak_rgb_camera_optical_frame">
+<g id="edge18" class="gvedge" data-e="oak_rgb_camera_frame oak_rgb_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_rgb_camera_frame to oak_rgb_camera_optical_frame">
 <path class="hit" fill="none" d="M632.33,-45.95C628.1,-40.77 622.99,-34.52 618.37,-28.86"/>
 <path fill="none" stroke="currentColor" d="M632.33,-45.95C628.1,-40.77 622.99,-34.52 618.37,-28.86"/>
 <polygon fill="currentColor" stroke="currentColor" points="619.6,-27.32 614.62,-24.28 616.61,-29.76 619.6,-27.32"/>
 </g>
-<g id="node21" class="node">
+<g id="node21" class="gvnode">
 <ellipse fill="none" stroke="currentColor" cx="900.42" cy="-12.02" rx="148.48" ry="12.04"/>
 <text text-anchor="middle" x="900.42" y="-8.32" font-size="14.00">oak_right_camera_optical_frame</text>
 </g>
-<g id="edge20" class="edge" data-e="oak_right_camera_frame oak_right_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_right_camera_frame to oak_right_camera_optical_frame">
+<g id="edge20" class="gvedge" data-e="oak_right_camera_frame oak_right_camera_optical_frame" data-l="Broadcaster: default_authority|Average rate: 10000.0|Buffer length: 0.0|Most recent transform: 0.0|Oldest transform: 0.0" tabindex="0" role="button" aria-label="the transform from oak_right_camera_frame to oak_right_camera_optical_frame">
 <path class="hit" fill="none" d="M874.25,-45.95C878.36,-40.77 883.33,-34.52 887.83,-28.86"/>
 <path fill="none" stroke="currentColor" d="M874.25,-45.95C878.36,-40.77 883.33,-34.52 887.83,-28.86"/>
 <polygon fill="currentColor" stroke="currentColor" points="889.55,-29.79 891.47,-24.28 886.54,-27.39 889.55,-29.79"/>
@@ -2028,7 +2048,7 @@ Transform transform
   <p class="goal">Publish one frame, <code class="fr">dock</code>, under <code class="fr">odom</code>: a charging dock 2 m ahead of the robot's start and 2 m to its right, facing north.</p>
   <table class="taskt">
     <tr><td>Package</td><td><code class="pk">l13_rosbot</code></td></tr>
-    <tr><td>File</td><td><span class="file">dock_frame_node.hpp</span>, <span class="file">dock_frame_node.cpp</span>, <span class="file">dock_frame_main.cpp</span></td></tr>
+    <tr><td>File</td><td><span class="file">dock_frame_node.hpp</span><br><span class="file">dock_frame_node.cpp</span><br><span class="file">dock_frame_main.cpp</span></td></tr>
     <tr><td>Node</td><td><code class="nd">dock_frame_node</code></td></tr>
     <tr><td>Executable</td><td><code>dock_frame_exe</code></td></tr>
   </table>
@@ -2227,6 +2247,7 @@ from 'odom' to 'dock'</pre>
      tf_echo_pan_new_after.txt; rates from frames_sim.gv and frames_l13.gv (20.4 and 20.2; 17.7 and 16.7). The mount does not exist on the robot: chosen for this example. -->
 
 <style>
+#bibpop .pancard{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center} #bibpop .pancard svg{margin:0 !important}   /* slide 46's cards */
 #dy-hpp .cstack{gap:3px} #dy-hpp ol.csteps li{padding-top:3px;padding-bottom:3px}   /* slide 50: one more code line since the motion became parameters */
 #dy-param .prows{display:grid;grid-template-columns:1.25fr 1fr;gap:8px 14px;align-items:center;margin-top:4px} #dy-param .prows .tf3c{margin:0}   /* slide 53: each command, its output and what it did, on one row */
 </style>
@@ -2274,8 +2295,8 @@ from 'odom' to 'dock'</pre>
     <div class="fv" id="pan3d" style="height:380px" role="img" aria-label="A 3D view of the ROSbot driving forward from the odom frame, with the axes of odom, base_link and pan_link. pan_link, above the robot, turns left and right while the robot drives."></div>
     <div>
       <div class="row"><span class="lbl">time \(t\), s</span><input type="range" id="pan-t" min="0" max="16" step="0.1" value="0" aria-label="time in seconds"></div>
-      <div class="row"><span class="lbl"><span class="term" data-term="pan-amp">amplitude \(A\)</span>, °</span><input type="range" id="pan-a" min="10" max="90" step="5" value="60" aria-label="amplitude in degrees"></div>
-      <div class="row"><span class="lbl"><span class="term" data-term="pan-per">period \(T\)</span>, s</span><input type="range" id="pan-p" min="2" max="16" step="1" value="8" aria-label="period in seconds"></div>
+      <div class="row"><span class="lbl"><span class="term" data-wide="side" data-term="pan-amp">amplitude \(A\)</span>, °</span><input type="range" id="pan-a" min="10" max="90" step="5" value="60" aria-label="amplitude in degrees"></div>
+      <div class="row"><span class="lbl"><span class="term" data-wide="side" data-term="pan-per">period \(T\)</span>, s</span><input type="range" id="pan-p" min="2" max="16" step="1" value="8" aria-label="period in seconds"></div>
       <div class="row"><button id="pan-play">Play</button></div>
       <div class="box numbox" style="margin-top:6px">yaw \(= A \sin\frac{2\pi t}{T}\)<br>yaw = <span class="vv" id="pan-y"></span>°<br>\(q\) = (0, 0, <span class="vv" id="pan-q"></span>)</div>
       <p style="margin:8px 0 0">The node uses \(A = 60°\) and \(T = 8\) s.</p>
@@ -2300,7 +2321,7 @@ from 'odom' to 'dock'</pre>
   <p class="goal">Publish <code class="fr">pan_link</code> under <code class="fr">base_link</code>, 20 times a second.</p>
   <table class="taskt">
     <tr><td>Package</td><td><code class="pk">l13_rosbot</code></td></tr>
-    <tr><td>File</td><td><span class="file">pan_frame_node.hpp</span>, <span class="file">pan_frame_node.cpp</span>, <span class="file">pan_frame_main.cpp</span></td></tr>
+    <tr><td>File</td><td><span class="file">pan_frame_node.hpp</span><br><span class="file">pan_frame_node.cpp</span><br><span class="file">pan_frame_main.cpp</span></td></tr>
     <tr><td>Node</td><td><code class="nd">pan_frame_node</code></td></tr>
     <tr><td>Executable</td><td><code>pan_frame_exe</code></td></tr>
   </table>
@@ -2450,12 +2471,15 @@ private:
 #ch-list li .more{display:none;margin-top:4px} #ch-list li.on .more{display:block}   /* slide 66: a step opens when clicked */
 #ch-list{min-height:470px}   /* the height of the tallest open step (step 2, measured), so opening a step never rescales the slide */
 #ch-list li .tg{width:auto;min-width:32px;padding:0 6px;border-radius:16px}
-#us-p3d .p3lab{position:absolute;z-index:3;font:500 22px var(--sans);color:var(--ink);background:var(--card);border-radius:5px;padding:0 5px;pointer-events:none;white-space:nowrap}   /* slide 78's values over the 3D view */
+#lsm-3d .fv-name{display:none}   /* slide 71: the frame_id label names laser */
+#us-p3d .p3lab,#lsm-3d .p3lab{position:absolute;z-index:3;font:500 22px var(--sans);color:var(--ink);background:var(--card);border-radius:5px;padding:0 5px;pointer-events:none;white-space:nowrap}   /* slide 78's values over the 3D view */
 #us-ctor-pre-say,#us-c1b-say{min-height:88px}   /* two lines: the longest step text, so a click never rescales the slide */
 #us-cpp1b .ang-row{display:grid;grid-template-columns:minmax(0,1fr) 270px 440px;gap:18px;align-items:start;margin-top:6px} #us-cpp1b .ang-fig{width:270px;height:auto;display:block} #us-cpp1b .ang-fig .t{font-size:36px;font-weight:700;fill:var(--ink)} #us-cpp1b .ang-fig{--angx:#B3261E;--angy:#2E7D4F} :root[data-theme="dark"] #us-cpp1b .ang-fig{--angx:#F2786F;--angy:#62C48F} #us-cpp1b .tagc circle{fill:var(--tagbg)} #us-cpp1b .tagc text{fill:var(--tagfg);font-size:34px;font-weight:600;text-anchor:middle;dominant-baseline:central} #us-cpp1b .ang-key{margin:0;font-size:22px}   /* slide 74's angle figure (user, 2026-12-01: "what angle are we computing here? A figure would help") */
 #li-3d .li-speed{position:absolute;top:8px;left:10px;z-index:4;font-size:20px;padding:2px 10px;border-radius:6px;background:var(--card);border:1px solid var(--plate-edge);color:var(--ink)}   /* slide 70's speed (user, 2026-12-01: "top-left corner, show the speed") */
 #li-3d .li-read{position:absolute;top:52px;left:10px;z-index:4;font-size:20px;line-height:1.3;padding:4px 10px;border-radius:6px;background:var(--card);border:1px solid var(--plate-edge);color:var(--ink)}   /* the beam's live values, under the speed */
 #us-lidar .li-tab td{white-space:nowrap}
+#li-3d .fvfull{top:8px;bottom:auto}
+#us-scanmsg ol.csteps li{padding:5px 8px 5px 42px} #us-scanmsg ol.csteps li::before{left:8px;top:6px}   /* slide 71's six steps, three a row */   /* slide 70's full view (user, 2026-12-01: "slide 70: button for full screen view"): top right, the buttons hold the bottom */
 #li-3d .li-btns{position:absolute;bottom:8px;right:8px;z-index:4;display:flex;gap:6px} #li-3d .li-btns .fvplay{font-size:20px;padding:2px 12px}   /* slide 70's three buttons, over its view */
 </style>
 
@@ -2513,7 +2537,7 @@ private:
   <p class="goal">Every second, ask tf2 where <code class="fr">dock</code> is, as the robot sees it.</p>
   <table class="taskt">
     <tr><td>Package</td><td><code class="pk">l13_rosbot</code></td></tr>
-    <tr><td>File</td><td><span class="file">dock_listener_node.hpp</span>, <span class="file">dock_listener_node.cpp</span>, <span class="file">dock_listener_main.cpp</span></td></tr>
+    <tr><td>File</td><td><span class="file">dock_listener_node.hpp</span><br><span class="file">dock_listener_node.cpp</span><br><span class="file">dock_listener_main.cpp</span></td></tr>
     <tr><td>Node</td><td><code class="nd">dock_listener_node</code></td></tr>
     <tr><td>Executable</td><td><code>dock_listener_exe</code></td></tr>
   </table>
@@ -2714,7 +2738,7 @@ when looking up transform from frame [pan_link]</pre>
   <h2>How a lidar sees</h2><div class="fit"><div class="fitin">
   <p class="goal">The lidar on the ROSbot turns and sends out beams in every direction; each beam returns the distance to what it hits. One full turn is one <code class="tp">/scan</code> message. <span class="try">try it</span></p>
   <div class="cols" style="grid-template-columns:1.35fr 1fr;align-items:start">
-    <div class="fv" id="li-3d" data-hint="drag to turn" data-hint-at="in" style="height:470px" role="img" aria-label="A 3D view of the patrol hall with the ROSbot and its laser frame, whose x axis points backward. Play turns one beam around and around, from -180 to +180 degrees measured from the laser's x axis, until Pause; each beam stops at a wall, a door or a crate, and an orange dot stays where it landed until the next turn. Zoom in flies close to the lidar and draws the fan: every 15th beam of a turn, from the lidar to where it lands. Robot model shows the ROSbot in its real colors; Zoom in flies close to the lidar and shows its turning core through a see-through top."><div class="li-speed">Speed: ×1/120 (one turn in 12 s)</div><div class="li-read" id="li-num" aria-live="polite"></div><div class="li-btns"><button id="li-model" class="fvplay">Robot model</button><button id="li-zoom" class="fvplay">Zoom in</button><button id="li-play" class="fvplay">Play</button></div></div>
+    <div class="fv" id="li-3d" data-full data-hint="drag to turn" data-hint-at="in" style="height:470px" role="img" aria-label="A 3D view of the patrol hall with the ROSbot and its laser frame, whose x axis points backward. Play turns one beam around and around, from -180 to +180 degrees measured from the laser's x axis, until Pause; each beam stops at a wall, a door or a crate, and an orange dot stays where it landed until the next turn. Zoom in flies close to the lidar and draws the fan: every 15th beam of a turn, from the lidar to where it lands. Robot model shows the ROSbot in its real colors; Zoom in flies close to the lidar and shows its turning core through a see-through top."><div class="li-speed">Speed: ×1/120 (one turn in 12 s)</div><div class="li-read" id="li-num" aria-live="polite"></div><div class="li-btns"><button id="li-model" class="fvplay">Robot model</button><button id="li-zoom" class="fvplay">Zoom in</button><button id="li-play" class="fvplay">Play</button></div></div>
     <div>
       <!-- the facts as a table (user, 2026-12-01: "slide 70 (bottom box): format with colors"); the S2 column from Slamtec's page: "Rotational Speed
            (Typical value) 10Hz", "32000 times per second", angular resolution 0.1125° -->
@@ -2731,11 +2755,14 @@ when looking up transform from frame [pan_link]</pre>
 <!-- the lidar's message (user, 2026-12-01: "along the lines of the lidar slides. Show the lidar message type in one slide. Highlight preset lines
      with an explanation"): the fields of ros2 interface show sensor_msgs/msg/LaserScan (figures/data/interface_laser_scan.txt, comments left
      out, nesting as indentation); the values of one measured message, figures/data/scan_fields.txt -->
+<!-- a 3D view of the lidar beside the message (user, 2026-12-02: "slide 71: provide a 3D view of the LiDAR. When clicking on each box on the
+     right, highlight the message and part of the LiDAR with these fields placed in the 3D view"). Values: figures/data/scan_fields.txt (one
+     measured message and ros2 topic hz /scan); beam 148 at 1.91 m: figures/data/nearest_right_wrong.txt; the S2's size: the S2 URDF -->
 <section class="plate frame s4" id="us-scanmsg" data-scene="listening-for-transforms-17" data-name="Slide 71 · Listening for Transforms" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Listening for Transforms<span class="fsep" aria-hidden="true"></span>Use a Transform</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 71 of 94. Go to a slide">Slide 71 / 94</span></div>
   <h2>The LaserScan message</h2><div class="fit"><div class="fitin">
-  <p class="goal">Each turn arrives on <code class="tp">/scan</code> as one <code>sensor_msgs/msg/LaserScan</code>. Click a step: its lines light up, with the values of one measured scan.</p>
-  <div class="cols" style="grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start">
-    <pre class="code" id="lsm-pre" data-lang="text" style="margin:0">std_msgs/Header header
+  <p class="goal">Each turn arrives on <code class="tp">/scan</code> as one <code>sensor_msgs/msg/LaserScan</code>. Click a step: its lines light up, and the 3D view shows its fields.</p>
+  <div class="cols" style="grid-template-columns:0.72fr 1.28fr;gap:16px;align-items:start">
+    <pre class="code" id="lsm-pre" data-lang="text" style="margin:0;font-size:20px">std_msgs/Header header
   builtin_interfaces/Time stamp
     int32 sec
     uint32 nanosec
@@ -2750,15 +2777,16 @@ float32 range_max
 float32[] ranges
 float32[] intensities</pre>
     <div>
-    <ol class="csteps" data-for="lsm-pre" data-saybox="lsm-say" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0">
-      <li data-l="1-5" data-say="&lt;code&gt;stamp&lt;/code&gt; is when the scan was taken (10.8 s of simulated time in the measured message). &lt;code&gt;frame_id&lt;/code&gt; is &lt;code class=&#x27;fr&#x27;&gt;laser&lt;/code&gt;: every range is measured in that frame.">Header</li>
-      <li data-l="6-8" data-say="The first and last beam, \(-3.1416\) and \(+3.1416\) rad, and the step between beams, 0.002095 rad (0.12°). The message says the angles are &amp;ldquo;measured around the positive Z axis (counterclockwise, if Z is up) with zero angle being forward along the x axis&amp;rdquo;.">Angles</li>
-      <li data-l="9-10" data-say="The time between two beams and between two scans. The simulation sends 0 for both: it measures a whole turn at once. &lt;code&gt;ros2 topic hz /scan&lt;/code&gt; gives about 10 scans a second.">Timing</li>
-      <li data-l="11-12" data-say="0.05 to 30 m. A range outside them is no hit: the message says such values &amp;ldquo;should be discarded&amp;rdquo;.">Limits</li>
-      <li data-l="13" data-say="3000 numbers, one per beam, in meters. Beam \(i\) points at &lt;code&gt;angle_min&lt;/code&gt; + \(i\) × &lt;code&gt;angle_increment&lt;/code&gt;.">Ranges</li>
+    <div class="fv" id="lsm-3d" data-full data-hint="drag to turn" data-hint-at="in" style="height:262px" role="img" aria-label="A 3D view of the lidar alone: a square base under a round top, with the laser frame's axes at the top's middle. Each step shows its fields there: the frame and the stamp; the full turn from minus 180 to plus 180 degrees, counterclockwise about z, with one 0.12 degree step drawn larger; the turn's timing; the 0.05 m minimum range just outside the lidar and the 30 m maximum far outside the view; and the measured beam 148, 1.91 m long, for the ranges and the intensities."></div>
+    <ol class="csteps" data-for="lsm-pre" data-saybox="lsm-say" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 0">
+      <li data-l="1-5" data-say="&lt;code&gt;stamp&lt;/code&gt;: when the scan was taken. &lt;code&gt;frame_id&lt;/code&gt;: the frame every range is measured in.">Header</li>
+      <li data-l="6-8" data-say="The first and last beam, and the step between two beams; angles go &amp;ldquo;counterclockwise, if Z is up&amp;rdquo;, from &lt;i&gt;x&lt;/i&gt;.">Angles</li>
+      <li data-l="9-10" data-say="The time between two beams and between two scans. The simulation sends 0 for both.">Timing</li>
+      <li data-l="11-12" data-say="A range outside them is no hit: such values &amp;ldquo;should be discarded&amp;rdquo;.">Limits</li>
+      <li data-l="13" data-say="3000 distances in meters, one per beam: beam \(i\) points at &lt;code&gt;angle_min&lt;/code&gt; + \(i\) × &lt;code&gt;angle_increment&lt;/code&gt;.">Ranges</li>
       <li data-l="14" data-say="3000 numbers too: how strongly each beam came back, in the device&#x27;s own units.">Intensities</li>
     </ol>
-    <div class="box" id="lsm-say" aria-live="polite" style="margin-top:10px"></div>
+    <div class="box" id="lsm-say" aria-live="polite" style="margin-top:8px"></div>
     </div>
   </div>
 </div></div></section>
@@ -2789,14 +2817,14 @@ float32[] intensities</pre>
   <p class="goal">The node finds the obstacle nearest to the lidar in each scan and asks tf2 where it is in <code class="fr">odom</code>, the frame fixed to the room. In <code class="fr">odom</code>, the obstacle keeps its numbers while the robot drives.</p>
   <table class="taskt">
     <tr><td>Package</td><td><code class="pk">l13_rosbot</code></td></tr>
-    <tr><td>File</td><td><span class="file">nearest_point_node.hpp</span>, <span class="file">nearest_point_node.cpp</span>, <span class="file">nearest_point_main.cpp</span></td></tr>
+    <tr><td>File</td><td><span class="file">nearest_point_node.hpp</span><br><span class="file">nearest_point_node.cpp</span><br><span class="file">nearest_point_main.cpp</span></td></tr>
     <tr><td>Node</td><td><code class="nd">nearest_point_node</code></td></tr>
     <tr><td>Executable</td><td><code>nearest_point_exe</code></td></tr>
   </table>
   <div class="echo4" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="tf3c"><b>1. Find the nearest return</b><p>Keep the smallest of the 3000 ranges in a <code class="tp">/scan</code> message. Skip <code>inf</code> (no hit) and ranges of 0.3 m or less (the robot's own body).</p></div>
+    <div class="tf3c"><b>1. Find the nearest return</b><p>Keep the smallest of the 3000 ranges, skipping <code>inf</code> (no hit) and 0.3 m or less (the robot's own body).</p></div>
     <div class="tf3c"><b>2. Make it a point</b><p>Range \(r\) and beam angle \(\theta\) give \(x = r\cos\theta\), \(y = r\sin\theta\) in <code class="fr">laser</code>, at the scan's time.</p></div>
-    <div class="tf3c"><b>3. Move it to <code class="fr">odom</code></b><p>tf2 applies the robot's pose at the scan's time and the lidar's mounting (0.020 m ahead, turned 180°), not the node.</p></div>
+    <div class="tf3c"><b>3. Move it to <code class="fr">odom</code></b><p>tf2, not the node, applies the lidar's mounting (0.020 m ahead, turned 180°) and the robot's pose then.</p></div>
   </div>
 </div></div></section>
 
@@ -3294,6 +3322,8 @@ because they are not part of the same tree.Tf has two or more unconnected trees.
   <p class="small" style="margin:0;font-size:17px">One web page with no framework: plain HTML, CSS and JavaScript, with the live figures drawn in SVG.
     Math: KaTeX 0.16.11. Fonts: Fira Sans and Fira Mono (SIL Open Font License), carried in the page. A Python script builds
     the page from one file per section. The frame tree, the robot model and the patrol world come from the course simulation.</p>
+  <!-- user, 2026-12-01: "in the help section (pressing H), add that this interactive deck was created with the help of Claude Code" -->
+  <p class="small" style="margin:8px 0 0;font-size:17px">This interactive deck was created with the help of Claude Code.</p>
 </div></div>
 <div id="search" role="dialog" aria-modal="true" aria-label="Search the slides"><div class="sc">
   <label for="search-in">Search the slides (every word must be on the slide)</label>
@@ -4139,11 +4169,41 @@ var breakBox = document.getElementById("brk"), breakTick = null, breakFrom = nul
   for (var i = 0; i < 18; i++){ var b = document.createElement("span"), s = 18 + Math.random() * 46; b.className = "bubble";
     b.style.cssText = "width:" + s + "px;height:" + s + "px;left:" + (Math.random() * 100).toFixed(1) + "%;background:var(" + cols[i % cols.length] + ");animation-duration:" + (9 + Math.random() * 10).toFixed(1) + "s;animation-delay:-" + (Math.random() * 18).toFixed(1) + "s;--dx:" + ((Math.random() - .5) * 160).toFixed(0) + "px";
     breakBox.appendChild(b); }
+  /* the butterflies: one per minute of the break; each minute one leaves by the nearest edge (with reduce motion they stay still and fade) */
+  var flies = [], flyRAF = null, flyLast = 0;
+  function flyMake(k){ var e = document.createElement("div"), c = "var(" + cols[k % cols.length] + ")", s = 72 + Math.round(Math.random() * 28); e.className = "bfly";
+    e.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="-30 -30 60 60" aria-hidden="true">' +
+      '<g class="wl"><path d="M-2 -2C-14 -26-30 -20-26 -6C-24 2-12 2-2 0Z" style="fill:' + c + ';opacity:.9"/><path d="M-2 2C-16 6-22 20-12 22C-6 22-3 12-2 4Z" style="fill:' + c + ';opacity:.75"/></g>' +
+      '<g class="wr"><path d="M2 -2C14 -26 30 -20 26 -6C24 2 12 2 2 0Z" style="fill:' + c + ';opacity:.9"/><path d="M2 2C16 6 22 20 12 22C6 22 3 12 2 4Z" style="fill:' + c + ';opacity:.75"/></g>' +
+      '<ellipse cx="0" cy="2" rx="2.2" ry="12" style="fill:#2B2B2B"/><path d="M-1 -9L-6 -18M1 -9L6 -18" style="stroke:#2B2B2B;stroke-width:1.4;fill:none"/></svg>';
+    e.querySelector(".wl").style.animationDelay = e.querySelector(".wr").style.animationDelay = (-Math.random() * .28).toFixed(2) + "s";
+    breakBox.appendChild(e);
+    var W = innerWidth, H = innerHeight, f = {e:e, s:s, x:40 + Math.random() * (W - 80), y:40 + Math.random() * (H - 80), a:Math.random() * 2 * Math.PI, v:55 + Math.random() * 45, turn:0, out:false};
+    flyDraw(f); return f; }
+  function flyDraw(f){ f.e.style.transform = "translate(" + (f.x - f.s / 2).toFixed(1) + "px," + (f.y - f.s / 2).toFixed(1) + "px) rotate(" + (f.a * 180 / Math.PI + 90).toFixed(1) + "deg)"; }
+  function flyStep(now){ var dt = Math.min(0.05, (now - (flyLast || now)) / 1000), W = innerWidth, H = innerHeight; flyLast = now;
+    flies = flies.filter(function(f){
+      if (f.out){ f.x += Math.cos(f.a) * f.v * dt; f.y += Math.sin(f.a) * f.v * dt; flyDraw(f);
+        if (f.x < -80 || f.x > W + 80 || f.y < -80 || f.y > H + 80){ f.e.remove(); return false; } return true; }
+      f.turn += (Math.random() - 0.5) * 6 * dt; f.turn *= 0.97; f.a += f.turn * dt * 3;   /* a wandering heading */
+      var m = 70, cx = W / 2 - f.x, cy = H / 2 - f.y;
+      if (f.x < m || f.x > W - m || f.y < m || f.y > H - m){ var want = Math.atan2(cy, cx), d = Math.atan2(Math.sin(want - f.a), Math.cos(want - f.a)); f.a += d * Math.min(1, 3 * dt); }   /* back from the edges */
+      f.x += Math.cos(f.a) * f.v * dt; f.y += Math.sin(f.a) * f.v * dt + Math.sin(now / 180 + f.s) * 0.4; flyDraw(f); return true; });
+    flyRAF = flies.length ? requestAnimationFrame(flyStep) : null; }
+  function flyLeave(){ var f = flies.filter(function(q){ return !q.out; })[0]; if (!f) return;
+    if (reduce){ f.out = true; f.e.classList.add("gone"); setTimeout(function(){ f.e.remove(); flies = flies.filter(function(q){ return q !== f; }); }, 1300); return; }
+    var W = innerWidth, H = innerHeight, d = [[f.x, Math.PI], [W - f.x, 0], [f.y, -Math.PI / 2], [H - f.y, Math.PI / 2]].sort(function(p, q){ return p[0] - q[0]; })[0];
+    f.out = true; f.a = d[1]; f.v = 260; }
+  function flyStart(n){ flyStop(); for (var k = 0; k < n; k++) flies.push(flyMake(k)); if (!reduce){ flyLast = 0; flyRAF = requestAnimationFrame(flyStep); } }
+  function flyStop(){ if (flyRAF) cancelAnimationFrame(flyRAF); flyRAF = null; flies.forEach(function(f){ f.e.remove(); }); flies = []; }
+  function flyKeep(n){ var stay = flies.filter(function(f){ return !f.out; }).length; while (stay > n){ flyLeave(); stay--; } }
+  window.breakFliesStop = flyStop;
   function mmss(s){ var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
   function start(min){ var total = min * 60, end = Date.now() + total * 1000, at = new Date(end);
     breakBox.classList.add("run"); breakBox.classList.remove("done"); msg.textContent = "On a break";
     until.textContent = "back at " + at.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-    function tick(){ var s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); left.textContent = mmss(s);
+    flyStart(min);
+    function tick(){ var s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); left.textContent = mmss(s); flyKeep(Math.ceil(s / 60));   /* one butterfly per minute left */
       ring.style.strokeDashoffset = (C * (1 - s / total)).toFixed(1);
       if (s === 0){ clearInterval(breakTick); breakTick = null; breakBox.classList.add("done"); msg.textContent = "Time\u2019s up!"; } }
     clearInterval(breakTick); tick(); breakTick = setInterval(tick, 250); breakBox.querySelector(".bk-resume").focus(); }
@@ -4154,7 +4214,7 @@ var breakBox = document.getElementById("brk"), breakTick = null, breakFrom = nul
 })();
 function breakOpen(){ if (breakBox.classList.contains("on")) return; breakFrom = document.activeElement; breakBox.classList.remove("run", "done"); breakBox.classList.add("on");
   breakBox.querySelector(".bk-pick button").focus(); }
-function breakClose(){ clearInterval(breakTick); breakTick = null; breakBox.classList.remove("on", "run", "done"); if (breakFrom && breakFrom.focus) breakFrom.focus({preventScroll:true}); }
+function breakClose(){ clearInterval(breakTick); breakTick = null; if (window.breakFliesStop) breakFliesStop(); breakBox.classList.remove("on", "run", "done"); if (breakFrom && breakFrom.focus) breakFrom.focus({preventScroll:true}); }
 document.getElementById("t-help").onclick = function(e){ e.stopPropagation(); helpShow(true); };
 corner.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
 function fullScreen(){ var d = document;
@@ -4763,6 +4823,26 @@ function framesView(box, opt){
   /* the box can change size after the slide first shows (the deck fits its content then): resize the canvas and the camera's aspect
      whenever it does, or the first picture and the frame names keep the old size (the reset check flagged slides 5, 6 and 24) */
   if (window.ResizeObserver){ var lastWH = ""; new ResizeObserver(function(){ var wh = box.clientWidth + "x" + box.clientHeight; if (wh === lastWH) return; lastWH = wh; size(); draw(); }).observe(box); }
+  /* full view (user, 2026-12-01: "slides 7-9: Provide a button (icon) to make each 3D scene larger, like the size of the slide itself";
+     "slide 17: provide full view option as well"): a box marked data-full gets a corner button that moves the view over its whole slide
+     and back. A comment keeps its place; Esc, the button again or leaving the slide puts it back. The view's ResizeObserver resizes it. */
+  if (box.hasAttribute("data-full")){
+    var FX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        FN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    var fb = document.createElement("button"); fb.type = "button"; fb.className = "fvfull"; fb.innerHTML = FX; fb.setAttribute("aria-label", "Full view"); fb.title = "Full view"; box.appendChild(fb);
+    var ph = null;
+    /* the deck's size watcher (holdWatch on each .fitin) would record the move and pin a min-height on the blocks it touched: the moves and
+       the icon change happen while it is told to forget them (takeRecords), and a placeholder of the view's size keeps the layout still */
+    var quiet = function(){ [].forEach.call(document.querySelectorAll(".fitin"), function(f){ if (f._obs) f._obs.takeRecords(); }); };
+    var icon = function(on){ fb.innerHTML = on ? FN : FX; fb.setAttribute("aria-label", on ? "Exit full view" : "Full view"); fb.title = on ? "Exit full view" : "Full view"; };
+    var big = function(){ var fr = box.closest(".plate"); if (ph || !fr) return;
+      ph = document.createElement("div"); ph.className = "fvph"; ph.style.width = box.offsetWidth + "px"; ph.style.height = box.offsetHeight + "px";
+      box.parentNode.insertBefore(ph, box); fr.appendChild(box); box.classList.add("fvbig"); quiet(); icon(true); quiet(); fb.focus(); };
+    var small = function(user){ if (!ph) return; var had = user && box.contains(document.activeElement); icon(false); box.classList.remove("fvbig"); ph.parentNode.insertBefore(box, ph); ph.parentNode.removeChild(ph); ph = null; quiet(); if (had) fb.focus(); };   /* focus back on the button (the move dropped it) */
+    fb.addEventListener("click", function(e){ e.stopPropagation(); if (window.deckIsProbing && deckIsProbing()) return; if (ph) small(true); else big(); });   /* the load-time probe that presses every button skips it */
+    window.addEventListener("keydown", function(e){ if (ph && e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); small(true); } }, true);
+    if (typeof onReset === "function") onReset(box, function(){ small(false); });   /* a reset moves no focus */
+  }
   size();
   return {scene:scene, bot:bot, add:add, cam:cam, controls:controls, onDraw:function(f){ extra.push(f); }, touch:function(){ dirty = true; draw(); },
     wheels:function(a){ for (var k in a) if (spin[k]) spin[k].rotation.y = a[k]; },
@@ -5227,7 +5307,7 @@ window.TERMS = {};   /* a global: the card code at the end of the page reads it 
   var ed = [], gr = {};
   for (var i = 0; i < 3; i++){ ed.push(mk("path", {d:"M" + X + "," + (Y[i] + BH / 2) + " V" + (Y[i + 1] - BH / 2), "class":"ed"}));
     mk("text", {x:X + W / 2 + 14, y:(Y[i] + Y[i + 1]) / 2 + 7, "class":"lk"}, sv, ["static", "localization", "odometry (ekf)"][i]); }
-  F.forEach(function(n, i){ var g = mk("g", {"class":"tn", transform:"translate(" + (X - W / 2) + " " + Y[i] + ")", tabindex:"0", role:"button", "aria-label":"frame " + n + ": what REP 105 says"});
+  F.forEach(function(n, i){ var g = mk("g", {"class":"tn", transform:"translate(" + (X - W / 2) + " " + Y[i] + ")", tabindex:"0", role:"button", "aria-label":"frame " + n + ": what REP 105 says", "data-wide":"side"});
     mk("rect", {x:0, y:-BH / 2, width:W, height:BH, rx:9, "class":"nd" + (HERE[n] ? "" : " ext")}, g); mk("text", {"text-anchor":"middle", x:W / 2, y:8}, g, n); gr[n] = g;
     var tm = TERMS["rep-" + (n === "base_link" ? "base" : n)]; g._card = function(){ return {head:tm.title, html:tm.html, hint:"term", label:tm.label}; }; });
   /* deckCard is defined after the frame scripts run: wire the cards when the slide is first shown */
@@ -5375,18 +5455,26 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   function empty(){ return "<table class='posetab'><tr><th></th><th>position (m)</th><th>orientation</th></tr>" + ["x", "y", "z", "w"].map(function(k){ return "<tr><td>" + k + "</td><td></td><td></td></tr>"; }).join("") + "</table>"; }
   function box(){ if (!A){ say.innerHTML = "<span class='doit'>Select two frames</span>"; pose.hidden = false; pose.innerHTML = empty(); return; }
     var src = B || A, tgt = B ? A : (FT_LIVE.tree[src] ? FT_LIVE.tree[src].parent : null);
-    if (!tgt){ say.innerHTML = "<b>" + c(src) + "</b><br>The root: it has no parent, so it has no pose in one."; pose.innerHTML = ""; pose.hidden = true; return; }
+    if (!tgt){ say.innerHTML = "<b><span class='tg'>1</span>" + c(src) + "</b><br>The root: it has no parent, so it has no pose in one."; pose.innerHTML = ""; pose.hidden = true; return; }
     var T = B ? TF.lookup(FT_LIVE.tree, tgt, src) : FT_LIVE.tree[src];
     /* the pose as a table on its side (user, 2026-11-28: "I don't like this layout"): the frame, then the frame it is in, on their own lines;
        one row per axis, position and orientation side by side, the numbers right-aligned so they line up */
     var row = function(k, i){ return "<tr><td>" + k + "</td><td>" + (i < 3 ? nn(T.t[i], 3) : "") + "</td><td>" + nn(T.q[i], 2) + "</td></tr>"; };
     /* the numbers in their own box, in smaller text (user, 2026-11-28: "Make their text a bit smaller and put these in their own box"):
        a .dense box, the small-text size the user allows for tables of long ROS names */
-    say.innerHTML = "<b>" + c(src) + "</b><br>in " + c(tgt) + (src === "logical_camera_link" && !B ? "<br><i>* added by the launch file</i>" : ""); pose.hidden = false;
+    var tg = function(n){ return n === A ? "<span class='tg'>1</span>" : n === B ? "<span class='tg'>2</span>" : ""; };
+    say.innerHTML = "<b>" + tg(src) + c(src) + "</b><br>in " + tg(tgt) + c(tgt) + (src === "logical_camera_link" && !B ? "<br><i>* added by the launch file</i>" : ""); pose.hidden = false;
     pose.innerHTML = "<table class='posetab'><tr><th></th><th>position (m)</th><th>orientation</th></tr>" + row("x", 0) + row("y", 1) + row("z", 2) + row("w", 3) + "</table>"; }
   FT_LIVE.on.push(box);
+  /* a numbered tag on each picked box, 1 for the first pick and 2 for the second (user, 2026-12-01: "slide 21: put a tag next to each frame
+     I selected. Sometimes I'm lost on each frame I selected"), on the box's left edge, drawn over the tree; the box under the 3D view
+     repeats them beside the names */
+  var tagG = mk("g", {"class":"picktags", "aria-hidden":"true"});
+  function tags(){ while (tagG.firstChild) tagG.removeChild(tagG.firstChild); sv.appendChild(tagG);
+    [[A, "1"], [B, "2"]].forEach(function(p){ if (!p[0]) return; var x = left(p[0]) - 2, y = row(at[p[0]][1]);
+      mk("circle", {cx:x, cy:y, r:14, "class":"pk"}, tagG); mk("text", {x:x, y:y + 7, "text-anchor":"middle", "class":"pk"}, tagG, p[1]); }); }
   function light(){ var on = B ? TF.path(TFTREE, A, B) : A ? [A].concat(par(A) ? [par(A)] : []) : [];
-    Object.keys(gr).forEach(function(k){ gr[k].classList.toggle("sel", k === A || k === B); });
+    Object.keys(gr).forEach(function(k){ gr[k].classList.toggle("sel", k === A || k === B); }); tags();
     /* the lines go back in their first order, then the lit ones are drawn last, over the lines they share a stretch with (a reset gives
        the same drawing as the first one) */
     Object.keys(ed).forEach(function(k){ ed[k].classList.toggle("lit", on.indexOf(k) >= 0 && on.indexOf(par(k)) >= 0); eg.appendChild(ed[k]); });
@@ -5621,9 +5709,10 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
 (function(){
   var say = document.getElementById("vf-say"), tree = document.getElementById("ft-rqt"); if (!say || !tree) return;
   var home = tree.parentNode, rec = home.querySelector(".rqtrec");
-  var E = [].slice.call(tree.querySelectorAll("g.edge")), first = E.filter(function(g){ return g.getAttribute("data-e") === "odom base_link"; })[0];
+  var E = [].slice.call(tree.querySelectorAll("g.gvedge")), first = E.filter(function(g){ return g.getAttribute("data-e") === "odom base_link"; })[0];
   var pop = document.createElement("div"); pop.id = "ftpop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "The frame tree, large");
-  pop.innerHTML = "<div class='ft-card'><div class='ft-head'><h3>The frame tree of the simulation</h3><button type='button' class='ft-x'>Close</button></div>" +
+  pop.innerHTML = "<div class='ft-card'><div class='ft-head'><h3>The frame tree of the simulation</h3><span class='ft-hint'>Scroll to zoom, drag to move</span>" +
+    "<button type='button' class='ft-z' data-z='out' aria-label='Zoom out'>−</button><button type='button' class='ft-z' data-z='in' aria-label='Zoom in'>+</button><button type='button' class='ft-z' data-z='fit'>Fit</button><button type='button' class='ft-x'>Close</button></div>" +
     "<div class='ft-hold'></div><div class='ft-foot'><div class='ft-say' aria-live='polite'></div><p class='ft-rec'></p></div></div>";
   document.body.appendChild(pop);
   var hold = pop.querySelector(".ft-hold"), psay = pop.querySelector(".ft-say"), xb = pop.querySelector(".ft-x"), back = null;
@@ -5635,8 +5724,24 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
     function rows(w){ return "<div class='rqtl'>" + L.map(function(l, i){ var k = l.split(": "); return "<span" + (i === 0 && w ? " class='w'" : "") + ">" + k[0] + ": <span class='vv'>" + k.slice(1).join(": ") + "</span></span>"; }).join("") + "</div>"; }
     say.innerHTML = head + rows(true); psay.innerHTML = head + rows(false); }
   function isOpen(){ return pop.classList.contains("on"); }
+  /* zoom and move in the large view (user, 2026-12-01: "when clicking on a tree and it's in full screen, allow me to zoom in/out on the
+     tree"): the wheel zooms around the pointer, a drag moves it, the buttons and the + and - keys zoom around the middle, Fit shows it
+     all; all of it changes the SVG's viewBox, which goes back to the drawing's own when the view closes. A drag is not a click. */
+  var VB0 = tree.getAttribute("viewBox").split(/[\s,]+/).map(Number), vb = VB0.slice(), drag = null, dragged = false;
+  function setVB(){ tree.setAttribute("viewBox", vb.map(function(v){ return v.toFixed(2); }).join(" ")); }
+  function toSvg(cx, cy){ var m = tree.getScreenCTM(); if (!m) return [vb[0] + vb[2] / 2, vb[1] + vb[3] / 2]; var q = new DOMPoint(cx, cy).matrixTransform(m.inverse()); return [q.x, q.y]; }
+  function zoom(f, c){ var nw = Math.max(VB0[2] / 10, Math.min(VB0[2] * 1.2, vb[2] * f)), k = nw / vb[2];
+    c = c || [vb[0] + vb[2] / 2, vb[1] + vb[3] / 2]; vb = [c[0] - (c[0] - vb[0]) * k, c[1] - (c[1] - vb[1]) * k, vb[2] * k, vb[3] * k]; setVB(); }
+  function fit(){ vb = VB0.slice(); setVB(); }
+  hold.addEventListener("wheel", function(e){ if (!isOpen()) return; e.preventDefault(); e.stopPropagation(); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, toSvg(e.clientX, e.clientY)); }, {passive:false});
+  hold.addEventListener("pointerdown", function(e){ if (!isOpen() || e.button !== 0) return; drag = {x:e.clientX, y:e.clientY, vb:vb.slice(), k:(tree.getScreenCTM() || {a:1}).a}; dragged = false; });
+  window.addEventListener("pointermove", function(e){ if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return; dragged = true; hold.classList.add("drag"); vb[0] = drag.vb[0] - dx / drag.k; vb[1] = drag.vb[1] - dy / drag.k; setVB(); });
+  window.addEventListener("pointerup", function(){ if (drag){ drag = null; hold.classList.remove("drag"); } });
+  hold.addEventListener("click", function(e){ if (dragged){ e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);   /* the end of a drag picks no arrow */
+  [].forEach.call(pop.querySelectorAll(".ft-z"), function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); var z = b.dataset.z; if (z === "fit") fit(); else zoom(z === "in" ? 1 / 1.3 : 1.3); }); });
   function open(){ if (isOpen()) return; back = document.activeElement; home.style.height = home.offsetHeight + "px"; hold.appendChild(tree); pop.classList.add("on"); xb.focus(); }   /* the box keeps its height while the tree is out */
-  function close(){ if (!isOpen()) return; home.insertBefore(tree, rec); home.style.height = ""; pop.classList.remove("on"); if (back && back.focus) back.focus(); }
+  function close(){ if (!isOpen()) return; fit(); home.insertBefore(tree, rec); home.style.height = ""; pop.classList.remove("on"); if (back && back.focus) back.focus(); }
   home.setAttribute("role", "button"); home.tabIndex = 0; home.setAttribute("aria-label", "Open the frame tree in a large view");
   home.addEventListener("click", function(e){ e.stopPropagation(); open(); });
   home.addEventListener("keydown", function(e){ if (e.target === home && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); e.stopPropagation(); open(); } });
@@ -5649,8 +5754,10 @@ var FT_LIVE = {tree:TFTREE, picked:null, u:0, moving:false, on:[], touch:functio
   /* while it is open, the deck's keys wait: Esc closes it; Tab stays among its arrows and its button; Enter and Space reach only them */
   window.addEventListener("keydown", function(e){ if (!isOpen()) return;
     if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(); return; }
-    if (e.key === "Tab"){ var f = [xb].concat(E), i = f.indexOf(document.activeElement);
+    if (e.key === "Tab"){ var f = [xb].concat([].slice.call(pop.querySelectorAll(".ft-z")), E), i = f.indexOf(document.activeElement);
       e.preventDefault(); e.stopPropagation(); f[(i < 0 ? 0 : i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); return; }
+    if (e.key === "+" || e.key === "="){ e.preventDefault(); e.stopPropagation(); zoom(1 / 1.3); return; }
+    if (e.key === "-" || e.key === "_"){ e.preventDefault(); e.stopPropagation(); zoom(1.3); return; }
     if ((e.key === "Enter" || e.key === " ") && pop.contains(e.target)) return;
     e.preventDefault(); e.stopPropagation(); }, true);
   onReset(home, function(){ close(); pick(first); }); pick(first);
@@ -5800,7 +5907,9 @@ TERMS["pan-per"] = {title:"Period <i>T</i>", label:"The mount's motion", html:"T
     '<text x="' + (x0 - 10) + '" y="' + (y0 + ya + 10) + '" text-anchor="end" style="' + F + '">−<tspan font-style="italic">A</tspan>, right</text>' +
     '<text x="' + x0 + '" y="290" text-anchor="middle" style="' + F + '">0</text><text x="' + x8 + '" y="290" text-anchor="middle" style="' + F + '">8</text>' +
     '<text x="' + x1 + '" y="324" text-anchor="end" style="' + F + '">time <tspan font-style="italic">t</tspan>, s</text></svg>';
-  TERMS["pan-amp"].html += amp; TERMS["pan-per"].html += per;
+  /* text and drawing side by side, in the large card beside the word (user, 2026-12-02: "slide 46: popup for Amplitude and Period: Make the
+     windows larger"): a drawing as wide as the card ran off the bottom of the window */
+  TERMS["pan-amp"].html = "<div class='pancard'><div>" + TERMS["pan-amp"].html + "</div>" + amp + "</div>"; TERMS["pan-per"].html = "<div class='pancard'><div>" + TERMS["pan-per"].html + "</div>" + per + "</div>";
 })();
 
 /* --- dy-stop: two measured cases, read with tf2_echo, drawn as the static late-reader slide draws its three --- */
@@ -5955,6 +6064,66 @@ function pointScene(box, cam, aim){
   items.forEach(function(li, n){ li.setAttribute("role", "button"); li.tabIndex = 0; li.addEventListener("click", function(){ pick(n); }); li.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); pick(n); } }); });
   arrows.set(HOPS.concat([A3, A2, A1, Q3]));   /* every arrow exists from the start, so a reset leaves the page as it was */
   onReset(list, function(){ arrows.set(HOPS.concat([A3, A2, A1, Q3])); draw(-1); S.V.home(); }); draw(-1);   /* the reset repeats the load: same arrows, same tags */
+})();
+
+/* us-scanmsg: the lidar in its own frame, laser, and each step's fields placed on it (user, 2026-12-02). The lit step box decides what shows;
+   a watcher on the boxes' classes follows clicks, keys and resets alike. Sizes: the S2's box from its URDF (77 x 77 x 39 mm, the laser
+   28.5 mm up); the base and top split is drawn. Values: scan_fields.txt; beam 148 at 1.91 m: nearest_right_wrong.txt. */
+(function(){
+  var box = document.getElementById("lsm-3d"), lis = [].slice.call(document.querySelectorAll("#us-scanmsg ol.csteps li")); if (!box || !lis.length) return;
+  var V = framesView(box, {model:function(){ return {}; }, floor:5, cell:0.5, len:0.06, cam:[0.02, -0.25, 0.46], aim:[-0.02, -0.05, 0], maxDist:12}); if (!V) return;
+  V.add("laser", 0.07);
+  function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var mB = new THREE.MeshLambertMaterial(), mT = new THREE.MeshLambertMaterial(), mL = new THREE.MeshLambertMaterial(), mF = new THREE.MeshLambertMaterial(), mD = new THREE.LineDashedMaterial({dashSize:0.012, gapSize:0.008});
+  var base = new THREE.Mesh(new THREE.BoxGeometry(0.077, 0.077, 0.022), mB); base.position.z = -0.0285 + 0.011; V.scene.add(base);
+  var top = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.036, 0.017, 40), mT); top.rotation.x = Math.PI / 2; top.position.z = -0.0285 + 0.0305; V.scene.add(top);
+  function tube(pts, r, mat){ var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(function(p){ return new THREE.Vector3(p[0], p[1], p[2] || 0); })), Math.max(8, pts.length * 2), r, 8), mat); V.scene.add(m); return m; }
+  function cone(at, dir, mat, s){ var c = new THREE.Mesh(new THREE.ConeGeometry(s, 2.6 * s, 16), mat); c.position.set(at[0], at[1], at[2] || 0); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dir[0], dir[1], dir[2] || 0).normalize()); V.scene.add(c); return c; }
+  function arc(r, a0, a1, z, n){ var p = []; for (var k = 0; k <= n; k++){ var a = a0 + (a1 - a0) * k / n; p.push([r * Math.cos(a), r * Math.sin(a), z || 0]); } return p; }
+  function line(a, b, mat){ var g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0], a[1], a[2] || 0), new THREE.Vector3(b[0], b[1], b[2] || 0)]), l = new THREE.Line(g, mat); l.computeLineDistances(); V.scene.add(l); return l; }
+  var G = {};   /* each step's things */
+  /* Angles: beam 0 along -x (angle_min), the turn counterclockwise to +180 degrees, one step drawn 8 degrees wide */
+  var R = 0.1, PI = Math.PI, W = 8 * PI / 180;
+  G.ang = [tube(arc(R, -PI + 0.06, PI - 0.06, 0, 96), 0.0016, mL), cone([R * Math.cos(PI - 0.06), R * Math.sin(PI - 0.06), 0], [Math.sin(PI - 0.06), -Math.cos(PI - 0.06), 0], mL, 0.006),
+    line([0, 0, 0], [-0.15, 0, 0], mF), line([0, 0, 0], [0.15 * Math.cos(-PI + W), 0.15 * Math.sin(-PI + W), 0], mD), tube(arc(0.135, -PI, -PI + W, 0, 12), 0.0012, mL)];
+  /* Timing: an arrow around the turning top */
+  G.tim = [tube(arc(0.05, -2.6, 2.6, 0.016, 60), 0.0018, mL), cone([0.05 * Math.cos(2.6), 0.05 * Math.sin(2.6), 0.016], [-Math.sin(2.6), Math.cos(2.6), 0], mL, 0.005)];
+  /* Limits: the 0.05 m ring at the laser's height, just outside the top; an arrow out to say range_max is far away */
+  G.lim = [tube(arc(0.05, 0, 2 * PI, 0, 80), 0.0013, mL), line([0.06, 0, 0], [0.2, 0, 0], mD), cone([0.205, 0, 0], [1, 0, 0], mF, 0.005)];
+  /* Ranges and intensities: the measured beam 148, to its hit at 1.91 m */
+  var P = L13P, sph = new THREE.Mesh(new THREE.SphereGeometry(0.03, 20, 14), mF); sph.position.set(P[0], P[1], 0); V.scene.add(sph);
+  G.rng = [line([0, 0, 0], [P[0], P[1], 0], mF), sph];
+  G.int = [line([0, 0, 0], [P[0], P[1], 0], mF), sph, tube(arc(0.06, 0, 2 * PI, 0, 40).map(function(q){ return [P[0] + q[0], P[1] + q[1], 0]; }), 0.004, mL)];
+  var ALL = []; Object.keys(G).forEach(function(k){ G[k].forEach(function(o){ if (ALL.indexOf(o) < 0) ALL.push(o); }); });
+  /* the values, beside what they name */
+  function lab(txt, p, dx, dy){ var e = document.createElement("span"); e.className = "p3lab"; e.setAttribute("aria-hidden", "true"); e.innerHTML = txt; box.appendChild(e); return {e:e, p:new THREE.Vector3(p[0], p[1], p[2] || 0), dx:dx, dy:dy}; }
+  var L = {
+    hdr:[lab("frame_id: <b>laser</b>", [0, 0, 0.075], 0, -16), lab("stamp: <b>10.8 s</b>", [0, -0.05, -0.03], 0, 24)],
+    /* angle_max = +180 degrees points where angle_min does, along -x: the turn ends where it began */
+    ang:[lab("angle_max = <b>+3.1416</b> (+180&deg;)", [-R, 0.01, 0], -12, -22), lab("angle_min = <b>&minus;3.1416</b> (&minus;180&deg;)", [-R, -0.01, 0], -12, 20),
+         lab("angle_increment = <b>0.002095</b><br>(0.12&deg;, drawn larger)", [-0.15, -0.02, 0], -14, 74)],
+    tim:[lab("time_increment = <b>0</b>, scan_time = <b>0</b>", [0, 0.05, 0.016], 0, -30), lab("about <b>10 turns</b> a second", [0, -0.05, 0.016], 0, 30)],
+    lim:[lab("range_min = <b>0.05 m</b>", [0, -0.05, 0], 0, 22), lab("range_max = <b>30 m</b>, far out", [0.2, 0, 0], 14, 0)],
+    rng:[lab("ranges[148] = <b>1.91 m</b>", [P[0] / 2, P[1] / 2, 0], 0, -18)],
+    int:[lab("intensities[148]: how strongly it came back", [P[0], P[1], 0], 0, -30)]};
+  var KEY = ["hdr", "ang", "tim", "lim", "rng", "int"], cur = -1;
+  var NEAR = [[0.02, -0.25, 0.46], [-0.02, -0.05, 0]], FAR = [[P[0] / 2 + 0.6, P[1] / 2 - 1.7, 1.3], [P[0] / 2, P[1] / 2, 0]];
+  function setStep(n){ if (n === cur) return; cur = n; var k = KEY[n];
+    ALL.forEach(function(o){ o.visible = false; }); (G[k] || []).forEach(function(o){ o.visible = true; });
+    Object.keys(L).forEach(function(q){ L[q].forEach(function(l){ var on = q === k; l.e.style.display = on ? "" : "none"; if (!on){ l.e.style.left = l.e.style.top = ""; } }); });   /* a hidden label keeps no place: a reset gives the first markup */
+    V.show(k === "hdr" ? {laser:TF.ID} : {}, 0.07); hi = n;
+    var v = n >= 4 ? FAR : NEAR; if (n >= 0) V.fly(v[0], v[1]); V.touch(); }
+  var hi = -1;
+  function place(){ V.cam.updateMatrixWorld(); var w = box.clientWidth, h = box.clientHeight;
+    Object.keys(L).forEach(function(q){ L[q].forEach(function(l){ if (l.e.style.display === "none") return; var v = l.p.clone().project(V.cam), x = (v.x + 1) / 2 * w + l.dx, y = (1 - v.y) / 2 * h + l.dy;
+      l.e.style.left = Math.max(2, Math.min(w - l.e.offsetWidth - 2, x - (l.dx > 0 ? 0 : l.dx < 0 ? l.e.offsetWidth : l.e.offsetWidth / 2))) + "px";   /* dx < 0: the label ends left of its point */ l.e.style.top = Math.max(2, Math.min(h - l.e.offsetHeight - 2, y - l.e.offsetHeight / 2)) + "px"; }); }); }
+  V.onDraw(function(dk){ var live = css("--live") || "#16798A", fol = css("--follow") || "#B5622A";
+    /* the part a step is about takes the live color: the whole lidar for the header, its turning top for angles and timing */
+    mB.color.set(hi === 0 ? live : (dk ? "#62666E" : "#3C3F44")); mT.color.set(hi >= 0 && hi <= 2 ? live : (dk ? "#3A3E45" : "#16171A"));
+    mL.color.set(live); mF.color.set(fol); mD.color.set(css("--muted") || "#5B6B7C"); Promise.resolve().then(place); });
+  function sync(){ var n = lis.findIndex(function(li){ return li.classList.contains("on"); }); setStep(n < 0 ? 0 : n); }
+  new MutationObserver(sync).observe(document.querySelector("#us-scanmsg ol.csteps"), {attributes:true, subtree:true, attributeFilter:["class"]});
+  onReset(box, function(){ cur = -1; sync(); V.home(); }); sync();
 })();
 
 /* us-cpp2: the nearest return as a range and an angle in laser, and its x and y (L13P: r 1.91 m, theta -162.2 deg), drawn in the 3D hall of
@@ -6228,7 +6397,7 @@ function holdBlock(n){ var e = n.nodeType === 1 ? n : n.parentElement;
   return null; }
 function holdRecords(ms){ var seen = [], btns = [];
   ms.forEach(function(m){ var e = m.target.nodeType === 1 ? m.target : m.target.parentElement, bt = e && e.closest && e.closest("button");
-    if (bt && bt.classList.contains("copybtn")) return;   /* a copy button keeps one size in both states, and the probe never presses it */
+    if (bt && (bt.classList.contains("copybtn") || bt.classList.contains("fvfull"))) return;   /* a copy button and a 3D view's full-view button keep one size in both states */
     if (bt && btns.indexOf(bt) < 0) btns.push(bt);   /* a button whose label changes (Play, Pause) keeps its widest width */
     var b = holdBlock(m.target); if (b && seen.indexOf(b) < 0) seen.push(b); });
   /* sizes in the frame's own px: the drawn size over the fill scale, rounded up (a row that holds a label of 97.4 px must not get 97) */
@@ -6378,6 +6547,12 @@ window.addEventListener("hashchange", function(){ var h = location.hash.slice(1)
     /* data-wide on the word: a card that holds a diagram always gets the full width, in the corner farthest from the word (slide 4's
        modular pipelines, 2026-11-27: a side margin squeezed them into one word per line) */
     if (el.hasAttribute("data-wide")) side = "none";
+    /* data-wide="side": a large card beside the mark, on its wider side (left or right), up to 1100 px wide, centered on the mark's height
+       (L13 slide 5's tree, user 2026-12-01: "mousehover earth, map, odom, base_link show the popup on the left side. Make the popup windows
+       larger"); it never covers the mark */
+    if (el.getAttribute("data-wide") === "side" && Math.max(el.getBoundingClientRect().left, W - el.getBoundingClientRect().right) - 2 * g >= 360){ var e3 = el.getBoundingClientRect(), lw3 = e3.left - 2 * g, rw3 = W - e3.right - 2 * g;   /* no room on either side: the corner placement below */
+      s.width = Math.min(1100, Math.max(lw3, rw3)) + "px"; if (lw3 >= rw3) s.right = (W - e3.left + g) + "px"; else s.left = (e3.right + g) + "px";
+      s.top = Math.max(g, Math.min(H - g - pop.offsetHeight, e3.top + e3.height / 2 - pop.offsetHeight / 2)) + "px"; return; }
     /* data-wide="cols": a card with several parts, the window's full width in two columns, on the side of the word (above or below) with
        more room, so it never covers the word (L13 slide 5, 2026-12-01: a 1040 px card in a corner covered its own sentence and flickered) */
     if (el.getAttribute("data-wide") === "cols"){ var t0 = Infinity, b0 = -Infinity;
